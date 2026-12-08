@@ -1,0 +1,6 @@
+{
+  "appId": "kz.biosabaq.app",
+  "appName": "БиоСабақ",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "backgroundColor": "#0b1d22" }
+}
