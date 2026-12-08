@@ -270,13 +270,18 @@ const HR=(()=>{let DN=null,DR=null,DN4=null,DR4=null;const hsl={};
    if(m.isMeshPhysicalMaterial){m.clearcoat=Math.max(m.clearcoat||0,.45);m.clearcoatRoughness=Math.min(m.clearcoatRoughness==null?.2:m.clearcoatRoughness,.18)}
    m.roughness=Math.min(1,Math.max(.25,m.roughness==null?.5:m.roughness));m.needsUpdate=true})})}
  return {apply}})();
+/* «Түсті» режим: түстерді қанық, жарқын етеді (тақтада алыстан көрінуі үшін) */
+const VIVID=(()=>{const h={};return g=>g.traverse(o=>{if(!o.material||o.userData.noViv)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.userData.viv)return;m.userData.viv=1;
+ if(m.color&&!m.vertexColors){m.color.getHSL(h);if(h.s>.15){m.color.setHSL(h.h,Math.min(1,h.s*1.35+.12),Math.min(.56,Math.max(.28,h.l*.84)))}}
+ if(m.transparent&&m.opacity<1&&!m.isPointsMaterial&&!m.isLineBasicMaterial&&!m.isSpriteMaterial)m.opacity=Math.min(.78,m.opacity*1.25+.08);
+ if(m.isMeshPhysicalMaterial){m.clearcoat=Math.max(m.clearcoat||0,.6);m.clearcoatRoughness=Math.min(m.clearcoatRoughness==null?.25:m.clearcoatRoughness,.25)}m.needsUpdate=true})})})();
 window.Viewer=function(host,lang){
  const S={};const W=()=>host.clientWidth,H=()=>host.clientHeight;
  let ok=true;try{S.r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){ok=false}
  if(!ok||!S.r.getContext()){host.insertAdjacentHTML('beforeend','<p class="nogl">3D қолжетімсіз / 3D недоступно</p>');return {set:async()=>{},states:()=>[],real:()=>false,name:()=>['',''],quiz(){},flash(){},list:()=>[],lang(){},labels(){},spin(){},dispose(){}}}
  S.r.setPixelRatio(Math.min(3,Math.min(2,devicePixelRatio)*(window.__Z||1)));S.r.localClippingEnabled=true;S.r.toneMapping=T.NoToneMapping;S.r.toneMappingExposure=1.0;host.appendChild(S.r.domElement);
  S.sc=new T.Scene();try{if(T.RoomEnvironment){const pm=new T.PMREMGenerator(S.r);S.sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.envOn=1;pm.dispose()}}catch(e){}S.cam=new T.PerspectiveCamera(40,1,.1,100);S.cam.position.set(0,1.2,9);
- S.sc.add(new T.HemisphereLight(0xdfe6ff,0x1a1d40,.35));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(4,6,5);S.sc.add(dl);const d2=new T.DirectionalLight(0x8fb8ff,.35);d2.position.set(-5,-2,-4);S.sc.add(d2);const d3=new T.DirectionalLight(0xfff4e6,.25);d3.position.set(-3,4,6);S.sc.add(d3);
+ S.sc.add(new T.HemisphereLight(0xf2f6ff,0x3a4660,.55));const dl=new T.DirectionalLight(0xffffff,1.2);dl.position.set(4,6,5);S.sc.add(dl);const d2=new T.DirectionalLight(0x8fb8ff,.35);d2.position.set(-5,-2,-4);S.sc.add(d2);const d3=new T.DirectionalLight(0xfff4e6,.25);d3.position.set(-3,4,6);S.sc.add(d3);
  S.ctl=T.OrbitControls?new T.OrbitControls(S.cam,S.r.domElement):null;if(S.ctl){S.ctl.enableDamping=true;S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=1.2;S.ctl.enablePan=false;S.ctl.addEventListener('start',()=>S.ctl.autoRotate=false)}
  const lay=document.createElement('div');lay.className='lbls';host.appendChild(lay);
  const info=document.createElement('div');info.className='l-info';info.hidden=true;host.appendChild(info);
@@ -294,7 +299,7 @@ window.Viewer=function(host,lang){
   S.sc.add(g);S.up=res.update;
   const isR=window.R3D==='real';S.r.toneMapping=isR?T.ACESFilmicToneMapping:T.NoToneMapping;
   if(isR){try{HR.apply(g)}catch(e){console.warn(e)}}
-  g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.3}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
+  if(!isR)VIVID(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
   const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()).length();
   g.position.sub(c);g.traverse(o=>{if(o.material&&o.material.clippingPlanes&&o.userData.clipX!=null)o.material.clippingPlanes[0].constant=o.userData.clipX+g.position.x});
   const dist=sz*1.22+1;const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();if(res.focus){const d=new T.Vector3(...(res.view||[0,.12,1])).normalize().multiplyScalar(res.focus.d);S.cam.position.copy(tg).add(d)}else if(res.view){const d=new T.Vector3(...res.view).normalize().multiplyScalar(dist*.85);S.cam.position.copy(d)}else S.cam.position.set(0,sz*(key==='solar'?.45:.12),dist);S.cam.lookAt(tg);if(S.ctl){S.ctl.target.copy(tg);S.ctl.autoRotate=S.rot!==false&&!res.still;S.ctl.update()}

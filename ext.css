@@ -103,3 +103,8 @@ body.board .og-steps button{min-height:56px;font-size:17px}
 @media (pointer:coarse){.btn,.chip,.tabs button{min-height:48px}}
 .tbox input[type=checkbox]{min-height:0!important;width:22px;height:22px;accent-color:#22c3a6}
 .tbox .topt{justify-content:flex-start}
+
+/* Ақ фон (тақтада/проекторда жақсы көрінеді) */
+.stage.bgl,.stage.bgl.light{background:radial-gradient(90% 90% at 50% 35%,#ffffff 0%,#eef4fb 55%,#d9e4f0 100%)!important}
+.stage.bgl::before{background:radial-gradient(50% 50% at 50% 50%,#0f766e22,transparent 70%)}
+.stage.bgl .ib:not(.on),.stage.bgl .mname{background:#ffffffd9;color:#0b3b3a;border-color:#0b3b3a33}

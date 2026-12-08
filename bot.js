@@ -8,17 +8,17 @@ const balls=(g,n,r,c,o)=>Array.from({length:n},()=>sph(g,r,c,V(0,0,0),null,o));
 
 /* ---------- Жапырақтың ішкі құрылысы ---------- */
 function leaf(g,st){seed(31);const X=3,Z=1.5;
- const cut=add(g,new T.BoxGeometry(2*X+.1,.04,2*Z+.1),PM(0xf6f1c2,{op:.45,r:.1,cc:1}),V(0,1.24,0));
- const box=new T.BoxGeometry(1,1,1);const ep=(y,c)=>{const ms=[];for(let x=-X+.25;x<X;x+=.5)for(let z=-Z+.25;z<Z;z+=.5)ms.push(M4(V(x,y,z),V(.46,.27,.46)));return inst(g,box,PM(c,{op:.55,r:.12,cc:1}),ms)};
- const ue=ep(1.07,0xe6f6d4);
+ const cut=add(g,new T.BoxGeometry(2*X+.1,.04,2*Z+.1),PM(0xeef7a0,{op:.35,r:.1,cc:1}),V(0,1.24,0));
+ const box=new T.BoxGeometry(1,1,1);const ep=(y,c)=>{const ms=[];for(let x=-X+.25;x<X;x+=.5)for(let z=-Z+.25;z<Z;z+=.5)ms.push(M4(V(x,y,z),V(.46,.27,.46)));return inst(g,box,PM(c,{op:.7,r:.15,cc:1}),ms)};
+ const ue=ep(1.07,0x8fe08a);
  const pal=[],chl=[];for(let x=-X+.21;x<X;x+=.42)for(let z=-Z+.21;z<Z;z+=.42){pal.push(M4(V(x,.5,z),V(1,1,1)));for(let k=0;k<7;k++){const a=k/7*Math.PI*2+rnd(),y=.15+rnd()*.7;chl.push(M4(V(x+Math.cos(a)*.15,y,z+Math.sin(a)*.15),V(1,.7,1)))}}
- const palM=inst(g,new T.CylinderGeometry(.19,.19,.86,16),PM(0x74c69d,{op:.6,r:.2}),pal);const chlG=new T.SphereGeometry(.055,10,8);
+ const palM=inst(g,new T.CylinderGeometry(.19,.19,.86,16),PM(0x22b04a,{op:.72,r:.2}),pal);const chlG=new T.SphereGeometry(.055,10,8);
  const sp=[];for(let x=-X+.3;x<X;x+=.55)for(let z=-Z+.3;z<Z;z+=.55){if(Math.abs(x)<.7)continue;const p=V(x+(rnd()-.5)*.15,-.45+(rnd()-.5)*.35,z+(rnd()-.5)*.15),r=.2+rnd()*.08;sp.push([p,r]);for(let k=0;k<3;k++){const d=V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(r*.75);chl.push(M4(p.clone().add(d),V(1,.7,1)))}}
- const spM=inst(g,new T.SphereGeometry(1,20,14),PM(0xb7e4c7,{op:.6,r:.25}),sp.map(([p,r])=>M4(p,V(r,r*.8,r))));const chlM=inst(g,chlG,PM(0x1f7a3a,{r:.3}),chl);
- const ST=[[-2.2,-.6],[-1.2,.7],[1.3,-.45],[2.3,.6]];const le=[];for(let x=-X+.25;x<X;x+=.5)for(let z=-Z+.25;z<Z;z+=.5){if(ST.some(([a,b])=>Math.abs(a-x)<.3&&Math.abs(b-z)<.3))continue;le.push(M4(V(x,-.97,z),V(.46,.27,.46)))}const loe=inst(g,box,PM(0xe6f6d4,{op:.55,r:.12,cc:1}),le);
- const guard=[];ST.forEach(([x,z])=>[1,-1].forEach(s=>{const m=add(g,new T.TorusGeometry(.15,.07,10,20,Math.PI),PM(0x40916c,{r:.3}),V(x,-.97,z),null,[Math.PI/2,0,s>0?Math.PI/2:-Math.PI/2]);m.scale.set(1,1.4,1);m.position.x+=s*.05;guard.push(m)}));
- const sheath=add(g,new T.CylinderGeometry(.55,.55,2*Z,32,1,true),PM(0xd8f3dc,{op:.35,ds:1}),V(0,-.4,0),null,[Math.PI/2,0,0]);
- const xyl=[],phl=[];for(let i=0;i<5;i++){xyl.push(add(g,new T.CylinderGeometry(.09,.09,2*Z,14),PM(0xb5446e,{r:.3}),V(-.3+.15*i,-.25+.04*Math.sin(i),0),null,[Math.PI/2,0,0]))}for(let i=0;i<5;i++)phl.push(add(g,new T.CylinderGeometry(.06,.06,2*Z,12),PM(0xf4a261,{r:.3}),V(-.24+.12*i,-.62,0),null,[Math.PI/2,0,0]));
+ const spM=inst(g,new T.SphereGeometry(1,20,14),PM(0x5fd36a,{op:.7,r:.25}),sp.map(([p,r])=>M4(p,V(r,r*.8,r))));const chlM=inst(g,chlG,PM(0x0a8f2e,{r:.3,em:0x0a5a1e,ei:.25}),chl);
+ const ST=[[-2.2,-.6],[-1.2,.7],[1.3,-.45],[2.3,.6]];const le=[];for(let x=-X+.25;x<X;x+=.5)for(let z=-Z+.25;z<Z;z+=.5){if(ST.some(([a,b])=>Math.abs(a-x)<.3&&Math.abs(b-z)<.3))continue;le.push(M4(V(x,-.97,z),V(.46,.27,.46)))}const loe=inst(g,box,PM(0x8fe08a,{op:.7,r:.15,cc:1}),le);
+ const guard=[];ST.forEach(([x,z])=>[1,-1].forEach(s=>{const m=add(g,new T.TorusGeometry(.15,.07,10,20,Math.PI),PM(0x1b9e4b,{r:.3}),V(x,-.97,z),null,[Math.PI/2,0,s>0?Math.PI/2:-Math.PI/2]);m.scale.set(1,1.4,1);m.position.x+=s*.05;guard.push(m)}));
+ const sheath=add(g,new T.CylinderGeometry(.55,.55,2*Z,32,1,true),PM(0xc5f2b0,{op:.35,ds:1}),V(0,-.4,0),null,[Math.PI/2,0,0]);
+ const xyl=[],phl=[];for(let i=0;i<5;i++){xyl.push(add(g,new T.CylinderGeometry(.09,.09,2*Z,14),PM(0x2f6fe0,{r:.3}),V(-.3+.15*i,-.25+.04*Math.sin(i),0),null,[Math.PI/2,0,0]))}for(let i=0;i<5;i++)phl.push(add(g,new T.CylinderGeometry(.06,.06,2*Z,12),PM(0xff8c1a,{r:.3}),V(-.24+.12*i,-.62,0),null,[Math.PI/2,0,0]));
  const labels=[L("Кутикула","Кутикула",V(-2.4,1.27,1.3),[cut],["Балауыз қабат – суды буланудан сақтайды.","Восковой слой – защищает от испарения."]),L("Жоғарғы эпидерма","Верхняя эпидерма",V(2.5,1.1,1.3),[ue],["Мөлдір жасушалар – жарықты өткізеді.","Прозрачные клетки – пропускают свет."]),L("Бағаналы ұлпа","Столбчатая ткань",V(-2.8,.5,1.3),[palM],["Хлоропластар көп – фотосинтездің негізгі орны.","Много хлоропластов – главное место фотосинтеза."]),L("Хлоропластар","Хлоропласты",V(1.9,.7,1.4),[chlM]),
   L("Борпылдақ ұлпа","Губчатая ткань",V(-2.4,-.45,1.3),[spM],["Жасушааралық кеңістіктер – газ алмасу жүреді.","Межклетники – идёт газообмен."]),L("Тамыр-талшықты шоқ (жүйке)","Проводящий пучок (жилка)",V(0,-.4,1.5),[sheath]),L("Ксилема (су)","Ксилема (вода)",V(-.3,-.25,1.5),xyl,["Тамырдан суды, минералдарды жоғары өткізеді.","Проводит воду и минералы от корня."]),L("Флоэма (қант)","Флоэма (сахара)",V(.3,-.62,1.5),phl,["Органикалық заттарды тасымалдайды.","Транспортирует органические вещества."]),L("Төменгі эпидерма","Нижняя эпидерма",V(2.5,-.97,1.3),[loe]),L("Лептесік (устьице)","Устьице",V(-2.2,-1.0,-.6),guard,["Екі ұяшық жасуша ашылып-жабылып, газ алмасу мен буландыруды реттейді.","Две замыкающие клетки регулируют газообмен и испарение."])];
  const res={still:1,view:[.35,.45,1],labels};
