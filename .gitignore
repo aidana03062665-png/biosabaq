@@ -6,3 +6,7 @@ __pycache__/
 node_modules/
 www/
 android/
+desktop/node_modules/
+desktop/dist/
+desktop/app/
+!desktop/icon.png

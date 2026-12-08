@@ -1,7 +1,7 @@
 import os,sys,hashlib,json
 root=sys.argv[1];files=[];h=hashlib.sha1()
 for dp,dn,fn in os.walk(root):
-    dn[:]=[d for d in dn if d not in('tools','ktp','.git','android','node_modules','.github','assets','www')]
+    dn[:]=[d for d in dn if d not in('tools','ktp','.git','android','node_modules','.github','assets','www','desktop')]
     for f in sorted(fn):
         rel=os.path.relpath(os.path.join(dp,f),root)
         if rel in('sw.js','CLAUDE.md','README.md','.gitignore','package.json','capacitor.config.json','package-lock.json') : continue

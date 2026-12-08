@@ -4,7 +4,7 @@
   "private": true,
   "description": "БиоСабақ — биология сабақтарына арналған 3D платформа",
   "scripts": {
-    "web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');for(const f of fs.readdirSync('.')){if(['www','android','node_modules','.git','.github','tools','ktp','assets','package.json','package-lock.json','capacitor.config.json','CLAUDE.md','README.md','.gitignore'].includes(f))continue;fs.cpSync(f,'www/'+f,{recursive:true})}\""
+    "web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');for(const f of fs.readdirSync('.')){if(['www','android','node_modules','desktop','.git','.github','tools','ktp','assets','package.json','package-lock.json','capacitor.config.json','CLAUDE.md','README.md','.gitignore'].includes(f))continue;fs.cpSync(f,'www/'+f,{recursive:true})}\""
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",

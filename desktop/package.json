@@ -1,0 +1,19 @@
+{
+  "name": "biosabaq-desktop",
+  "productName": "БиоСабақ",
+  "version": "1.0.0",
+  "description": "БиоСабақ — биология сабақтарына арналған 3D платформа",
+  "author": "Сисекенова Айдана",
+  "main": "main.js",
+  "private": true,
+  "scripts": { "dist": "electron-builder --win portable nsis --x64 --publish never" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "kz.biosabaq.desktop",
+    "productName": "BioSabaq",
+    "files": ["main.js", "app/**/*"],
+    "win": { "icon": "icon.png" },
+    "portable": { "artifactName": "BioSabaq-portable.exe" },
+    "nsis": { "artifactName": "BioSabaq-Setup.exe", "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "shortcutName": "БиоСабақ" }
+  }
+}
