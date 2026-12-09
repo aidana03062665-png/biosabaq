@@ -115,3 +115,43 @@ body.board .og-steps button{min-height:56px;font-size:17px}
 .stage.bgl .lbls.lead .lbl::after{background:#0b3b3acc}
 .lbls.lead .lbl span{max-width:340px}
 .lbls.lead .lbl span{white-space:normal;line-height:1.2;overflow:visible;text-overflow:clip}
+/* ---- Mozaik стиліндегі толық экран 3D ойнатқыш ---- */
+.presw.mz{background:#0c1a2e;grid-template-rows:auto minmax(0,1fr) auto}
+.mzbar{background:linear-gradient(180deg,#17365c,#102744);border-bottom:1px solid #ffffff1f;padding:6px 10px;flex-wrap:nowrap;box-shadow:0 2px 12px #0006;z-index:3}
+.mzt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.mzt b{font:800 19px Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mzt small{color:#9fc3ea;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mztools{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:none;max-width:70%}
+.mzb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:58px;height:52px;padding:4px 6px;border:0;border-radius:10px;background:transparent;color:#cfe0f5;cursor:pointer;font:600 11px system-ui,sans-serif}
+.mzb svg{width:24px;height:24px}.mzb:hover{background:#ffffff14;color:#fff}.mzb.on{background:#2a8fd6;color:#fff}.mzb.back{min-width:46px;background:#ffffff14;margin-right:6px}
+.presw.mz .pmain .stage>.tools,.presw.mz .pmain .stage>.mname{display:none}
+.presw.mz .pmain .stage{background:radial-gradient(ellipse at 50% 40%,#24476e,#0c1a2e 75%)}
+.presw.mz .pmain .stage.bgl{background:radial-gradient(ellipse at 50% 40%,#ffffff,#d9e6f2 80%)}
+.mzbot{background:#102744;border-top:1px solid #ffffff1f;padding:6px 8px 8px;gap:8px}
+.mzbot .pbig{width:52px;height:52px;border-radius:12px;border:0;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer}.mzbot .pbig svg{width:26px;height:26px}
+.presw.mz .pside{max-height:none;overflow:visible}
+.presw.mz .pside .dz{display:flex;flex-direction:column}
+.presw.mz .pside .series{order:3;background:transparent;border:0;padding:0;margin:6px 0 0}
+.presw.mz .pside .series .srh{display:none}
+.presw.mz .pside .srow{gap:2px;padding:0;border-radius:10px;overflow-x:auto;background:#0a1c33}
+.presw.mz .pside .sst{flex:1 0 auto;border-radius:8px;border:0;background:transparent;color:#cfe0f5;padding:10px 14px;justify-content:center;font-size:14px;border-bottom:3px solid transparent}
+.presw.mz .pside .sst i{display:none}.presw.mz .pside .sst.on{background:#1f5e93;color:#fff;border-bottom-color:#5fd0ff}.presw.mz .pside .sst:hover{background:#ffffff14}
+.presw.mz .pside .anim{order:1;margin:0;background:transparent;padding:0}
+.presw.mz .pside .anim .row{flex-wrap:nowrap}.presw.mz .pside .dot{height:34px}
+.presw.mz .pside .stxt{font-size:17px;min-height:0;margin:.35em 0 0}
+.presw.mz .pside .sec{display:none}
+.presw.mz .pside .chips{order:2;margin-top:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.presw.mz .pside .chip{background:#0a1c33;border-color:#ffffff26;color:#cfe0f5}.presw.mz .pside .chip.on{background:#1f5e93;color:#fff;border-color:#5fd0ff}
+.presw.mz .pside .dcard{display:none}
+.presw.mz.inf .pside .dcard{display:block;position:fixed;right:14px;top:76px;width:min(380px,calc(100vw - 28px));max-height:calc(100% - 260px);overflow:auto;z-index:6;background:#102744f2;color:#e6f0fb;border:1px solid #ffffff2a;border-left:4px solid #5fd0ff;box-shadow:0 8px 30px #0008}
+.presw.mz.inf .pside .dcard small{color:#9fc3ea}
+@media (max-width:700px){.mzb span{display:none}.mzb{min-width:42px;height:44px}.mztools{max-width:62%}.mzt b{font-size:16px}.mzbot .pbig{width:40px;height:44px}.presw.mz .pside .sst{padding:8px 10px;font-size:13px}}
+body.board .mzb{min-width:76px;height:66px;font-size:13px}body.board .mzb svg{width:30px;height:30px}body.board .presw.mz .pside .sst{font-size:18px;padding:14px 18px}
+.fsgo{width:100%;margin:6px 0 12px;min-height:52px;font-size:17px}
+
+/* Оқулық бойынша конспект */
+.ks{background:#fff;border:1px solid #dfe6ee;border-left:5px solid #2a8fd6;border-radius:12px;padding:12px 16px;margin:10px 0}
+.ks-t{margin:0 0 8px;font-size:19px;color:#17365c}
+.ks-b{margin:8px 0}.ks-b b{color:#1f5e93}
+.ks-b ul{margin:4px 0 0 20px;padding:0}.ks-b li{margin:3px 0;line-height:1.45}
+.ks-w{margin-top:10px}.ks-w .chip{margin:2px 3px;cursor:default}
+.ks-src{font-size:14px}
+body.board .ks-b li{font-size:1.1em}
