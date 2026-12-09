@@ -108,3 +108,10 @@ body.board .og-steps button{min-height:56px;font-size:17px}
 .stage.bgl,.stage.bgl.light{background:radial-gradient(90% 90% at 50% 35%,#ffffff 0%,#eef4fb 55%,#d9e4f0 100%)!important}
 .stage.bgl::before{background:radial-gradient(50% 50% at 50% 50%,#0f766e22,transparent 70%)}
 .stage.bgl .ib:not(.on),.stage.bgl .mname{background:#ffffffd9;color:#0b3b3a;border-color:#0b3b3a33}
+
+/* Mozaik стиліндегі сілтеме сызықтары (res.lead) */
+.lbls.lead .lbl::after{width:var(--ll,22px);height:1.5px;background:#ffffffd0}
+.lbls.lead .lbl span{background:#0a1a26d9;border-color:#ffffff40;font-size:14px}
+.stage.bgl .lbls.lead .lbl::after{background:#0b3b3acc}
+.lbls.lead .lbl span{max-width:340px}
+.lbls.lead .lbl span{white-space:normal;line-height:1.2;overflow:visible;text-overflow:clip}

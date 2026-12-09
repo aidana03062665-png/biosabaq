@@ -191,5 +191,14 @@ function mkCtx(G,root){const c={G,
   return{g,set(time,speed,stopU){ps.forEach((p,i)=>{let u=(p.o+time*speed)%1;if(stopU!=null&&u>stopU-.005*(i%7)){u=Math.max(0,stopU-.012*(i%9))}p.m.position.copy(cu.getPointAt(Math.min(.999,u)))});}}},
  ball(r0,col,op,pos){const m=new T.Mesh(new T.SphereGeometry(1,32,24),new T.MeshPhysicalMaterial({color:col,transparent:true,opacity:op,roughness:.3,clearcoat:.6,depthWrite:false}));m.position.copy(pos);m.scale.setScalar(r0);root.add(m);return m}};return c}
 function SETS_BASE(m){const a=m.geometry.attributes.color;return new T.Color(a.getX(0),a.getY(0),a.getZ(0)).getHex()}
-window.REAL={parts:k=>Object.values(SETS[k].g).map(d=>({t:d[1],info:d[2]})),has:k=>!!SETS[k],states:k=>(SETS[k]&&SETS[k].states)||[],name:k=>SETS[k]&&SETS[k].n,build,credit:'BodyParts3D © DBCLS, CC BY 4.0'};
+/* Бірнеше жиынтықты бір сахнаға дүниелік координатпен (метр) жүктеу: REAL.load('skeleton',{op:{spine:.3},col:{..}}) */
+async function loadSet(key,o){o=o||{};const M=await man(),S=M.sets[key],D=SETS[key]||{g:{}};const buf=await bin(key);const grp=new T.Group(),G={};
+ for(const g of S.g){if(o.only&&!o.only.includes(g.id))continue;const q=new Int16Array(buf,g.p,g.vc*3),n8=new Int8Array(buf,g.n,g.vc*3),ix=g.i32?new Uint32Array(buf,g.i,g.ic):new Uint16Array(buf,g.i,g.ic);
+  const pos=new Float32Array(g.vc*3),nor=new Float32Array(g.vc*3);for(let i=0;i<g.vc;i++){for(let k=0;k<3;k++){pos[i*3+k]=q[i*3+k]/16383.5*S.e+S.c[k];nor[i*3+k]=n8[i*3+k]/127}}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setIndex(new T.BufferAttribute(ix,1));geo.computeBoundingSphere();
+  const col=(o.col&&o.col[g.id]!=null)?o.col[g.id]:(o.color!=null?o.color:((D.g[g.id]||[0xcccccc])[0]));const op=(o.op&&o.op[g.id]!=null)?o.op[g.id]:(o.opacity!=null?o.opacity:1);
+  const mat=new T.MeshPhysicalMaterial({color:col,roughness:.45,clearcoat:.5,clearcoatRoughness:.35,transparent:op<1,opacity:op,depthWrite:op>=.6,side:op<1?T.DoubleSide:T.FrontSide});
+  const m=new T.Mesh(geo,mat);m.userData.part=g.id;grp.add(m);G[g.id]=m}
+ return {group:grp,G,info:id=>(D.g[id]||[])}}
+window.REAL={load:loadSet,parts:k=>Object.values(SETS[k].g).map(d=>({t:d[1],info:d[2]})),has:k=>!!SETS[k],states:k=>(SETS[k]&&SETS[k].states)||[],name:k=>SETS[k]&&SETS[k].n,build,credit:'BodyParts3D © DBCLS, CC BY 4.0'};
 })();
