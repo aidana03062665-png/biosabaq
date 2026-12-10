@@ -6,7 +6,7 @@ async def main():
     errs=[]
     for w,h,tag in [(1280,900,'d'),(390,844,'m')]:
       pg=await b.new_page(viewport={'width':w,'height':h});pg.on('pageerror',lambda e:errs.append(tag+': '+str(e)))
-      for r in ['t-8-excr','home','lab','quiz','genet','sys','cls']:
+      for r in ['t-8-excr','home','lab','quiz','genet','sys','cls','video','fv-heart','about','refl']:
         await pg.goto(f'http://localhost:8765/index.html#{r}');await pg.wait_for_timeout(2500)
         await pg.screenshot(path=f'u_{tag}_{r}.png')
       # fav + present on lab
@@ -19,7 +19,7 @@ async def main():
       # more sheet
       await pg.evaluate("document.querySelector('[data-more]').click()");await pg.wait_for_timeout(500);await pg.screenshot(path=f'u_{tag}_more.png')
       # quiz run
-      await pg.goto('http://localhost:8765/index.html#quiz');await pg.wait_for_timeout(1500)
+      await pg.goto('http://localhost:8765/index.html#quiz0');await pg.wait_for_timeout(1500)
       await pg.select_option('#qg','8');await pg.wait_for_timeout(500)
       await pg.click('#qgo');await pg.wait_for_timeout(1000);await pg.screenshot(path=f'u_{tag}_qrun.png')
       await pg.click('#qrev');await pg.click('.qteam[data-t="0"]');await pg.wait_for_timeout(400);await pg.screenshot(path=f'u_{tag}_qrev.png')

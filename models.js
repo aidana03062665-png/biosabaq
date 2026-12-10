@@ -277,7 +277,7 @@ const VIVID=(()=>{const h={};return g=>g.traverse(o=>{if(!o.material||o.userData
  if(m.isMeshPhysicalMaterial){m.clearcoat=Math.max(m.clearcoat||0,.6);m.clearcoatRoughness=Math.min(m.clearcoatRoughness==null?.25:m.clearcoatRoughness,.25)}m.needsUpdate=true})})})();
 window.Viewer=function(host,lang){
  const S={};const W=()=>host.clientWidth,H=()=>host.clientHeight;
- let ok=true;try{S.r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){ok=false}
+ let ok=true;try{S.r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!(host.dataset&&host.dataset.rec)})}catch(e){ok=false}
  if(!ok||!S.r.getContext()){host.insertAdjacentHTML('beforeend','<p class="nogl">3D қолжетімсіз / 3D недоступно</p>');return {set:async()=>{},states:()=>[],real:()=>false,name:()=>['',''],quiz(){},flash(){},list:()=>[],lang(){},labels(){},spin(){},dispose(){}}}
  S.r.setPixelRatio(Math.min(3,Math.min(2,devicePixelRatio)*(window.__Z||1)));S.r.localClippingEnabled=true;S.r.toneMapping=T.NoToneMapping;S.r.toneMappingExposure=1.0;host.appendChild(S.r.domElement);
  S.sc=new T.Scene();try{if(T.RoomEnvironment){const pm=new T.PMREMGenerator(S.r);S.sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.envOn=1;pm.dispose()}}catch(e){}S.cam=new T.PerspectiveCamera(40,1,.1,100);S.cam.position.set(0,1.2,9);
