@@ -6,14 +6,42 @@
   "author": "Сисекенова Айдана",
   "main": "main.js",
   "private": true,
-  "scripts": { "dist": "electron-builder --win portable nsis --x64 --publish never" },
-  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "scripts": {
+    "dist": "electron-builder --win portable nsis --x64 --publish never",
+    "dist:mac": "electron-builder --mac dmg --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
   "build": {
     "appId": "kz.biosabaq.desktop",
     "productName": "BioSabaq",
-    "files": ["main.js", "app/**/*"],
-    "win": { "icon": "icon.png" },
-    "portable": { "artifactName": "BioSabaq-portable.exe" },
-    "nsis": { "artifactName": "BioSabaq-Setup.exe", "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "shortcutName": "БиоСабақ" }
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "win": {
+      "icon": "icon.png"
+    },
+    "portable": {
+      "artifactName": "BioSabaq-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "BioSabaq-Setup.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "БиоСабақ"
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.education",
+      "target": "dmg",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "BioSabaq-Mac.dmg"
+    }
   }
 }

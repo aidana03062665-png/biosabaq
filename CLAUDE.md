@@ -41,6 +41,7 @@
 | `stopmo.js` | `window.SM`: стоп-моушн (қағаз қиындылары) фильмдері, canvas 2D, 12 кадр/с. `SM.films[id]={dur,cues,draw(g,t,lg)}`. MP4: `python3 tools/smrender.py heart kz out.mp4`, әуен: `tools/music.py`, `video/music.m4a` |
 | `timer.js` | Қалқымалы таймер: ⏱ түймесі әр бетте; `<button class="tmb" data-min="3">` кез келген тапсырмада; `BTimer.open(мин, атау)` |
 | `ext.css` | Таймер, оқу мақсаттары беттерінің стильдері |
+| `app.js` → `vInstall` | `#install`: Android (APK), iPhone/iPad (Safari → «Басты экранға қосу», сайт керек), Windows (exe), Mac (dmg, `.github/workflows/mac.yml`) |
 | `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` | Орнатылатын қосымша (PWA), интернетсіз жұмыс. Файл өзгерсе: `python3 tools/mksw.py .` (кэш нұсқасы жаңарады) |
 | `package.json`, `capacitor.config.json`, `.github/workflows/` | GitHub-та автоматты: сайт (Pages) және Android APK (Capacitor) — «latest» релизінде |
 | `vendor/` | three.js r128 + OrbitControls + RoomEnvironment (интернетсіз жұмыс үшін жергілікті) |
