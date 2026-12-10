@@ -394,3 +394,10 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 @media(max-width:700px){.vd-sub{font-size:14px;padding:8px 10px}.vd-big{width:70px;height:70px;font-size:28px}}
 .vd-tg input{width:18px!important;height:18px!important;min-height:0!important;margin:0;padding:0;accent-color:#e64980}
 .vd-play .gm-top{gap:8px}.vd-play .gm-top h2{flex:1;min-width:200px}
+.ab-lv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.ab-lv .stage{height:min(54vh,560px)!important;border-radius:20px}.ab-lv .dz{display:none}
+.ab-side p{margin:0 0 12px}.ab-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ab-sw button{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:5px;font:700 .72em Inter,sans-serif;text-align:left;cursor:pointer;color:var(--ink)}
+.ab-sw button img{width:52px;height:40px;object-fit:cover;border-radius:9px;background:#0b2a35;flex:none}.ab-sw button.on{border-color:#e5484d;background:#fff1f1}
+.ab-deck:fullscreen .ab-lv .stage{height:62vh!important}
+@media(max-width:820px){.ab-lv{grid-template-columns:1fr}.ab-lv .stage{height:44vh!important}}
