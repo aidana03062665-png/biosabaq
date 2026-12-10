@@ -36,6 +36,7 @@
 | `app.js` → `vHome/vAbout/vRefl` | Басты бет (сынып → тоқсан → мақсат), `#about` қорғауға арналған 11 слайд, `#refl` 16 рефлексия нұсқасы (`RF`, санауыштар `RFC`) |
 | `games.js` | `window.vGames`: `#quiz` — 8 ойын (екі топ жарысы, карточкалар, дұрыс/бұрыс, сәйкестендіру, дөңгелек, миллионер, сөз құрастыр, 3D-дан тап), сұрақтар `OG[g].goals[код].q` + `TB[tb]`. Ескі викторина — `#quiz0` |
 | `films.js`, `video.js`, `video/` | `#video` бейнесабақтар (`FILMS`: сахна `{m,s|img,l:[[kz,ru]]}`), `#fv-<id>` ойнатқыш: субтитр, мұғалім дауысы (VOICE), WebM-ге жазу (canvas+audio) |
+| `stopmo.js` | `window.SM`: стоп-моушн (қағаз қиындылары) фильмдері, canvas 2D, 12 кадр/с. `SM.films[id]={dur,cues,draw(g,t,lg)}`. MP4: `python3 tools/smrender.py heart kz out.mp4`, әуен: `tools/music.py`, `video/music.m4a` |
 | `timer.js` | Қалқымалы таймер: ⏱ түймесі әр бетте; `<button class="tmb" data-min="3">` кез келген тапсырмада; `BTimer.open(мин, атау)` |
 | `ext.css` | Таймер, оқу мақсаттары беттерінің стильдері |
 | `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` | Орнатылатын қосымша (PWA), интернетсіз жұмыс. Файл өзгерсе: `python3 tools/mksw.py .` (кэш нұсқасы жаңарады) |
