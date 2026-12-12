@@ -1,6 +1,9 @@
 // БиоСабақ — Windows компьютер мен интерактивті тақтаға арналған қосымша (интернетсіз жұмыс істейді)
 const { app, BrowserWindow, Menu, shell } = require('electron');
 const path = require('path');
+// Интерактивті тақталардың видеокартасы «қара тізімде» болса да, 3D-ні видеокартамен салу
+app.commandLine.appendSwitch('ignore-gpu-blocklist');
+app.commandLine.appendSwitch('enable-gpu-rasterization');
 function create() {
   const win = new BrowserWindow({
     width: 1366, height: 860, show: false, backgroundColor: '#f6f4ee', title: 'БиоСабақ',
