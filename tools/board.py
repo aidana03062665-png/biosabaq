@@ -8,7 +8,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':W,'height':H},has_touch=True)
     await ctx.add_init_script("localStorage.setItem('bs_board','1')")
     pg=await ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
-    for r in ['home','lessons','t-8-th','lab','ksp','cls','tests']:
+    for r in ['home','goals','og-8.1.3.1','lab','quiz','video','vl-8-3','about','refl']:
       await pg.goto(f'http://localhost:8765/index.html#{r}');await pg.wait_for_timeout(2600)
       await pg.screenshot(path=f'{pref}_{r}.png')
     await pg.goto('http://localhost:8765/index.html#t-8-th');await pg.wait_for_timeout(2500)

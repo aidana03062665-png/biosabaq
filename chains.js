@@ -15,7 +15,7 @@ const crownR=y=>.6+.2*Math.sin(Math.PI*clamp(y,0,1.05)/1.15);
 function crownP(v,th){let r,y;if(v<.68){y=v/.68;r=crownR(y)}else{const w=(v-.68)/.32;r=crownR(1)*(1-w);y=1+.3*Math.sin(Math.PI*Math.min(1,w*1.15))*(.8+.2*Math.cos(2*th))-.02*w}return[r,y]}
 const dentS=y=>.97-.2*sm(0,.95,y);
 function outline(f,n){const R=[],Lf=[];for(let i=0;i<=n;i++){const v=i/n;const[r,y]=f(v,0);R.push([r,y]);}for(let i=n;i>=0;i--){const v=i/n;const[r,y]=f(v,Math.PI);Lf.push([-r,y])}return R.reverse().concat(Lf.reverse()).reverse()}
-const roots=[{s:-1},{s:1}];const rootC=(s,t)=>[s*(.36+.12*t+.07*Math.sin(Math.PI*t)),.15-2.15*t];const rootR=t=>.27*Math.pow(1-t,.75)+.035;
+const roots=[{s:-1},{s:1}];const rootC=(s,t)=>[s*(.36+.12*t+.07*Math.sin(Math.PI*t)),.15-2.15*t];const rootR=t=>.27*Math.pow(Math.max(0,1-t),.75)+.035;
 function rootOutline(s,k,t0,t1){const a=[],b=[];for(let i=0;i<=24;i++){const t=t0+(t1-t0)*i/24;const[cx,cy]=rootC(s,t);const r=rootR(t)*k;a.push([cx+r,cy]);b.push([cx-r,cy])}return a.concat(b.reverse())}
 MODELS.tooth={n:["Тістің құрылысы","Строение зуба"],view:[.42,.18,1],
  states:[{id:"car",n:["Кариес → пульпит → флюс","Кариес → пульпит → флюс"],d:["Бактериялар қантты қышқылға айналдырады. Қышқыл кіреукені, сосын дентинді ерітеді. Инфекция пульпаға жетсе – пульпит (түнде қатты ауырады), түбір ұшына шықса – периодонтит, флюс.","Бактерии превращают сахар в кислоту. Кислота растворяет эмаль, затем дентин. Инфекция в пульпе – пульпит (сильная ночная боль), у верхушки корня – периодонтит, флюс."],
