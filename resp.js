@@ -121,7 +121,7 @@ ORG.push({n:I('Адам (сүтқоректілер)','Человек (млек�
 
 /* ---------- шынайы модельдер (g/*.glb, Objaverse/Sketchfab, CC-BY/CC0 – g/CREDITS.md) ---------- */
 function real(q,url,len,dx,dy){return new Promise(res=>{if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group();w.add(s);const mats=[];
- s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
+ s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material.vertexTangents=false;m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
  const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=len/Math.max(sz.x,sz.y,sz.z);w.scale.setScalar(k);w.position.copy(c).multiplyScalar(-k).add(V(dx||0,dy||0,0));q.add(w);
  w.userData.fade=o=>mats.forEach(M=>{const tr=o<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=o;M.depthWrite=o>.6});res(w)},undefined,()=>res(null))})}
 const show=(arr,o)=>arr.forEach(m=>{m.visible=o>.02;if(m.material){m.material.transparent=true;m.material.opacity=o}});
