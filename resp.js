@@ -13,10 +13,13 @@ const ORG=[];
 // 1 амеба
 ORG.push({n:I('Амеба (бір жасушалы)','Амёба (одноклеточное)'),o:I('Жасуша мембранасы','Клеточная мембрана'),
  d:I('Арнайы мүшесі жоқ: оттегі мен көмірқышқыл газы жасуша мембранасы арқылы диффузиямен өтеді','Специальных органов нет: кислород и углекислый газ проходят через клеточную мембрану путём диффузии'),
- b(g){const geo=new T.IcosahedronGeometry(1,5),P=geo.attributes.position;for(let i=0;i<P.count;i++){const v=V(P.getX(i),P.getY(i),P.getZ(i));const k=1+.22*Math.sin(v.x*3.1+v.y*2)+.15*Math.sin(v.z*4-v.y*2.7);P.setXYZ(i,v.x*k*1.15,v.y*k*.7,v.z*k*.9)}geo.computeVertexNormals();
-  const body=new T.Mesh(geo,op(0x9be7c4,.45,{cc:.9}));g.add(body);const nuc=ell(g,0x6d4bb5,V(.1,0,0),[.28,.24,.24]);ell(g,0xc7f0d8,V(-.4,.1,.2),[.15,.15,.15],{op:.8});
+ b(g){const geo=new T.SphereGeometry(1,96,64),P=geo.attributes.position;for(let i=0;i<P.count;i++){const v=V(P.getX(i),P.getY(i),P.getZ(i));const k=1+.22*Math.sin(v.x*3.1+v.y*2)+.15*Math.sin(v.z*4-v.y*2.7);P.setXYZ(i,v.x*k*1.15,v.y*k*.7,v.z*k*.9)}geo.computeVertexNormals();
+  const body=new T.Mesh(geo,new T.MeshPhysicalMaterial({color:0xbfe3d0,roughness:.25,clearcoat:1,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}));g.add(body);const ecto=new T.Mesh(geo,new T.MeshPhysicalMaterial({color:0xd8efe4,roughness:.2,transparent:true,opacity:.25,depthWrite:false}));ecto.scale.setScalar(1.03);g.add(ecto);
+  const nuc=ell(g,0x7b5ea7,V(.1,0,0),[.26,.22,.22],{cc:.8});ell(g,0x4c2f80,V(.12,.02,.05),[.07,.07,.07]);ell(g,0xe8f6ff,V(-.45,.1,.2),[.14,.14,.14],{op:.7});
+  for(let i=0;i<140;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*.75,p=V(Math.cos(a)*r*1.1,(Math.random()-.5)*.45,Math.sin(a)*r*.75);sph(g,.012+Math.random()*.014,[0x9bb88a,0x7da06c,0xc9d9a7][i%3],p)}
+  [V(.5,.05,-.2),V(-.2,-.1,.35),V(.6,-.1,.25)].forEach(p=>ell(g,0xd9c38a,p,[.09,.08,.08],{op:.75}));
   const fl=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2,out=V(Math.cos(a)*2,Math.sin(a)*1.3,.3),inn=V(Math.cos(a)*.6,Math.sin(a)*.35,.2);fl.push(i%2?gas(g,inn,out,3,CO2,.04):gas(g,out,inn,4,O2,.045))}
-  return {l:[[I('Жасуша мембранасы','Клеточная мембрана'),V(.9,.55,.5),body],[I('Ядро','Ядро'),nuc.position.clone(),nuc]],a:(t,on)=>{body.scale.setScalar(1+.03*Math.sin(t*2));fl.forEach(f=>f.set(t*.35,on,1))}}}});
+  return {l:[[I('Жасуша мембранасы','Клеточная мембрана'),V(.9,.55,.5),body],[I('Ядро','Ядро'),nuc.position.clone(),nuc],[I('Жиырылғыш вакуоль','Сократительная вакуоль'),V(-.45,.1,.2),body],[I('Ас қорыту вакуольдері','Пищеварительные вакуоли'),V(.5,.05,-.2),body]],a:(t,on)=>{body.scale.setScalar(1+.03*Math.sin(t*2));fl.forEach(f=>f.set(t*.35,on,1))}}}});
 // 2 гидра
 ORG.push({n:I('Гидра (ішекқуыстылар)','Гидра (кишечнополостные)'),o:I('Дененің бүкіл беті','Вся поверхность тела'),
  d:I('Екі қабатты дене (эктодерма, энтодерма): әр жасуша суда еріген оттегіні тікелей сіңіреді','Двуслойное тело (эктодерма, энтодерма): каждая клетка поглощает растворённый в воде кислород непосредственно'),
@@ -30,13 +33,18 @@ ORG.push({n:I('Гидра (ішекқуыстылар)','Гидра (кишеч�
 // 3 жауын құрты
 ORG.push({n:I('Жауын құрты (буылтық құрттар)','Дождевой червь (кольчатые черви)'),o:I('Ылғалды тері + қылтамырлар','Влажная кожа + капилляры'),
  d:I('Оттегі шырышпен ылғалданған тері арқылы терінің астындағы қылтамырларға өтеді; қан оны бүкіл денеге таратады','Кислород проходит через увлажнённую слизью кожу в подкожные капилляры; кровь разносит его по телу'),
- b(g){const segs=[];for(let i=0;i<22;i++){const x=-1.3+i*.12,r=.2*(1-Math.pow((i-10)/12,2)*.5);const m=ell(g,0xd9897a,V(x,0,0),[.075,r,r],{op:.55});segs.push(m)}
-  ell(g,0xc26b5d,V(-.6,0,0),[.1,.235,.235],{op:.7});
-  const dv=tube(g,[V(-1.3,.12,0),V(0,.15,0),V(1.3,.1,0)],.025,0xd11a2a,{},40),vv=tube(g,[V(-1.3,-.12,0),V(0,-.15,0),V(1.3,-.1,0)],.022,0xd11a2a,{},40);
-  const caps=[];for(let i=0;i<10;i++){const x=-1.1+i*.25;caps.push(tube(g,[V(x,.15,0),V(x,.02,.18),V(x,-.15,0)],.011,0xe53945,{},16));tube(g,[V(x,.15,0),V(x,.02,-.18),V(x,-.15,0)],.011,0xe53945,{},16)}
-  const fl=[];for(let i=0;i<5;i++){const x=-1+i*.5;fl.push(gas(g,V(x,.8,.5),V(x,.12,.15),3,O2,.04));fl.push(gas(g,V(x+.25,-.12,.15),V(x+.25,-.8,.5),3,CO2,.035))}
-  return {l:[[I('Ылғалды тері','Влажная кожа'),V(.4,.18,.12),segs[14]],[I('Қылтамырлар','Капилляры'),V(-.35,.02,.18),caps[3]],[I('Арқа қан тамыры','Спинной сосуд'),V(.6,.15,0),dv]],
-   a:(t,on)=>{segs.forEach((m,i)=>m.position.y=.04*Math.sin(t*2-i*.5));fl.forEach(f=>f.set(t*.35,on,1))}}}});
+ b(g){const cu=new T.CatmullRomCurve3([V(-1.35,.05,-.1),V(-.9,.12,.12),V(-.4,0,.15),V(.1,-.05,-.05),V(.6,.05,-.15),V(1.05,.0,.05),V(1.35,-.06,.15)]);
+  const TS=360,RS=28,geo=new T.TubeGeometry(cu,TS,.12,RS,false),P=geo.attributes.position,N=geo.attributes.normal,col=new Float32Array(P.count*3);
+  for(let i=0;i<=TS;i++){const u=i/TS,c=cu.getPoint(u),taper=Math.min(1,u/.06,(1-u)/.12)*.85+.15,ring=1-.1*Math.pow(Math.abs(Math.sin(u*Math.PI*105)),6),cl=u>.22&&u<.32?1.16:1,k=taper*ring*cl*(u<.5?1.05:.92);
+   for(let j=0;j<=RS;j++){const v=i*(RS+1)+j;const p=V(P.getX(v),P.getY(v),P.getZ(v)).sub(c).multiplyScalar(k).add(c);P.setXYZ(v,p.x,p.y,p.z);
+    const up=N.getY(v),base=cl>1?[.86,.55,.5]:[.72,.38,.36],dk=.78+.22*ring+(up>.55?-.12:0)+(Math.random()-.5)*.04;col.set([base[0]*dk,base[1]*dk*(up>.55?.85:1),base[2]*dk],v*3)}}
+  geo.setAttribute('color',new T.BufferAttribute(col,3));geo.computeVertexNormals();
+  const body=new T.Mesh(geo,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.3,clearcoat:1,clearcoatRoughness:.15,transparent:true,opacity:1}));body.userData.noViv=1;g.add(body);
+  const caps=[];for(let i=0;i<12;i++){const u=.08+i*.07,c=cu.getPoint(u),tg=cu.getTangent(u),n=V(0,1,0).cross(tg).normalize();const pts=[];for(let k=0;k<=10;k++){const a=k/10*Math.PI;pts.push(c.clone().add(n.clone().multiplyScalar(Math.cos(a)*.1)).add(V(0,Math.sin(a)*.1,0)))}caps.push(tube(g,pts,.007,0xe11d2e,{em:0xe11d2e,ei:.4},16))}
+  const dv=tube(g,cu.getPoints(60).map(p=>p.clone().add(V(0,.075,0))),.014,0xb91c1c,{em:0xb91c1c,ei:.3},120);
+  const all=caps.concat([dv]);const fl=[];for(let i=0;i<5;i++){const c=cu.getPoint(.12+i*.18);fl.push(gas(g,c.clone().add(V(0,.75,.4)),c.clone().add(V(0,.1,.05)),3,O2,.04));fl.push(gas(g,c.clone().add(V(.1,-.08,.05)),c.clone().add(V(.15,-.75,.4)),3,CO2,.035))}
+  return {l:[[I('Ылғалды тері (шырыш)','Влажная кожа (слизь)'),cu.getPoint(.6).add(V(0,.1,0)),body],[I('Белдеуше','Поясок'),cu.getPoint(.27).add(V(0,.12,0)),body],[I('Тері астындағы қылтамырлар','Подкожные капилляры'),cu.getPoint(.45).add(V(0,.1,0)),caps],[I('Арқа қан тамыры','Спинной сосуд'),cu.getPoint(.75).add(V(0,.08,0)),dv]],
+   a:(t,on,f)=>{const x=on?XR(f):0;body.material.opacity=1-.55*x;body.material.depthWrite=x<.4;show(all,.25+.75*x);body.position.y=.02*Math.sin(t*2);fl.forEach(q=>q.set(t*.35,on,1))}}}});
 // 4 бунақденелі
 ORG.push({n:I('Бунақденелілер (шегіртке)','Насекомые (кузнечик)'),o:I('Трахеялар','Трахеи'),
  d:I('Ауа тыныс тесіктері (стигмалар) арқылы тармақталған түтіктер – трахеяларға кіріп, тікелей жасушаларға жетеді. Қан газ тасымалдамайды','Воздух через дыхальца (стигмы) входит в ветвящиеся трубочки – трахеи и доходит прямо до клеток. Кровь газы не переносит'),
@@ -111,6 +119,62 @@ ORG.push({n:I('Адам (сүтқоректілер)','Человек (млек�
   return {l:[[I('Өкпе','Лёгкие'),V(-.62,.1,.2),lob],[I('Альвеолалар (өкпе көпіршіктері)','Альвеолы (лёгочные пузырьки)'),V(1.3,.2,.2),alv],[I('Қылтамырлар торы','Капиллярная сеть'),V(1.1,.2,.3),net],[I('Көкет','Диафрагма'),V(-.35,-.6,.3),dia]],
    a:(t,on)=>{const b=Math.sin(t*1.6);w.scale.setScalar(s*(1+.035*b));dia.position.y=-.66-.05*b;lob.forEach(m=>m.scale.set(.25*(1+.04*b),.55*(1+.03*b),.26*(1+.04*b)));alv.forEach((m,i)=>m.scale.setScalar(1+.12*b));fl.forEach(f=>f.set(t*.3,on,1))}}}});
 
+/* ---------- шынайы модельдер (g/*.glb, Objaverse/Sketchfab, CC-BY/CC0 – g/CREDITS.md) ---------- */
+function real(q,url,len,dx,dy){return new Promise(res=>{if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group();w.add(s);const mats=[];
+ s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
+ const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=len/Math.max(sz.x,sz.y,sz.z);w.scale.setScalar(k);w.position.copy(c).multiplyScalar(-k).add(V(dx||0,dy||0,0));q.add(w);
+ w.userData.fade=o=>mats.forEach(M=>{const tr=o<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=o;M.depthWrite=o>.6});res(w)},undefined,()=>res(null))})}
+const show=(arr,o)=>arr.forEach(m=>{m.visible=o>.02;if(m.material){m.material.transparent=true;m.material.opacity=o}});
+const XR=f=>sm(.3,.55,f);   // қадамның ортасынан бастап «рентген»
+// 2 гидра – оқу моделі (кесіндісі бар)
+ORG[1].b=async function(g){const w=await real(g,'g/hydra.glb',2.6,0,-.15);const fl=[];
+ for(let i=0;i<5;i++){const x=-.5+i*.28;fl.push(gas(g,V(x+.9,1.2,.6),V(x*.2,.2+i*.1,.15),3,O2,.04));if(i%2)fl.push(gas(g,V(x*.2,.1,.15),V(x-.9,1.2,.5),3,CO2,.035))}
+ return {l:[[I('Дене қабырғасы: эктодерма және энтодерма','Стенка тела: эктодерма и энтодерма'),V(.05,.25,.1),w],[I('Қармалауыштар','Щупальца'),V(.1,1.0,0),w],[I('Бүршіктену','Почкование'),V(-.8,-.2,0),w]],a:(t,on)=>fl.forEach(f=>f.set(t*.35,on,1))}};
+// 4 шегіртке – трахеялар
+ORG[3].b=async function(g){const w=await real(g,'g/locust.glb',2.6,0,0);const tr=[],sp=[];
+ const main=tube(g,[V(-.75,.12,.05),V(-.3,.18,.1),V(.3,.16,.1),V(.85,.1,.06)],.025,0xffffff,{em:0xffffff,ei:.4},40);tr.push(main);
+ for(let i=0;i<7;i++){const x=-.2+i*.16,p=V(x,.02,.2);const s=sph(g,.03,0x111827,p);sp.push(s);tr.push(tube(g,[p,V(x,.08,.16),V(x,.15,.1)],.014,0xffffff,{em:0xffffff,ei:.4},10));
+  for(let k=0;k<3;k++)tr.push(tube(g,[V(x,.15,.1),V(x+(k-1)*.04,.08,.02),V(x+(k-1)*.07,.03-k*.03,-.05+k*.05)],.007,0xf1f5f9,{em:0xffffff,ei:.3},8))}
+ const all=tr.concat(sp);const fl=sp.map((s,i)=>i%2?gas(g,s.position.clone(),s.position.clone().add(V(.05,.45,.45)),3,CO2,.03):gas(g,s.position.clone().add(V(0,.45,.5)),s.position.clone(),3,O2,.035));
+ return {l:[[I('Тыныс тесіктері (стигмалар)','Дыхальца (стигмы)'),sp[3].position.clone(),sp],[I('Трахеялар','Трахеи'),V(.3,.16,.1),tr],[I('Құрсақ','Брюшко'),V(.5,-.05,.15),w]],
+  a:(t,on,f)=>{const x=on?XR(f):0;if(w)w.userData.fade(1-.7*x);show(all,x);fl.forEach(q=>q.set(t*.35,on&&x>.5,1))}}};
+// 5 балық (сазан/кои) – желбезектер
+ORG[4].b=async function(g){const w=await real(g,'g/koi.glb',2.6,0,0);const arches=[],fil=[];
+ for(let k=0;k<4;k++){const x=-.5+k*.06;const cu=[];for(let i=0;i<=8;i++){const a=-1.1+i/8*2.2;cu.push(V(x,Math.sin(a)*.28,Math.cos(a)*.14))}arches.push(tube(g,cu,.016,0xb91c1c,{em:0xb91c1c,ei:.3},24));
+  for(let i=1;i<8;i++){const p=cu[i];fil.push(cyl(g,p,p.clone().add(V(.1,0,.02)),.011,.004,0xef4444,{em:0xef4444,ei:.3}))}}
+ const all=arches.concat(fil);const fl=[gas(g,V(-1.7,0,0),V(-.6,0,.05),6,O2,.04,V(0,.05,0)),gas(g,V(-.4,0,.12),V(-.1,-.3,.6),5,CO2,.035)];
+ return {l:[[I('Желбезек доғалары','Жаберные дуги'),V(-.47,.2,.1),arches],[I('Желбезек жапырақшалары (қылтамырлар)','Жаберные лепестки (капилляры)'),V(-.4,-.12,.12),fil],[I('Желбезек қақпағы','Жаберная крышка'),V(-.55,-.05,.2),w]],
+  a:(t,on,f)=>{const x=on?XR(f):0;if(w){w.userData.fade(1-.72*x);w.rotation.y=.05*Math.sin(t*1.5)}show(all,x);fl.forEach(q=>q.set(t*.35,on,1))}}};
+// 6 бақа – қапшық тәрізді өкпе + тері
+ORG[5].b=async function(g){const w=await real(g,'g/frog.glb',2.4,0,0);const lungs=[];
+ const tr=tube(g,[V(-.6,.15,0),V(-.4,.12,0),V(-.3,.1,0)],.025,0xf8d7da,{},10);[1,-1].forEach(s=>{tube(g,[V(-.3,.1,0),V(-.22,.1,.1*s)],.02,0xf8d7da,{},8);lungs.push(ell(g,0xf28b9b,V(-.02,.1,.15*s),[.25,.12,.1],{em:0xf28b9b,ei:.25}))});
+ const all=lungs.concat([tr]);const fl=[gas(g,V(-1.5,.45,0),V(-.6,.15,0),5,O2,.04),gas(g,V(.1,.5,.25),V(.2,1.1,.6),3,CO2,.035),gas(g,V(.5,1.1,.2),V(.3,.45,.15),3,O2,.035)];
+ return {l:[[I('Өкпе (қапшық тәрізді)','Лёгкие (мешковидные)'),V(-.02,.1,.15),lungs],[I('Ылғалды тері (тері арқылы тыныс)','Влажная кожа (кожное дыхание)'),V(.3,.4,.2),w],[I('Кеңірдек','Трахея'),V(-.45,.12,0),tr]],
+  a:(t,on,f)=>{const x=on?XR(f):0;if(w)w.userData.fade(1-.68*x);show(all,x);const b=1+.12*Math.sin(t*2.2);lungs.forEach(l=>l.scale.set(.25*b,.12*b,.1*b));fl.forEach(q=>q.set(t*.35,on,1))}}};
+// 7 кесіртке – ұялы өкпе
+ORG[6].b=async function(g){const w=await real(g,'g/lizard.glb',4.6,1.25,0);const lungs=[],cells=[];
+ [1,-1].forEach(s=>{lungs.push(ell(g,0xf28b9b,V(-.55,.05,.07*s),[.28,.07,.06],{op:.6}));for(let k=0;k<8;k++)cells.push(ell(g,0xe2687c,V(-.78+k*.065,.05+((k%3)-1)*.025,.07*s),[.025,.03,.045],{em:0xe2687c,ei:.3}))});
+ const all=lungs.concat(cells);const fl=[gas(g,V(-1.8,.4,0),V(-.95,.05,0),5,O2,.04),gas(g,V(-.5,.1,.1),V(-.4,.8,.5),3,CO2,.035)];
+ return {l:[[I('Ұялы өкпе','Ячеистые лёгкие'),V(-.55,.06,.08),all],[I('Құрғақ, қабыршақты тері','Сухая чешуйчатая кожа'),V(.0,.06,0),w]],
+  a:(t,on,f)=>{const x=on?XR(f):0;if(w)w.userData.fade(1-.7*x);show(all,x);fl.forEach(q=>q.set(t*.35,on,1))}}};
+// 8 құс – өкпе + ауа қапшықтары
+ORG[7].b=async function(g){const w=await real(g,'g/dove.glb',2.6,0,0);const lungs=[],sacs=[];
+ const tr=tube(g,[V(-.72,.62,0),V(-.5,.4,0),V(-.3,.2,0)],.025,0xf8d7da,{},16);
+ [1,-1].forEach(s=>{lungs.push(ell(g,0xe2556b,V(-.15,.15,.1*s),[.2,.09,.06],{em:0xe2556b,ei:.3}));
+  sacs.push(ell(g,0x7dd3fc,V(-.38,.1,.12*s),[.12,.1,.08],{op:.55}),ell(g,0x7dd3fc,V(.12,-.05,.15*s),[.22,.13,.1],{op:.55}),ell(g,0x7dd3fc,V(.35,.02,.1*s),[.15,.1,.08],{op:.55}))});
+ const all=lungs.concat(sacs,[tr]);const air=NH2.flow(g,[V(-1.0,.65,0),V(-.6,.5,0),V(-.3,.2,.05),V(.1,0,.15),V(.35,.02,.1),V(.05,.12,.1),V(-.2,.15,.1),V(-.4,.1,.12),V(-.6,.5,0),V(-1.05,.7,.05)],14,O2,.03);
+ return {l:[[I('Өкпе (губка тәрізді)','Лёгкие (губчатые)'),V(-.15,.15,.1),lungs],[I('Ауа қапшықтары','Воздушные мешки'),V(.12,-.05,.2),sacs],[I('Кеңірдек','Трахея'),V(-.5,.42,0),tr]],
+  a:(t,on,f)=>{const x=on?XR(f):0;if(w)w.userData.fade(1-.72*x);show(all,x);const b=1+.15*Math.sin(t*2.4);sacs.forEach(s=>{s.userData.y=s.userData.y||s.scale.y;s.scale.y=s.userData.y*b});air.set(t*.25,on&&x>.5,1)}}};
+// 9 адам – шынайы өкпе + альвеолалар
+ORG[8].b=async function(g){const w=await real(g,'g/lungs.glb',2.2,-.45,0);
+ const dia=new T.Mesh(new T.SphereGeometry(.6,32,12,0,Math.PI*2,0,Math.PI/2.4),op(0xc46a5a,.85,{ds:1}));dia.scale.set(1.1,.3,.7);dia.position.set(-.45,-1.0,0);g.add(dia);
+ const al=new T.Group();al.position.set(1.15,0,0);g.add(al);const alv=[];
+ cyl(al,V(0,.75,0),V(0,.35,0),.06,.05,0xf3d1d6);for(let i=0;i<9;i++){const a=i/9*Math.PI*2,p=V(Math.cos(a)*.22,.1+Math.sin(i*1.3)*.12,Math.sin(a)*.22);cyl(al,V(0,.35,0),p,.025,.02,0xf3d1d6);alv.push(sph(al,.13,0xf6a5b5,p,null,{op:.85}))}
+ const net=tube(al,[V(-.35,-.25,.2),V(-.2,.1,.3),V(0,.2,.33),V(.2,.1,.3),V(.35,-.25,.2)],.018,0xdc2626,{},30);tube(al,[V(-.35,-.25,.24),V(-.1,-.05,.36),V(.25,-.1,.3)],.016,0x2563eb,{},20);
+ const fl=[NH2.flow(al,[V(0,1.1,0),V(0,.6,0),V(.15,.1,.2)],5,O2,.03),NH2.flow(al,[V(-.1,.1,.2),V(-.05,.6,0),V(-.05,1.1,0)],4,CO2,.028)];
+ return {l:[[I('Өкпе','Лёгкие'),V(-.85,.0,.3),w],[I('Кеңірдек','Трахея'),V(-.45,.85,.1),w],[I('Альвеолалар (өкпе көпіршіктері)','Альвеолы (лёгочные пузырьки)'),V(1.3,.2,.2),alv],[I('Қылтамырлар торы','Капиллярная сеть'),V(1.1,.2,.3),net],[I('Көкет','Диафрагма'),V(-.45,-.95,.3),dia]],
+  a:(t,on)=>{const b=Math.sin(t*1.6);if(w)w.scale.setScalar((w.userData.s0=w.userData.s0||w.scale.x)*(1+.03*b));dia.position.y=-1.0-.05*b;alv.forEach(m=>m.scale.setScalar(1+.12*b));fl.forEach(f=>f.set(t*.3,on,1))}}};
+
 /* ---------- өсімдік ---------- */
 function plant(g){const labs=[],fl=[];
  // жапырақ көлденең кесіндісі + лептесік
@@ -146,16 +210,16 @@ async function resp(g,st){st=st||'';if(st==='plant')return plant(g);
  for(let n=0;n<idx.length;n++){const O=ORG[idx[n]],q=new T.Group();q.position.x=n*SP;strip.add(q);const res=await O.b(q);items.push({q,res,O});
   const ttl=NH2.txt(q,O.n,V(0,1.4,0),.24,{bg:'#0b2a3aee',bc:'#38bdf8',c:'#fff'});const sub=NH2.txt(q,O.o,V(0,1.12,0),.19,{bg:'#0e7490dd',c:'#fff'});
   const num=NH2.txt(q,String(idx[n]+1),V(0,-1.45,0),.34,{bg:'#38bdf8',c:'#06283d'});
-  res.l.forEach((l,j)=>{const a=new T.Object3D();a.position.copy(l[1]);q.add(a);labs.push(L(l[0][0],l[0][1],a,l[2]?[].concat(l[2]).filter(x=>x&&x.isObject3D):[],null,j%2?1:-1,[n-.4,n+.6]))})}
+  res.l.forEach((l,j)=>{const a=new T.Object3D();a.position.copy(l[1]);q.add(a);labs.push(L(l[0][0],l[0][1],a,l[2]?[].concat(l[2]).filter(x=>x&&x.isObject3D):[],null,j%2?1:-1,[n-.03,n+.74]))})}
  /* эволюция сызығы */
  const line=cyl(strip,V(-.5,-1.45,0),V((idx.length-1)*SP+.5,-1.45,0),.02,.02,0x38bdf8,{op:.6});
  const steps=items.map(it=>I(it.O.n[0]+' – '+it.O.o[0].toLowerCase()+'. '+it.O.d[0],it.O.n[1]+' – '+it.O.o[1].toLowerCase()+'. '+it.O.d[1]));
  const anim=p=>{const t=performance.now()/1000;const k=Math.min(items.length-1,Math.max(0,p-.0));const f=k-Math.floor(k);const pos=Math.floor(k)+sm(.75,1,f);strip.position.x=-pos*SP;
-  items.forEach((it,i)=>{const d=Math.abs(i-pos),on=d<.6;it.q.scale.setScalar(1-.35*Math.min(1,d));it.q.visible=d<1.6;it.res.a(t,on)})};
+  items.forEach((it,i)=>{const d=Math.abs(i-pos),on=d<.6;it.q.scale.setScalar(1-.35*Math.min(1,d));it.q.visible=d<1.6;it.res.a(t,on,i===Math.floor(k)?f:0)})};
  anim(0);
  return {lead:1,noViv:1,still:1,view:[.12,.18,1],focus:{p:V(0,.12,0),d:5.0},steps,anim,labels:labs}}
 Object.assign(window.MODELS,{resp:{n:['Тыныс алу мүшелерінің эволюциясы','Эволюция органов дыхания'],view:[.15,.2,1],
- about:['Бір 3D сахнада: амебадан адамға дейін тыныс алу мүшелерінің күрделенуі (салыстырмалы зоология)','В одной 3D-сцене: усложнение органов дыхания от амёбы до человека (сравнительная зоология)'],
+ about:['Бір 3D сахнада: амебадан адамға дейін тыныс алу мүшелерінің күрделенуі (салыстырмалы зоология). Нақты жануарлардың 3D сканерлері; әр қадамның ортасында «рентген» – ішкі мүше көрінеді. Модельдер: ffish.asia, Дарвин мұражайы, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)','В одной 3D-сцене: усложнение органов дыхания от амёбы до человека (сравнительная зоология). 3D-сканы реальных животных; в середине шага «рентген» показывает внутренний орган. Модели: ffish.asia, Дарвиновский музей, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)'],
  states:[{id:'inv',n:['Омыртқасыздар','Беспозвоночные'],d:['Амеба, гидра, жауын құрты, бунақденелі','Амёба, гидра, дождевой червь, насекомое'],v:1},
   {id:'vert',n:['Омыртқалылар','Позвоночные'],d:['Балық, бақа, кесіртке, құс, адам','Рыба, лягушка, ящерица, птица, человек'],v:1},
   {id:'plant',n:['Өсімдіктердің тыныс алуы','Дыхание растений'],d:['Лептесік, жасымықша, тамыр','Устьица, чечевички, корень'],v:1}],build:resp}});

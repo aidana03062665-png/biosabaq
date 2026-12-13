@@ -8,8 +8,8 @@ for dp,dn,fn in os.walk(root):
         if rel.endswith('.png') and not rel.startswith(('icons/','assets/')): continue  # .gitignore: сайтта жоқ
         files.append(rel);h.update(open(os.path.join(dp,f),'rb').read())
 files.sort();ver=h.hexdigest()[:10]
-core=[f for f in files if not f.startswith(('m/','thumbs/','voice/'))]
-rest=[f for f in files if f.startswith(('m/','thumbs/','voice/'))]
+core=[f for f in files if not f.startswith(('m/','thumbs/','voice/','g/'))]
+rest=[f for f in files if f.startswith(('m/','thumbs/','voice/','g/'))]
 sw=f"""/* Автоматты жасалады: tools/mksw.py. Барлық файлды кэшке сақтайды — интернетсіз жұмыс. */
 const V='bios-{ver}';
 const CORE={json.dumps(['./']+core,ensure_ascii=False)};
