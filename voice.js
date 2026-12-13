@@ -12,6 +12,7 @@
  /* Алдын ала жазылған табиғи дауыс (Piper, voice/<key>.m4a, тізімі window.NARR) */
  const pre=t=>{const k=key(t);return window.NARR&&NARR[k]?'voice/'+k+'.m4a':null};
  async function src(t){const b=await get(t);if(b)return URL.createObjectURL(b);return pre(t)}
+ async function playWait(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);return new Promise(res=>{a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))})}
  async function play(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);try{await a.play();return true}catch(e){if(au===a)au=null;return false}}
  let rec=null,recT=null,chunks=[];
  async function start(t,btn){if(rec){finish();return}
@@ -30,5 +31,5 @@
   let lp=null;b.onpointerdown=()=>{lp=setTimeout(async()=>{lp=-1;if(await get(t)&&confirm('Жазбаны өшіру? / Удалить запись?')){await del(t);mark(b,t)}},900)};
   b.onpointerup=b.onpointerleave=()=>{if(lp>0)clearTimeout(lp)};
   b.onclick=e=>{e.stopPropagation();if(lp===-1){lp=null;return}start(t,b)};mark(b,t);return b}
- window.VOICE={get,put,del,play,stop,button,key,src,pre};
+ window.VOICE={get,put,del,play,playWait,stop,button,key,src,pre};
 })();
