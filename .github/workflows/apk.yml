@@ -21,7 +21,7 @@ jobs:
         run: sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />#' android/app/src/main/AndroidManifest.xml && grep -c RECORD_AUDIO android/app/src/main/AndroidManifest.xml
       - name: App icon
         continue-on-error: true
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0f8f83' --iconBackgroundColorDark '#0f8f83' --splashBackgroundColor '#0b1d22' --splashBackgroundColorDark '#0b1d22'
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#04286e' --iconBackgroundColorDark '#04286e' --splashBackgroundColor '#0b1d22' --splashBackgroundColorDark '#0b1d22'
       - run: npx cap sync android
       - name: Build APK
         working-directory: android
