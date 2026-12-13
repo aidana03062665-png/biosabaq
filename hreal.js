@@ -6,9 +6,9 @@ const L=(kz,ru,p,h,info,side,on)=>({t:[kz,ru],p,h:h?[].concat(h):[],info:info||n
 const I=(kz,ru)=>[kz,ru];
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 /* жүктеу + өлшемге келтіру: size – биіктік (fit:'h') немесе ең үлкен өлшем; rot – [x,y,z] */
-function glb(par,url,o){o=o||{};return new Promise(res=>{if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group(),mats=[];if(o.rot)s.rotation.set(o.rot[0],o.rot[1],o.rot[2]);w.add(s);
+function glb(par,url,o){o=o||{};return new Promise(res=>{if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group(),mats=[];if(o.rot){s.rotation.order='YXZ';s.rotation.set(o.rot[0],o.rot[1],o.rot[2])}w.add(s);
  s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material=m.material.clone();m.material.vertexTangents=false;['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
- const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=(o.size||1)/(o.fit==='h'?sz.y:Math.max(sz.x,sz.y,sz.z));w.scale.setScalar(k);
+ const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=(o.size||1)/(o.fit==='h'?sz.y:o.fit==='xy'?Math.max(sz.x,sz.y):Math.max(sz.x,sz.y,sz.z));w.scale.setScalar(k);
  w.position.set(-c.x*k,o.feet?-b.min.y*k:-c.y*k,-c.z*k);if(o.at)w.position.add(o.at);par.add(w);
  w.userData.fade=op=>mats.forEach(M=>{const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.55});w.visibleIf=v=>w.visible=v;res(w)},undefined,()=>res(null))})}
 /* белгі: (x,y) нүктесінен модель бетіне сәуле түсіріп, беттегі нүктені табу */
@@ -68,6 +68,27 @@ async function rlungs(g){const w=await glb(g,'g/lungs.glb',{size:1});
  const t0=performance.now();
  return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2.1},labels:labs,anim:()=>{const t=(performance.now()-t0)/1000;if(w)w.scale.setScalar((w.userData.s0=w.userData.s0||w.scale.x)*(1+.025*Math.sin(t*1.4)))}}}
 
+
+const G2=(url,rx)=>({url,o:{size:1,fit:'xy',rot:[rx||0,0,0]}});
+async function rcell(g,st){const P=st==='plant';const w=await glb(g,P?'g/b_pcell.glb':'g/b_hcell.glb',{size:1,fit:'xy',rot:[.75,0,0]});
+ const labs=P?lab(w,[[I('Жасуша қабырғасы (целлюлоза)','Клеточная стенка (целлюлоза)'),-.4,-.32],[I('Вакуоль (жасуша шырыны)','Вакуоль (клеточный сок)'),-.08,.09],[I('Ядро','Ядро'),.05,-.15],
+   [I('Хлоропласт (фотосинтез)','Хлоропласт (фотосинтез)'),-.27,.27],[I('Митохондрия','Митохондрия'),-.03,.24],[I('Гольджи кешені','Комплекс Гольджи'),.33,.07]])
+  :lab(w,[[I('Ядро','Ядро'),-.12,.07,I('Тұқым қуалау ақпараты (ДНҚ) сақталады','Хранит наследственную информацию (ДНК)')],[I('Эндоплазмалық тор','Эндоплазматическая сеть'),-.24,-.02],[I('Митохондрия («энергия станциясы»)','Митохондрия («энергетическая станция»)'),.26,-.02],
+   [I('Гольджи кешені','Комплекс Гольджи'),.26,.11],[I('Жасуша мембранасы','Клеточная мембрана'),-.33,-.17],[I('Цитоплазма','Цитоплазма'),.06,-.13]]);
+ return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2.1},labels:labs}}
+async function rblood(g){const w=await glb(g,'g/b_rbc.glb',{size:1,fit:'xy',rot:[.9,0,0]});
+ const labs=lab(w,[[I('Эритроциттер (қызыл қан жасушалары)','Эритроциты (красные кровяные клетки)'),-.11,.07,I('Ядросыз, екі жағы ойыс диск; гемоглобин арқылы оттегі тасиды','Без ядра, двояковогнутый диск; переносят кислород с помощью гемоглобина')]]);
+ return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2},labels:labs}}
+async function rteeth(g,st){if(st==='molar'){const w=await glb(g,'g/b_molar.glb',{size:1,fit:'xy'});
+  return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2},labels:lab(w,[[I('Тіс сауыты (эмальмен қапталған)','Коронка (покрыта эмалью)'),0,.32],[I('Тіс мойны','Шейка зуба'),.02,.1],[I('Тіс түбірлері','Корни зуба'),.08,-.29]])}}
+ const w=await glb(g,'g/b_teeth.glb',{size:1,fit:'xy',rot:[.3,0,0]});
+ return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2},labels:lab(w,[[I('Күрек тістер (кеседі)','Резцы (откусывают)'),.03,-.08],[I('Сүйір тістер (жыртады)','Клыки (разрывают)'),-.16,-.02],[I('Кіші және үлкен азу тістер (шайнайды)','Малые и большие коренные (перетирают)'),-.38,.05]])}}
+async function rphage(g){const w=await glb(g,'g/b_phage2.glb',{size:1,fit:'xy'});
+ return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2},labels:lab(w,[[I('Басы – ішінде ДНҚ','Головка – внутри ДНК'),-.01,.38],[I('Құйрық өзегі','Хвостовой стержень'),-.01,.08],[I('Құйрық жіпшелері (бактерияға бекиді)','Хвостовые нити (прикрепляются к бактерии)'),.18,-.14]]),
+  steps:[I('Бактериофаг – бактерияны зақымдайтын вирус','Бактериофаг – вирус, поражающий бактерии'),I('Құйрық жіпшелерімен бактерияға бекіп, ДНҚ-сын ішіне енгізеді','Прикрепляется нитями и впрыскивает ДНК внутрь бактерии')]}}
+async function reye(g){const w=await glb(g,'g/b_eye.glb',{size:1,fit:'xy'});
+ return {lead:1,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2},labels:lab(w,[[I('Нұрлы қабық (түсін береді)','Радужная оболочка (цвет глаза)'),-.12,.01],[I('Қарашық (жарықты өткізеді)','Зрачок (пропускает свет)'),0,0],[I('Ақ қабық','Белочная оболочка (склера)'),-.29,-.2],[I('Мөлдір қабық','Роговица'),.1,.19]])}}
+
 const A=(kz,ru)=>[kz,ru];
 Object.assign(window.MODELS,{
  rbody:{n:A('Шынайы адам анатомиясы','Реалистичная анатомия человека'),view:[0,.08,1],about:A('Текстуралы шынайы модельдер: бұлшықеттер (Diego Luján), қаңқа, ішкі мүшелер. CC BY 4.0','Текстурированные реалистичные модели: мышцы (Diego Luján), скелет, внутренние органы. CC BY 4.0'),build:rbody},
@@ -76,5 +97,10 @@ Object.assign(window.MODELS,{
  rbrain:{n:A('Ми (шынайы)','Головной мозг (реалистичный)'),view:[0,.1,1],about:A('Ми қыртысының бөліктері және олардың қызметі','Доли коры и их функции'),build:rbrain},
  rkidney:{n:A('Бүйрек кесіндісі (шынайы)','Разрез почки (реалистичный)'),view:[0,.05,1],about:A('Қыртыс, милы қабат, бүйрек түбегі, тамырлар','Корковое и мозговое вещество, лоханка, сосуды'),build:rkidney},
  rdigest:{n:A('Ас қорыту жүйесі (шынайы)','Пищеварительная система (реалистичная)'),view:[0,.05,1],about:A('Өңештен тік ішекке дейін','От пищевода до прямой кишки'),build:rdigest},
+ rcell:{n:A('Жасуша (шынайы)','Клетка (реалистичная)'),view:[0,.05,1],about:A('Жануар жасушасы, кесіндісі: органоидтер','Животная клетка в разрезе: органоиды'),states:[{id:'plant',n:A('Өсімдік жасушасы','Растительная клетка'),d:A('Жасуша қабырғасы, вакуоль, хлоропластар','Клеточная стенка, вакуоль, хлоропласты'),v:1}],build:rcell},
+ rblood:{n:A('Эритроциттер (шынайы)','Эритроциты (реалистичные)'),view:[0,.05,1],build:rblood},
+ rteeth:{n:A('Тістер (шынайы)','Зубы (реалистичные)'),view:[0,.05,1],about:A('Тұрақты тістер қатары','Постоянный зубной ряд'),states:[{id:'molar',n:A('Азу тістің құрылысы','Строение коренного зуба'),d:A('Сауыт, мойын, түбір','Коронка, шейка, корень'),v:1}],build:rteeth},
+ rphage:{n:A('Бактериофаг (вирус)','Бактериофаг (вирус)'),view:[0,.05,1],build:rphage},
+ reye:{n:A('Көз алмасы (шынайы)','Глазное яблоко (реалистичное)'),view:[0,.05,1],build:reye},
  rlungs:{n:A('Өкпе (шынайы)','Лёгкие (реалистичные)'),view:[0,.05,1],about:A('Кеңірдек, бронхтар, оң және сол өкпе','Трахея, бронхи, правое и левое лёгкое'),build:rlungs}});
 })();

@@ -18,3 +18,10 @@
 | h_digest.glb | digestive system | 7D_Production | CC BY 4.0 |
 | h_heart.glb | Human heart | Freddan755 | CC BY 4.0 |
 | h_heart4ch.glb | Cardiac Anatomy: Other Half Apical 4 Chamber | eLearning UMCG | CC BY 4.0 |
+| b_hcell.glb | Human Cell | markdragan | CC BY 4.0 |
+| b_pcell.glb | Plant Cell Organelles | cvallance01 | CC BY 4.0 |
+| b_rbc.glb | Red Blood Cells | skaf13 | CC BY 4.0 |
+| b_teeth.glb | Permanent Dentition | Dundee Dental Education Centre | CC BY 4.0 |
+| b_molar.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
+| b_phage2.glb | Bacteriophage | pladius | CC BY 4.0 |
+| b_eye.glb | Realistic Human Eye | Dessen | CC BY 4.0 |
