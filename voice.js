@@ -10,7 +10,7 @@
  let au=null;
  const stop=()=>{if(au){au.pause();au=null}try{speechSynthesis.cancel()}catch(e){}};
  /* Алдын ала жазылған табиғи дауыс (Piper, voice/<key>.m4a, тізімі window.NARR) */
- const pre=t=>{const k=key(t);return window.NARR&&NARR[k]?'voice/'+k+'.m4a':null};
+ const pre=t=>{const k=key(t);const n=window.NARR&&NARR[k];return n?(n===2?'voice/l/':'voice/')+k+'.m4a':null};
  async function src(t){const b=await get(t);if(b)return URL.createObjectURL(b);return pre(t)}
  async function playWait(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);return new Promise(res=>{a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))})}
  async function play(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);try{await a.play();return true}catch(e){if(au===a)au=null;return false}}

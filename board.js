@@ -5,7 +5,7 @@
   const ru=()=>root.lang==='ru';
   let on=get(KEY), mult=parseFloat(get(KM))||1;
   if(on===null){ // бірінші кіру: үлкен сенсорлы экран болса – өзі қосылады
-    on=(matchMedia('(pointer:coarse)').matches&&Math.max(screen.width,innerWidth)>=1500)?'1':'0';
+    on=(matchMedia('(any-pointer:coarse)').matches&&Math.max(screen.width,innerWidth)>=1500)?'1':'0';
   }
   const btn=document.createElement('button');btn.className='bbtn';btn.id='bbtn';
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span></span>';
@@ -14,7 +14,8 @@
   function txt(){btn.querySelector('span').textContent=ru()?'Доска':'Тақта';btn.title=ru()?'Режим интерактивной доски':'Интерактивті тақта режимі';const x=dock.querySelector('.bx');x.textContent='✕';x.title=ru()?'Обычный вид':'Қалыпты түр';dock.querySelector('[data-b=f]').title=ru()?'Во весь экран':'Толық экран';dock.querySelector('[data-b="+"]').title=ru()?'Крупнее':'Үлкейту';dock.querySelector('[data-b="-"]').title=ru()?'Мельче':'Кішірейту'}
   function apply(rerender){
     const b=on==='1';document.body.classList.toggle('board',b);btn.classList.toggle('on',b);
-    const z=b?Math.max(1,Math.min(3,innerWidth/1440))*mult:1;
+    const z=b?Math.max(1,Math.min(3,innerWidth/1440))*mult:(innerWidth>=1600&&!matchMedia('(max-height:500px)').matches?Math.min(2.4,innerWidth/1440):1); // үлкен экран (тақта, 4K): бет өзі үлкейеді
+    document.body.classList.toggle('bigscr',!b&&z>1);
     root.style.zoom=z===1?'':z;window.__Z=z;
     root.style.setProperty('--vh',(innerHeight/z/100)+'px');
     if(rerender)dispatchEvent(new HashChangeEvent('hashchange'));

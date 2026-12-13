@@ -484,4 +484,26 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .cats>div{scroll-margin-top:130px}
 @media(max-width:600px){.labnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
 .ib.tr span{display:inline!important;position:static!important}
-@container (max-width:520px){.ib.tr span{display:none!important}.ib.tr{padding:0 12px!important}}
+
+/* таңдалған бөлік: жасыл (ауру – қызыл) */
+.lbl.on span{background:#16a34a!important;color:#fff!important;border-color:#bbf7d0!important;box-shadow:0 0 0 3px #22c55e66,0 6px 18px #16a34a88;font-weight:800}
+.lbl.on i{background:#22c55e!important;box-shadow:0 0 0 4px #22c55e88,0 0 18px #22c55e!important}
+.lbl.dis.on span{background:#dc2626!important;border-color:#fecaca!important;box-shadow:0 0 0 3px #ef444466,0 6px 18px #dc262688}
+.lbl.dis.on i{background:#ef4444!important;box-shadow:0 0 0 4px #ef444488,0 0 18px #ef4444!important}
+/* тар 3D терезе (сабақ беті, планшет): түймелер сыйсын */
+@container (max-width:760px){.tools{left:12px;flex-wrap:wrap;justify-content:flex-end}.tools .ib span{display:none!important}.tools .ib{padding:0 10px!important}}
+
+/* Толық сабақ субтитрі */
+.lsub{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;background:#0b1d2ee6;color:#fff;border-radius:16px;padding:10px 14px 12px;backdrop-filter:blur(8px);box-shadow:0 8px 24px #0006;max-width:900px;margin:0 auto}
+.lsub-b{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lsub-b b{font-size:12px;opacity:.75;font-weight:700}
+.lsk{background:#ffffff22;border:0;color:#fff;border-radius:999px;width:34px;height:30px;font-size:15px;cursor:pointer}
+.lsub p{margin:4px 0 8px;font-size:clamp(14px,1.7cqi,20px);line-height:1.45}
+.lsub i{display:block;height:4px;border-radius:4px;background:#ffffff26;overflow:hidden}.lsub i u{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#14b8a6);transition:width .5s}
+.ib.tr.lec{background:linear-gradient(135deg,#22c55e,#0e7490)!important}
+
+/* «Сабақты тыңдау» түймесінің жазуы әрқашан көрінсін */
+.tools .ib.tr span{display:inline!important}
+@container (max-width:760px){.tools .ib.tr{order:-1}}
+
+@container (max-width:520px){.mname{display:none!important}.lsub p{font-size:14px;line-height:1.4}}

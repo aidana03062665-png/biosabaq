@@ -9,7 +9,7 @@ for dp,dn,fn in os.walk(root):
         files.append(rel);h.update(open(os.path.join(dp,f),'rb').read())
 files.sort();ver=h.hexdigest()[:10]
 core=[f for f in files if not f.startswith(('m/','thumbs/','voice/','g/'))]
-rest=[f for f in files if f.startswith(('m/','thumbs/','voice/','g/'))]
+rest=[f for f in files if f.startswith(('m/','thumbs/','voice/','g/')) and not f.startswith('voice/l/')]  # voice/l – ұзақ сабақ дыбыстары: ойнатқанда кэштеледі
 sw=f"""/* Автоматты жасалады: tools/mksw.py. Барлық файлды кэшке сақтайды — интернетсіз жұмыс. */
 const V='bios-{ver}';
 const CORE={json.dumps(['./']+core,ensure_ascii=False)};
