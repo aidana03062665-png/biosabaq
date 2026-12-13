@@ -110,15 +110,44 @@ async function anat(g,st){st=st||'';
  else if(st==='nerv'){fade(all('at_skel'),.14);nervLab();focus={p:V(0,1.45,0),d:1.6}}
  return {lead:1,noViv:1,still:0,view:[0,.05,1],focus,steps:steps.length?steps:undefined,anim:anim||undefined,labels:labs}}
 
-/* Ми бөлімдері (үлкейтілген) */
-async function brainparts(g,st){const r=await ld(g,'at_nerv',{col:Object.fromEntries(Object.entries(NERV).map(([k,v])=>[k,v[0]]))});look(r,{roughness:.55,clearcoat:.35});
- const G=r.G,labs=[];const cut=st==='cut';
+/* Ми бөлімдері және олардың қызметі: әр қадамда бір бөлім жанады, одан қызметтеріне сигнал ағады */
+const FN={hemi:[I('Ойлау, сөйлеу','Мышление, речь'),I('Есте сақтау','Память'),I('Ерікті қозғалыс','Произвольные движения'),I('Сезімдерді талдау','Анализ ощущений')],
+ dien:[I('Таламус: сезім сүзгісі','Таламус: фильтр ощущений'),I('Дене температурасы','Температура тела'),I('Аштық, шөлдеу','Голод, жажда'),I('Гипофиз: гормондар','Гипофиз: гормоны')],
+ mid:[I('Көру рефлекстері (қарашық)','Зрительные рефлексы (зрачок)'),I('Есту бағдар рефлексі','Слуховой ориентировочный рефлекс'),I('Бұлшықет тонусы','Тонус мышц')],
+ pons:[I('Шайнау, мимика','Жевание, мимика'),I('Ми бөлімдерін байланыстырады','Связь отделов мозга')],
+ med:[I('Тыныс алу орталығы','Центр дыхания'),I('Жүрек соғуы, қан қысымы','Сердцебиение, давление'),I('Жұту, сілекей бөлу','Глотание, слюноотделение'),I('Жөтелу, түшкіру','Кашель, чихание')],
+ cb:[I('Қозғалыс үйлесімділігі','Координация движений'),I('Тепе-теңдік','Равновесие'),I('Дене қалпы','Поза тела')],
+ cord:[I('Рефлекторлық қызмет','Рефлекторная функция'),I('Өткізгіштік қызмет','Проводниковая функция')]};
+const LOBE={front:[0xf08a8a,I('Маңдай бөлігі','Лобная доля'),[I('Ойлау, жоспарлау','Мышление, планирование'),I('Ерікті қозғалыс (қимыл аймағы)','Произвольные движения (моторная зона)'),I('Сөйлеу (Брока орталығы)','Речь (центр Брока)')]],
+ par:[0x8ec5f0,I('Төбе бөлігі','Теменная доля'),[I('Сипап сезу, ауырсыну','Осязание, боль'),I('Температура сезімі','Чувство температуры'),I('Дене мүшелерінің қалпы','Положение частей тела')]],
+ temp:[0x8ee0a8,I('Самай бөлігі','Височная доля'),[I('Есту','Слух'),I('Иіс сезу','Обоняние'),I('Сөзді түсіну','Понимание речи')]],
+ occ:[0xf0d070,I('Шүйде бөлігі','Затылочная доля'),[I('Көру','Зрение'),I('Көрген бейнені тану','Узнавание образов')]],
+ cb:[0xe86f6f,I('Мишық','Мозжечок'),[I('Қозғалыс үйлесімділігі','Координация движений'),I('Тепе-теңдік','Равновесие')]],
+ bs:[0xf0a040,I('Ми бағаны','Ствол мозга'),[I('Тыныс алу, жүрек соғуы','Дыхание, сердцебиение'),I('Қорғаныш рефлекстері','Защитные рефлексы')]]};
+function tour(g,parts,ids,ctr,R0,view){const X=NH2,badges=[],flows=[];const vd=V(view[0],0,view[2]).normalize(),hz=V(0,1,0).cross(vd).normalize();
+ ids.forEach((id,k)=>{const m=parts[id];if(!m)return;const a=anchor(m,0,0);
+  (id in FN?FN[id]:LOBE[id][2]).forEach((f,j,arr)=>{const col=j%2,row=Math.floor(j/2),nc=Math.min(2,arr.length);
+   const bp=ctr.clone().add(hz.clone().multiplyScalar(nc>1?(col?.9:-.9)*R0:0)).add(V(0,R0*(1.12+row*.36),0)).add(vd.clone().multiplyScalar(R0*.3));
+   const sp=X.txt(g,f,bp,R0*.19,{bg:'#0b2a3aee',bc:'#'+new T.Color(m.material.color).getHexString(),c:'#fff',ro:20});sp.visible=false;badges.push([k,sp,sp.scale.clone()]);
+   const fl=X.flow(g,[a,a.clone().lerp(bp,.5).add(vd.clone().multiplyScalar(R0*.2)),bp],8,m.material.color.getHex(),R0*.02);flows.push([k,fl])})});
+ return p=>{const k=Math.min(ids.length-1,Math.floor(p)),f=p-Math.floor(p),t=performance.now()/1000;
+  ids.forEach((id,i)=>{const m=parts[id];if(!m)return;const on=i===k;m.material.emissive=m.material.color.clone();m.material.emissiveIntensity=on?.25+.2*Math.sin(t*5):0;fade(m,on?1:.28)});
+  badges.forEach(([i,sp,sc])=>{sp.visible=i===k;if(i===k){const s=Math.min(1,f*4);sp.scale.set(sc.x*s,sc.y*s,1)}});
+  flows.forEach(([i,fl])=>fl.set(t*.5,i===k,1))}}
+async function brainparts(g,st){st=st||'';
+ if(st==='lobes'){const r=await ld(g,'brain',{col:Object.fromEntries(Object.entries(LOBE).map(([k,v])=>[k,v[0]])),only:Object.keys(LOBE)});look(r,{roughness:.55,clearcoat:.35});
+  const G=r.G,ids=Object.keys(LOBE).filter(k=>G[k]);const bb=new T.Box3().setFromObject(r.group),ctr=bb.getCenter(V()),R0=bb.getSize(V()).length()/2;
+  const labs=ids.map((id,i)=>L(LOBE[id][1][0],LOBE[id][1][1],anchor(G[id],0,0),[G[id]],null,i%2?1:-1));
+  const steps=ids.map(id=>I(LOBE[id][1][0]+': '+LOBE[id][2].map(x=>x[0].toLowerCase()).join(', '),LOBE[id][1][1]+': '+LOBE[id][2].map(x=>x[1].toLowerCase()).join(', ')));
+  return {lead:1,noViv:1,still:1,view:[.9,.25,.6],focus:{p:ctr.clone().add(V(0,R0*.35,0)),d:R0*5.2},steps,anim:tour(g,G,ids,ctr,R0,[.9,.25,.6]),labels:labs}}
+ const r=await ld(g,'at_nerv',{col:Object.fromEntries(Object.entries(NERV).map(([k,v])=>[k,v[0]]))});look(r,{roughness:.55,clearcoat:.35});
+ const G=r.G,labs=[];const cut=st==='cut'||st==='';
  if(cut&&G.hemi){const pl=new T.Plane(V(-1,0,0),0);G.hemi.material.clippingPlanes=[pl];G.hemi.material.side=T.DoubleSide}
- const steps=[];const order=['hemi','dien','mid','pons','med','cb','cord'];
- order.forEach((id,i)=>{if(!G[id])return;const p=anchor(G[id],cut&&id==='hemi'?1:0,id==='cb'||id==='cord'?-1:1);labs.push(L(NERV[id][1][0],NERV[id][1][1],p,[G[id]],NERV[id][2],i%2?1:-1));steps.push(I(NERV[id][1][0]+': '+NERV[id][2][0],NERV[id][1][1]+': '+NERV[id][2][1]))});
- const ms=order.map(id=>G[id]).filter(Boolean);
- const anim=p=>{const k=Math.min(ms.length-1,Math.floor(p));ms.forEach((m,i)=>{m.material.emissive=new T.Color(i===k?0x332222:0);m.material.emissiveIntensity=i===k?1:0;})};
- return {lead:1,noViv:1,still:0,view:[cut?1:.35,.1,cut?0:1],focus:{p:V(0,1.56,0),d:.55},steps,anim,labels:labs}}
+ const order=['hemi','dien','mid','pons','med','cb','cord'].filter(id=>G[id]);
+ order.forEach((id,i)=>{const p=anchor(G[id],cut&&id==='hemi'?1:0,id==='cb'||id==='cord'?-1:1);labs.push(L(NERV[id][1][0],NERV[id][1][1],p,[G[id]],NERV[id][2],i%2?1:-1))});
+ if(st==='cut'||st==='out')return {lead:1,noViv:1,still:0,view:[st==='cut'?1:.35,.1,st==='cut'?0:1],focus:{p:V(0,1.56,0),d:.55},labels:labs};
+ const ctr=V(0,1.53,0),R0=.11;const steps=order.map(id=>I(NERV[id][1][0]+': '+NERV[id][2][0],NERV[id][1][1]+': '+NERV[id][2][1]));
+ return {lead:1,noViv:1,still:1,view:[1,.12,.08],focus:{p:V(0,1.57,0),d:.7},steps,anim:tour(g,G,order,ctr,R0,[1,.12,.08]),labels:labs}}
 
 /* Бұлшықет ұлпасының түрлері (микроскоп астында) */
 function stripes(c1,c2,n){const cv=document.createElement('canvas');cv.width=32;cv.height=512;const x=cv.getContext('2d');x.fillStyle=c1;x.fillRect(0,0,32,512);x.fillStyle=c2;for(let i=0;i<n;i++)x.fillRect(0,i*512/n,32,512/n*.38);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
@@ -150,9 +179,11 @@ Object.assign(window.MODELS,{
    {id:'org',n:['Ішкі мүшелер','Внутренние органы'],d:['Кеуде және құрсақ қуысының мүшелері','Органы грудной и брюшной полостей'],v:1},
    {id:'nerv',n:['Ми мен жұлын','Головной и спинной мозг'],d:['Орталық жүйке жүйесі','Центральная нервная система'],v:1}],
   build:anat},
- brainparts:{n:['Ми бөлімдері','Отделы головного мозга'],view:[.35,.1,1],
+ brainparts:{n:['Ми бөлімдері және қызметі','Отделы головного мозга и их функции'],view:[1,.12,.08],
   about:['Ми бөлімдері: үлкен ми сыңарлары, аралық ми, ортаңғы ми, ми көпірі, сопақша ми, мишық','Отделы мозга: большие полушария, промежуточный, средний мозг, мост, продолговатый мозг, мозжечок'],
-  states:[{id:'cut',n:['Ортасынан кесінді','Сагиттальный разрез'],d:['Сыңар алынып, ішкі бөлімдер көрінеді','Полушарие снято, видны внутренние отделы'],v:1}],build:brainparts},
+  states:[{id:'cut',n:['Ортасынан кесінді','Сагиттальный разрез'],d:['Сыңар алынып, ішкі бөлімдер көрінеді','Полушарие снято, видны внутренние отделы'],v:1},
+   {id:'out',n:['Сырттан көрінісі','Внешний вид'],d:['Мидың сыртқы көрінісі','Внешний вид мозга'],v:1},
+   {id:'lobes',n:['Үлкен ми қыртысының бөліктері','Доли коры больших полушарий'],d:['Маңдай, төбе, самай, шүйде бөліктері және олардың қызметі','Лобная, теменная, височная, затылочная доли и их функции'],v:1}],build:brainparts},
  mtypes:{n:['Бұлшықет ұлпасының түрлері','Виды мышечной ткани'],view:[0,.25,1],
   about:['Үш түрі: көлденең жолақты қаңқа, бірыңғай салалы (тегіс) және жүрек бұлшықет ұлпасы','Три вида: поперечнополосатая скелетная, гладкая и сердечная мышечная ткань'],
   states:[{id:'sk',n:['Қаңқа (көлденең жолақты)','Скелетная (поперечнополосатая)'],d:['Ерікті, көп ядролы талшықтар','Произвольная, многоядерные волокна'],v:1},{id:'sm',n:['Бірыңғай салалы','Гладкая'],d:['Еріксіз, ұршық тәрізді жасушалар','Непроизвольная, веретеновидные клетки'],v:1},{id:'ca',n:['Жүрек','Сердечная'],d:['Тармақталған жасушалар, қыстырма дискілер','Ветвящиеся клетки, вставочные диски'],v:1}],build:mtypes}});
