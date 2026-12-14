@@ -22,7 +22,7 @@ window.KNR=(function(){
  function svg(sch,L,blank){if(!sch)return'';const it=sch.i.map(z=>z[L]),c=sch.c?sch.c[L]:'';let W=460,o='';
   if(sch.k==='chain'){const n=it.length,per=n<=3?n:(n===4?2:3),rows=Math.ceil(n/per),bw=(W-(per-1)*34)/per,bh=per===3?104:84,H=rows*bh+(rows-1)*44+(c?40:6);
    if(c)o+=`<text x="${W/2}" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#0e7490">${E(c)}</text>`;
-   it.forEach((t,i)=>{const r=Math.floor(i/per),k=r%2?per-1-(i%per):i%per,x=k*(bw+40),y=(c?40:6)+r*(bh+44);o+=box(x,y,bw,bh,t,C[i%C.length],blank&&i>0,per===3?15:17);
+   it.forEach((t,i)=>{const r=Math.floor(i/per),k=r%2?per-1-(i%per):i%per,x=k*(bw+34),y=(c?40:6)+r*(bh+44);o+=box(x,y,bw,bh,t,C[i%C.length],blank&&i>0,per===3?15:17);
     if(i<n-1){const r2=Math.floor((i+1)/per);if(r2===r){const k2=r%2?k-1:k+1;o+=r%2?arr(x-2,y+bh/2,x-32,y+bh/2):arr(x+bw+2,y+bh/2,x+bw+32,y+bh/2)}else o+=arr(x+bw/2,y+bh+2,x+bw/2,y+bh+42)}});
    return `<svg class="kn-svg" viewBox="-10 -4 ${W+20} ${H+12}">${defs}${o}</svg>`}
   if(sch.k==='cycle'){const n=it.length,R=150,cx=W/2,cy=200,bw=150,bh=72;o+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#0e7490">${E(c)}</text>`;
