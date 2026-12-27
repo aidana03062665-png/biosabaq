@@ -11,7 +11,6 @@ set('8.1.6.6','anat','musc',[mt,peel]);
 set('8.1.6.1',null,null,[skel,musc,peel]);
 ['8.1.6.2','8.1.6.3','8.1.6.4'].forEach(c=>set(c,null,null,[skel]));
 set('8.4.4.1',null,null,[skel,musc]);
-set('8.1.5.3','anat','',[]);set('8.1.5.4','anat','',[]);
 set('7.1.7.4','brainparts','',[bpc,nerv]);set('7.1.7.2',null,null,[nerv,bp]);
 set('7.4.2.1',null,null,[peel,org]);set('7.1.6.4',null,null,[skel,musc]);
 set('8.1.3.12',null,null,[vess]);
@@ -29,4 +28,13 @@ const R=[[/жүрек|қан айналым|қан тамыр/i,A('rheart','','�
  [/қан(ның)? құрам|эритроцит|қан жасуш/i,A('rblood','','Эритроциттер','Эритроциты')],[/вирус|бактериофаг/i,A('rphage','','Бактериофаг','Бактериофаг')],
  [/өсімдік жасуша/i,A('rcell','plant','Өсімдік жасушасы','Растительная клетка')],[/жасуша(ның)? (құрылыс|органоид)|органоид|жануар жасуша/i,A('rcell','','Жануар жасушасы','Животная клетка')]];
 [5,6,7,8,9,10,11].forEach(g=>{const G=OG[g]&&OG[g].goals;if(!G)return;for(const c in G){const x=G[c],t=(x.t&&x.t[0])||'';const add=R.filter(r=>r[0].test(t)).map(r=>r[1]);if(add.length)x.m2=add.concat((x.m2||[]).filter(a=>!add.some(b=>b[0]===a[0]&&b[1]===a[1])))}});
+/* мүшенің жұмысы мен аурулары (organs.js, skin.js) – тізімнің ең басына */
+const O=(k,s)=>{const M=MODELS[k],z=((M&&M.states)||[]).find(q=>q.id===s);return z&&A(k,s,z.n[0],z.n[1])},W={
+ '7.1.4.1':['rlungs|gas'],'7.1.4.5':['rlungs|gas'],'7.1.4.6':['rlungs|smk','rlungs|pneu','rlungs|tb','rlungs|asth'],'7.1.7.10':['rlungs|smk','rdigest|cir','rbrain|isch'],
+ '8.1.2.1':['rdigest|path'],'8.1.2.3':['rdigest|path'],'8.1.2.4':['rdigest|ulc','rdigest|app','rdigest|cir'],'8.1.3.9':['rheart|ath'],'8.1.3.11':['rheart|flow'],'8.1.3.12':['rheart|mi','rheart|ath','rbrain|isch','rbrain|hem'],
+ '8.1.4.1':['rlungs|gas'],'8.1.4.2':['rlungs|gas','rlungs|asth'],'8.1.4.3':['rlungs|gas','rlungs|smk'],'9.1.2.1':['rdigest|path'],'9.1.2.2':['rdigest|path'],'9.1.2.4':['rdigest|path'],
+ '8.1.7.1':['reye|work','reye|myo','reye|hyp','reye|cat','reye|glau'],'8.1.7.3':['reye|work'],'7.1.1.3':['fish|in','bird|in'],'7.1.3.6':['rheart|flow','fish|in'],'8.1.3.8':['rheart|flow','fish|in','bird|in'],'8.1.3.10':['fish|in','bird|in'],'7.1.4.4':['fish|in','bird|in'],'8.1.7.8':['bird|in'],
+  '5.5.2.1':['fish|in','bird|in'],'5.5.2.2':['fish|in','bird|in'],'6.4.2.2':['rheart|flow','rlungs|gas','rdigest|path'],'6.4.2.4':['rdigest|path'],'6.4.2.6':['rheart|flow'],'6.4.2.7':['rlungs|gas'],'6.4.2.9':['reye|work'],'6.5.2.6':['rheart|flow'],'10.4.4.2':['rheart|flow','rheart|mi'],'11.4.4.1':['reye|work']};
+for(const c in W)set(c,null,null,W[c].map(q=>O(...q.split('|'))).filter(Boolean));
+['8.1.7.7','8.1.7.8','6.4.2.8','11.1.7.1','11.4.4.1'].forEach(c=>set(c,null,null,[A('skin','','Терінің құрылысы мен жұмысы','Строение и работа кожи')]));
 })();
