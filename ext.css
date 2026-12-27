@@ -541,3 +541,13 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .ws.mini{font-size:13px}.ws.mini .ws-h{display:flex;flex-direction:column;gap:4px;border-bottom:2px solid #0e7490;padding-bottom:6px;margin-bottom:8px}
 .ws.mini .ws-s h5{margin:10px 0 4px;color:#0e7490;font-size:14px}.ws.mini .ws-l{border-bottom:1px solid #cbd5e1;height:20px}.ws.mini .ws-f{margin-top:8px;color:#64748b}
 .ws.mini .ws-bank{background:#f1f5f9;border-radius:8px;padding:5px 9px}
+/* виртуалды зертхана: бүкіл экран */
+.vl-simw{position:relative}
+.vl-fs{display:block;margin:0 0 8px auto;padding:7px 14px;border-radius:12px;border:1px solid #2b6f86;background:#0b2b38;color:#e0f7fa;font:700 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.vl-simw.full{position:fixed;inset:0;z-index:9000;background:#0f2a38;overflow:auto;padding:8px}
+.vl-simw.full .vl-sim{border-radius:0;box-shadow:none;max-width:1500px;margin:0 auto}
+.vl-simw.full .vl-cv{width:auto;max-width:100%;max-height:70vh;margin:0 auto}
+.vl-simw.full .vl-fs{position:fixed;right:14px;top:10px;z-index:3;font-size:22px}
+@media(max-width:560px){.vl-simw.full .vl-cv{max-height:none;width:100%}}
+.vl-in{width:96px;border-radius:10px;border:1px solid #2b6f86;padding:9px;font:700 16px Nunito,system-ui,sans-serif;background:#fff;color:#0b2b33}
+.vl-big{font-size:19px!important;padding:16px 26px!important;min-height:62px;touch-action:none;user-select:none;-webkit-user-select:none}
