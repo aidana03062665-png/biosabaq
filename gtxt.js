@@ -1,0 +1,36 @@
+/* 5, 6, 10, 11 сынып мазмұнын оқитын шағын талдағыш (g5.js, g6.js, g10*.js, g11*.js).
+   Мәтін жолдары: бірінші белгі – өріс түрі, бөлгіш « | », екі тіл әрқашан қатар: қазақша | орысша.
+   # тоқсан | бөлім kz | бөлім ru
+   @ код | 3D модель | күй | қосымша модельдер «кілт:күй:kz=ru; …»
+   T мақсат            L сабақ тақырыбы (бірнешеу болуы мүмкін)   K бағалау критерийі
+   A/B/C минут | сұрақ kz | ru | жауап kz | ru
+   Q сұрақ kz | ru | дұрыс; қате; қате; қате (kz) | ru       H үй жұмысы      Z негізгі сұрақ
+   D термин kz | ru | анықтама kz | ru        S chain/branch/cycle | атауы kz | ru | kz=ru; kz=ru
+   V кесте: ұяшықтар kz=ru | kz=ru (бірінші V – тақырып жолы)      M есте сақта kz | ru
+   Нәтижесі goals8.js, ktp.js, kons.js форматына сай: OG, KTPL, KTPG, KN, сонымен бірге CURR (сабақтар) және TB (тест). */
+(function(){
+const P=s=>s.split('|').map(x=>x.trim()),pair=s=>{const a=s.split('=').map(x=>x.trim());return [a[0],a.length>1?a[1]:a[0]]},list=s=>s.split(';').map(x=>x.trim()).filter(Boolean);
+window.GTXT=function(g,src){
+ window.OG=window.OG||{};const O=OG[g]=OG[g]||{goals:{}};window.KTPL=window.KTPL||{};const L=KTPL[g]=KTPL[g]||[];
+ window.KTPG=window.KTPG||{};const KG=KTPG[g]=KTPG[g]||{};window.KN=window.KN||{};window.TB=window.TB||{};
+ const C=window.CURR&&CURR[g];if(C&&!C.g399){C.g399=1;C.secs=[]}
+ let q=1,sec=['',''],s=null,x=null,k=null,code='',les=0,bank=null;
+ src.split('\n').forEach(ln=>{ln=ln.trim();if(!ln)return;const f=ln[0],a=P(ln.slice(1).trim());
+  if(f==='#'){q=+a[0];sec=[a[1],a[2]];s=C?{n:sec,tp:[]}:null;if(s)C.secs.push(s);return}
+  if(f==='@'){code=a[0];les=0;x=O.goals[code]={t:['',''],m:a[1],s:a[2]||'',cr:[[],[]],ta:[],q:[],hw:['','']};k=KN[code]={def:[],mem:[],q:[]};
+   if(a[3])x.m2=list(a[3]).map(z=>{const b=z.split(':');return [b[0],b[1]||'',pair(b[2]||'3D')]});return}
+  if(f==='T'){x.t=a;KG[code]=a[0]}
+  else if(f==='L'){L.push([L.length+1,q,sec[0],a[0],[code],'',a[1],sec[1]]);
+   if(s){const id=g+'-g'+code.split('.').slice(1).join('')+(les?'-'+(les+1):'');s.tp.push({id,t:a,m:x.m,s:x.s,g:[code,x.t[0],x.t[1]]});if(!les)bank=TB[id]=x.q}les++}
+  else if(f==='K'){x.cr[0].push(a[0]);x.cr[1].push(a[1])}
+  else if(f==='A'||f==='B'||f==='C'){x.ta.push({lv:f,min:+a[0],q:[a[1],a[2]],a:a[3]?[a[3],a[4]]:null});if(k.q.length<3)k.q.push([a[1],a[2]])}
+  else if(f==='Q')x.q.push([a[0],a[1],list(a[2]),list(a[3])]);
+  else if(f==='H')x.hw=a;else if(f==='Z')x.key=a;
+  else if(f==='D')k.def.push([[a[0],a[1]],[a[2],a[3]]]);
+  else if(f==='S')k.sch={k:a[0],c:[a[1],a[2]],i:list(a[3]).map(pair)};
+  else if(f==='V'){const r=a.map(pair);if(k.tb)k.tb.r.push(r);else k.tb={h:r,r:[]}}
+  else if(f==='M')k.mem.push(a)});
+ /* дәптерге: анықтамалар + есте сақта */
+ for(const c in O.goals){const n=KN[c];if(n&&!n.nb)n.nb=n.def.map(d=>[d[0][0]+' – '+d[1][0],d[0][1]+' – '+d[1][1]]).concat(n.mem)}
+};
+})();
