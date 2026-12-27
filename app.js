@@ -1,6 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s===undefined||s===null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* әділ араластыру (Фишер–Йейтс) */
 const mixA=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let LG=0;try{LG=+localStorage.getItem('bios_lang')||0}catch(e){}
@@ -49,7 +49,7 @@ const toast=m=>{const d=document.createElement('div');d.className='toast';d.text
 /* ---------- сақтау ---------- */
 const Store={db:null,uid:null,c:{},q:{},
  async get(k,def){if(k in this.c)return this.c[k];let v;if(this.db){try{const s=await this.db.doc(`data/users/${this.uid}/${k}`).get();if(s.exists)v=JSON.parse(s.data().json)}catch(e){}}
-  if(v===undefined){try{const r=localStorage.getItem('bios_'+k);if(r)v=JSON.parse(r)}catch(e){}}this.c[k]=v??def;return this.c[k]},
+  if(v===undefined){try{const r=localStorage.getItem('bios_'+k);if(r)v=JSON.parse(r)}catch(e){}}this.c[k]=v===undefined||v===null?def:v;return this.c[k]},
  set(k,v){this.c[k]=v;try{localStorage.setItem('bios_'+k,JSON.stringify(v))}catch(e){}if(!this.db)return;clearTimeout(this.q[k+'t']);this.q[k+'t']=setTimeout(()=>{this.q[k]=(this.q[k]||Promise.resolve()).then(()=>this.db.doc(`data/users/${this.uid}/${k}`).set({json:JSON.stringify(this.c[k])})).catch(()=>{})},500)}};
 let SAMPLE=null,DL=null;
 (async()=>{if(!window.claude||!claude.use)return;
@@ -60,7 +60,7 @@ let SAMPLE=null,DL=null;
 /* ---------- ЖИ ---------- */
 async function ask(prompt,out,opts={}){if(!SAMPLE){toast(t('aiNo'));return null}
  out.innerHTML=`<p class="note"><span class="spin"></span> ${t('think')}</p>`;
- try{const r=await SAMPLE(prompt,{modelTier:opts.tier||'default',cache:opts.cache??false,onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text);return r.text}
+ try{const r=await SAMPLE(prompt,{modelTier:opts.tier||'default',cache:opts.cache||false,onText:({text})=>{out.innerHTML=md(text)}});out.innerHTML=md(r.text);return r.text}
  catch(e){if(e.code==='not_granted'||e.code==='sampling_disabled'){SAMPLE=null;$$('.needai').forEach(b=>b.disabled=true)}out.innerHTML=e.text?md(e.text):`<p class="note">${t('errAi')}</p>`;return e.text||null}}
 const LNAME=()=>LG?'на русском языке':'қазақ тілінде';
 function md(s){const L=String(s||'').split('\n');let h='',list=null,tbl=null;
@@ -76,11 +76,11 @@ function md(s){const L=String(s||'').split('\n');let h='',list=null,tbl=null;
  close();return h}
 
 /* ---------- Word (.docx) ---------- */
-const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const xe=s=>String(s===undefined||s===null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function runs(text,b){return String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s=>{const bb=b||/^\*\*.*\*\*$/.test(s);s=s.replace(/^\*\*|\*\*$/g,'');return `<w:r><w:rPr>${bb?'<w:b/>':''}<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${xe(s)}</w:t></w:r>`}).join('')}
-const P=(text,o={})=>`<w:p><w:pPr>${o.c?'<w:jc w:val="center"/>':''}<w:spacing w:after="${o.a??60}"/></w:pPr>${runs(text,o.b)}</w:p>`;
+const P=(text,o={})=>`<w:p><w:pPr>${o.c?'<w:jc w:val="center"/>':''}<w:spacing w:after="${o.a===undefined?60:o.a}"/></w:pPr>${runs(text,o.b)}</w:p>`;
 function TBL(rows,widths){const tw=widths.reduce((a,b)=>a+b,0);return `<w:tbl><w:tblPr><w:tblW w:w="${tw}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:color="000000"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
- rows.map(r=>`<w:tr>${r.cells.map((c,i)=>{const span=c.span||1,w=widths.slice(i,i+span).reduce((a,b)=>a+b,0);return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span>1?`<w:gridSpan w:val="${span}"/>`:''}${r.h?'<w:shd w:val="clear" w:color="auto" w:fill="D9EAD3"/>':''}</w:tcPr>${String(c.t??'').split('\n').map(x=>P(x,{b:r.h||c.b,a:0})).join('')||P('')}</w:tc>`}).join('')}</w:tr>`).join('')+'</w:tbl>'+P('')}
+ rows.map(r=>`<w:tr>${r.cells.map((c,i)=>{const span=c.span||1,w=widths.slice(i,i+span).reduce((a,b)=>a+b,0);return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span>1?`<w:gridSpan w:val="${span}"/>`:''}${r.h?'<w:shd w:val="clear" w:color="auto" w:fill="D9EAD3"/>':''}</w:tcPr>${String(c.t===undefined||c.t===null?'':c.t).split('\n').map(x=>P(x,{b:r.h||c.b,a:0})).join('')||P('')}</w:tc>`}).join('')}</w:tr>`).join('')+'</w:tbl>'+P('')}
 function mdDocx(s){const out=[];let tb=null;const flush=()=>{if(tb){const n=Math.max(...tb.map(r=>r.length));out.push(TBL(tb.map((r,i)=>({h:i===0,cells:Array.from({length:n},(_,k)=>({t:(r[k]||'').trim()}))})),Array(n).fill(Math.floor(9600/n))));tb=null}};
  for(const l of String(s).split('\n')){if(/^\s*\|/.test(l)){const c=l.trim().replace(/^\||\|$/g,'').split('|');if(c.every(x=>/^\s*:?-+:?\s*$/.test(x)))continue;(tb=tb||[]).push(c);continue}flush();let m;
   if(m=l.match(/^#{1,6}\s+(.*)/))out.push(P(m[1],{b:1,a:120}));else if(m=l.match(/^\s*[-*•]\s+(.*)/))out.push(P('• '+m[1]));else if(l.trim())out.push(P(l))}
@@ -680,7 +680,7 @@ function sheetHTML(tp,g,v,qs){const L='АӘБВ'.split('');const LA=LG?['А','Б
  <ol class="cols2">${qs.map(q=>`<li><p>${esc(q.q[LG])}</p><div class="ops">${q.o.map((o,i)=>`<div class="op"><i>${LA[i]})</i> ${esc(o[LG])}</div>`).join('')}</div></li>`).join('')}</ol>
  <div class="skey"><b>${LG?'Ключ':'Жауап кілті'} (${LG?'вариант':'нұсқа'} ${v}):</b> ${qs.map((q,i)=>`${i+1}–${LA[q.a]}`).join(', ')}</div></div>`}
 function testDocx(tp,g,vs){const LA=LG?['А','Б','В','Г']:['А','Ә','Б','В'];const pg='<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="680" w:bottom="680" w:left="850" w:header="0" w:footer="0" w:gutter="0"/>';
- const R=(s,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}<w:sz w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${xe(s)}</w:t></w:r>`;const Pp=(c,o={})=>`<w:p><w:pPr><w:spacing w:after="${o.a??20}" w:line="240" w:lineRule="auto"/>${o.keep?'<w:keepNext/>':''}${o.ind?'<w:ind w:left="200"/>':''}</w:pPr>${c}</w:p>`;
+ const R=(s,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}<w:sz w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${xe(s)}</w:t></w:r>`;const Pp=(c,o={})=>`<w:p><w:pPr><w:spacing w:after="${o.a===undefined?20:o.a}" w:line="240" w:lineRule="auto"/>${o.keep?'<w:keepNext/>':''}${o.ind?'<w:ind w:left="200"/>':''}</w:pPr>${c}</w:p>`;
  let body='';const keys=[];vs.forEach((v,vi)=>{const qs=testVar(tp.id,v,TS.ai[tp.id]);
   body+=Pp(R(`${tp.t[LG]} — ${g} ${t('grade')}, ${LG?'вариант':'нұсқа'} ${v}`,{b:1,sz:24}),{a:40})+Pp(R(`${LG?'Ф.И.':'Аты-жөні'}: ______________________   ${LG?'Класс':'Сынып'}: ______   ${LG?'Дата':'Күні'}: ________`,{sz:20}),{a:80});
   body+=`<w:p><w:pPr><w:sectPr><w:type w:val="${vi?'nextPage':'continuous'}"/>${pg}<w:cols w:num="1"/></w:sectPr></w:pPr></w:p>`;
