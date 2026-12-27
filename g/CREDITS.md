@@ -75,3 +75,4 @@
 | f_trilo.glb | Trilobite: Elrathia kingii (PRI 76837) | DigitalAtlasOfAncientLife | CC0 |
 | z_strawb.glb | Forest Strawberry - Macro scan | nikska | CC BY 4.0 |
 | z_cow.glb | Cow Skin | gscreations2508 | CC BY 4.0 |
+| z_tooth.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
