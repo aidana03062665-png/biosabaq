@@ -1,7 +1,7 @@
 /* mono – қосжарнақты мен даражарнақты өсімдіктерді салыстыру (тұқым, тамыр, жапырақ, сабақ, гүл, мысалдар; сол жақта – қосжарнақты, оң жақта – даражарнақты).
    modv – өзгергіштік: '' модификациялық (жебежапырақ, бақбақ, гималай қояны, вариациялық қисық), kind – үздік және үздіксіз, тұқым қуалайтын мен қуаламайтын */
 (function(){
-const {T,V,C,PM,add,sm,rnd,seed,noise,paint}=NH;const {cloud,ball}=PATH;const {L,I,out,meshes}=ZR;const {lump,taper,inst}=BIO;const {limb,at,G,quiet,stg,show,leaf,soilC,oval,lance,teeth,leafTex}=BOT3;const mm=PLANT3.mm;
+const {T,V,C,PM,add,sm,rnd,seed,noise,paint}=NH;const {cloud,ball}=PATH;const {L,I,out,meshes}=ZR;const {lump,taper,inst}=BIO;const {limb,at,G,quiet,stg,show,soilC,oval,lance,teeth,leafTex}=BOT3;const leaf=(...a)=>{const m=BOT3.leaf(...a);m.material.emissiveIntensity=.75;return m};const mm=PLANT3.mm;
 const TAU=6.28318,M4=T.Matrix4,NR=()=>innerWidth<700,clamp=x=>Math.max(0,Math.min(1,x)),r2=a=>(rnd()-.5)*2*a;
 const X=(i,kz,ru,p,sd,inf,h,o)=>Object.assign(L(kz,ru,p,(h||[]).filter(Boolean),inf||null,sd),at(i),o||{});
 const tx=(S,s,p,h,o)=>NH2.txt(S,s,p,(h||.24)*(NR()?1.55:1),Object.assign({bg:'#0007'},o||{}));
