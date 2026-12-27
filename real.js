@@ -201,5 +201,5 @@ async function loadSet(key,o){o=o||{};const M=await man(),S=M.sets[key],D=SETS[k
   const mat=new T.MeshPhysicalMaterial({color:col,roughness:.45,clearcoat:.5,clearcoatRoughness:.35,transparent:op<1,opacity:op,depthWrite:op>=.6,side:op<1?T.DoubleSide:T.FrontSide});
   const m=new T.Mesh(geo,mat);m.userData.part=g.id;grp.add(m);G[g.id]=m}
  return {group:grp,G,info:id=>(D.g[id]||[])}}
-window.REAL={load:loadSet,parts:k=>Object.values(SETS[k].g).map(d=>({t:d[1],info:d[2]})),has:k=>!!SETS[k],states:k=>(SETS[k]&&SETS[k].states)||[],name:k=>SETS[k]&&SETS[k].n,build,credit:'BodyParts3D © DBCLS, CC BY 4.0'};
+window.REAL={load:loadSet,parts:k=>Object.values(SETS[k].g).map(d=>({t:d[1],info:d[2]})),has:k=>!!SETS[k]&&!(window.HEAD3&&(k==="nose"||k==="mouth")),states:k=>(SETS[k]&&SETS[k].states)||[],name:k=>SETS[k]&&SETS[k].n,build,credit:'BodyParts3D © DBCLS, CC BY 4.0'};
 })();
