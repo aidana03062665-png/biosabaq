@@ -22,12 +22,12 @@ function G(x,t){const f=Math.floor(t*FPS),boil=Math.floor(f/2);let pat=null;
   heartShape(cx,cy,s){const o=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const px=16*Math.pow(Math.sin(a),3),py=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));o.push([cx+px*s,cy+py*s])}return o},
   path(pts){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()},
   /* қағаз бөлігі: көлеңке + түс + текстура + ақ жиек */
-  paper(pts,col,o={}){const p=g.jit(pts,o.j??1.3,o.k||0);x.save();if(o.a!=null)x.globalAlpha=o.a;
-   x.shadowColor='rgba(40,20,0,.38)';x.shadowBlur=o.sb??7;x.shadowOffsetX=o.so??4;x.shadowOffsetY=(o.so??4)+2;g.path(p);x.fillStyle=o.edge||'#fbf6ec';x.fill();x.restore();
+  paper(pts,col,o={}){const p=g.jit(pts,(o.j==null?1.3:o.j),o.k||0);x.save();if(o.a!=null)x.globalAlpha=o.a;
+   x.shadowColor='rgba(40,20,0,.38)';x.shadowBlur=(o.sb==null?7:o.sb);x.shadowOffsetX=(o.so==null?4:o.so);x.shadowOffsetY=((o.so==null?4:o.so))+2;g.path(p);x.fillStyle=o.edge||'#fbf6ec';x.fill();x.restore();
    x.save();if(o.a!=null)x.globalAlpha=o.a;const q=o.edge===false?p:p.map(v=>v);g.path(q);x.clip();
    const cx=q.reduce((a,v)=>a+v[0],0)/q.length,cy=q.reduce((a,v)=>a+v[1],0)/q.length;
    x.beginPath();g.path(g.jit(pts.map(v=>[cx+(v[0]-cx)*.985-.6,cy+(v[1]-cy)*.985-.6]),1.3,o.k||0));x.fillStyle=col;x.fill();
-   if(!pat)pat=x.createPattern(tex||(tex=mkTex()),'repeat');x.globalCompositeOperation='multiply';x.globalAlpha=(o.a??1)*.35;x.fillStyle=pat;x.fillRect(cx-400,cy-400,800,800);x.restore()},
+   if(!pat)pat=x.createPattern(tex||(tex=mkTex()),'repeat');x.globalCompositeOperation='multiply';x.globalAlpha=((o.a==null?1:o.a))*.35;x.fillStyle=pat;x.fillRect(cx-400,cy-400,800,800);x.restore()},
   /* қағаз жолақ-түтік */
   tube(pts,w,col,o={}){const L=[],R=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const ww=typeof w==='function'?w(i/(pts.length-1)):w;L.push([pts[i][0]-dy*ww/2,pts[i][1]+dx*ww/2]);R.push([pts[i][0]+dy*ww/2,pts[i][1]-dx*ww/2])}g.paper(L.concat(R.reverse()),col,o)},
   /* белгі: ақ қағаз + скотч */
@@ -69,7 +69,7 @@ function heartDiagram(g,cx,cy,s,o={}){const P=(a,b)=>[cx+a*s,cy+b*s];const pts=a
  // перде
  g.paper(pts([[-6,-20],[8,-20],[10,230],[-4,230]]),'#f3e3c9',{k:36,j:.8});
  // қақпақшалар
- const vo=o.valve??0;g.paper(pts([[-170,30],[-90+vo*-20,40+vo*45],[-90,30]]),'#fff6e0',{k:37,j:.6,sb:3});g.paper(pts([[-90,30],[-15+vo*-10,40+vo*45],[-15,30]]),'#fff6e0',{k:38,j:.6,sb:3});
+ const vo=(o.valve==null?0:o.valve);g.paper(pts([[-170,30],[-90+vo*-20,40+vo*45],[-90,30]]),'#fff6e0',{k:37,j:.6,sb:3});g.paper(pts([[-90,30],[-15+vo*-10,40+vo*45],[-15,30]]),'#fff6e0',{k:38,j:.6,sb:3});
  g.paper(pts([[15,22],[95+vo*10,32+vo*45],[95,22]]),'#fff6e0',{k:39,j:.6,sb:3});g.paper(pts([[95,22],[190+vo*-10,32+vo*45],[190,22]]),'#fff6e0',{k:40,j:.6,sb:3});
  if(o.ath){const gr=o.ath;g.paper(g.ell(P(232,-10)[0],P(232,-10)[1],18*s*gr,26*s*gr,18),YEL,{k:41})}}
 const HEART={id:'heart',dur:118,
