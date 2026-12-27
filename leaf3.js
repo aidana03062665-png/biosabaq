@@ -7,6 +7,7 @@ const X=3,Z=1.15,LOW=()=>!!window.__LITE;
 const cell=(c,op,o)=>{const m=PM(c,Object.assign({r:.35,cc:.5,op},o||{}));m.depthWrite=false;m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n{float rf=1.-abs(dot(normalize(normal),normalize(vViewPosition)));gl_FragColor.a=min(1.,gl_FragColor.a*(.55+2.1*rf*rf));}')};m.customProgramCacheKey=()=>'leafcell';return m};
 const se=(p,w,h,q)=>{const g=new T.SphereGeometry(1,w||18,h||14),a=g.attributes.position,f=(v,k)=>Math.sign(v)*Math.pow(Math.abs(v),k);for(let i=0;i<a.count;i++)a.setXYZ(i,f(a.getX(i),p),f(a.getY(i),q||p),f(a.getZ(i),p));g.computeVertexNormals();return g};
 const inst=(g,geo,mat,ms,ro)=>{const m=new T.InstancedMesh(geo,mat,Math.max(1,ms.length)),q=new T.Object3D();ms.forEach((e,i)=>{q.position.copy(e[0]);q.scale.set(e[1][0],e[1][1],e[1][2]);q.rotation.set(...(e[2]||[0,0,0]));q.updateMatrix();m.setMatrixAt(i,q.matrix)});m.frustumCulled=false;m.userData.noViv=m.userData.noHR=1;m.renderOrder=ro||0;g.add(m);return m};
+window.BIO={cell,se,inst};
 const STM=[[-1.95,Z-.02,1],[-.95,-.5,0],[1.2,.35,0],[2.35,-.45,0]];
 function leaf(g,st){seed(31);const w=new T.Group();g.add(w);const ph=st==='ph',tr=st==='tr';
  /* эпидерма */

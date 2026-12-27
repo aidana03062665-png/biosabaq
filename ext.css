@@ -648,3 +648,19 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .mname{top:62px!important;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 @media(max-width:600px){.mname{display:none!important}}
 }
+
+/* Телефонда: модель үстінде нөмір, атаулар астында */
+.lbls.num .lbl::after,.lbls.num .lbl span{display:none!important}
+.lbls.num .lbl{padding:0;translate:none!important}
+.lbls.num .lbl i{width:22px;height:22px;margin:-11px 0 0 -11px;display:grid;place-items:center;background:#26362ee6;color:#fff;box-shadow:0 0 0 1.5px #ffffffd9,0 2px 6px #0006;font:700 11.5px/1 var(--fb,sans-serif);font-style:normal;position:relative}
+.lbls.num .lbl i::before{content:attr(data-n)}
+.lbls.num .lbl::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.lbls.num .lbl.dis i{background:#a8484c}
+.lbls.num .lbl.on i{background:var(--gold2,#e3c98a);color:#26332b;transform:scale(1.25)}
+.nleg{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.nleg[hidden],.nleg button[hidden]{display:none}
+.nleg button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 var(--fb,sans-serif);text-align:left;cursor:pointer}
+.nleg b{flex:none;min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--v);color:#fff;font-size:12px}
+.nleg .dis b{background:var(--acc)}
+.nleg .on{background:var(--gold2,#e3c98a);color:#26332b;border-color:transparent}
+@media(max-width:600px){.stage{height:clamp(300px,calc(var(--vh,1vh) * 50),440px)}.pmain .stage,.ab-lv .stage{height:auto}.tools{flex-wrap:nowrap;gap:6px}.tools .ib{min-width:38px;height:38px;padding:0 9px!important}.tools .ib.tr{flex:none}.tools [data-a=lt],.tools [data-a=bg],.tools [data-a=rs]{display:none}.logo{font-size:18px;gap:6px}.logo svg{width:30px;height:30px}}
