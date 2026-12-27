@@ -85,6 +85,11 @@
 | z_cone.glb | Pine Cone from Turkey | nikska | CC BY 4.0 |
 | f_tric.glb | Triceratops | geoffreymarchal | CC BY 4.0 (тұғыры алынған, түсі өзгертілген) |
 | f_smil.glb | Smilodon Saber-toothed tiger | Ars.archeo | CC BY 4.0 |
+| z_pepper.glb | Red Pepper 3D Scan - Artec Spider | cimtech | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_cabb.glb | Cabbage | FFT_kedar | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_lemon.glb | Lemon 1 | dazzzz | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_bread.glb | Bread | ChemicalXandco | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_walnut.glb | Walnuts in a wooden bowl | blenderboom | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 
 - `p_resp.glb`, `p_photo.glb` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 5LDW, 1BGY, 1OCC, 5ARA, 1HRC, 3WU2, 1VF5, 1JB0, 6FKF. `poly3d.js`: 4HHB, 1MBN, 1IGT, 5PEP, 4INS, 1BKV, 1UBQ.
 - `p_gen.glb`, `gen7d.js` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 1AOI (nucleosome), 1TAQ, 2J1N (OmpC porin), 1IGT, 2E2I (RNA polymerase II).

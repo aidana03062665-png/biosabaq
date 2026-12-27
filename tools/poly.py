@@ -86,6 +86,9 @@ OUT['glc'] = dump(mol(GLCA)); OUT['fru'] = dump(mol('OC[C@H]1O[C@](O)(CO)[C@@H](
 suc = mol('OC[C@H]1O[C@H](O[C@]2(CO)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O'); OUT['suc'] = dump(suc)
 OUT['aa'] = dump(mol('C[C@H](N)C(=O)O')); OUT['nuc'] = dump(mol('C1[C@@H]([C@H](O[C@H]1N2C=NC3=C(N=CN=C32)N)COP(=O)(O)O)O', 11))  # ДНҚ нуклеотиді (дезоксиаденозинмонофосфат)
 
+# дәрумендер: A (ретинол), B1 (тиамин), C (аскорбин қышқылы), D3 (холекальциферол)
+OUT['va'] = dump(mol('CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/CO)/C)/C')); OUT['vb'] = dump(mol('CC1=C(SC=[N+]1CC2=CN=C(N=C2N)C)CCO'))
+OUT['vc'] = dump(mol('OC[C@H](O)[C@H]1OC(=O)C(O)=C1O')); OUT['vd'] = dump(mol('C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CCC/C2=C\\C=C/3\\C[C@H](CCC3=C)O)C'))
 # екі бөлікке бөлу: байланыс жасалғанға дейінгі екі молекула (бөлінген су атомдарымен)
 def split(m, a, b, oh):  # a–b байланысы үзіледі; oh='a' болса, a-ға OH, b-ға H қосылады
     X = m.GetConformer().GetPositions(); e = Chem.EditableMol(m); e.RemoveBond(a, b); fr = Chem.GetMolFrags(e.GetMol()); fr = sorted(fr, key=lambda f: a not in f)
