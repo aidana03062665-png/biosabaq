@@ -21,6 +21,7 @@ function shorts(skinMesh){const P=skinMesh.geometry.attributes.position;
  for(let j=0;j<NY;j++)for(let k=0;k<NA;k++){const a=j*NA+k,b=j*NA+(k+1)%NA,c=a+NA,d=b+NA;idx.push(a,c,b,b,c,d)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0x2f6fb0,roughness:.85,side:T.DoubleSide}));m.userData.noViv=1;return m}
+window.ATLAS={shorts};
 function look(r,o){Object.values(r.G).forEach(m=>{Object.assign(m.material,o);m.material.needsUpdate=true})}
 function fade(meshes,op){[].concat(meshes).forEach(m=>{if(!m)return;const M=m.material;m.visible=op>.01;const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.6})}
 /* белгі нүктесі: мүшенің бетіндегі нүкте (side: дененің қай жағы, face: +1 алды, -1 арты) */
