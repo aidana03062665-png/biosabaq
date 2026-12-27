@@ -179,6 +179,7 @@ body.board .ks-b li{font-size:1.1em}
 .vl-ctl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .vl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vl-lbl{font-weight:800;font-size:14px;color:#b5cdbb;margin-right:4px}
+.vl-sim .chip{max-width:100%;white-space:normal;text-align:start}
 .vl-sim .chip{background:#3a5245;color:#e6eee6;border-color:#5b7a68}.vl-sim .chip.on{background:linear-gradient(135deg,#9db9a6,#7d9c89);color:#fff;border-color:transparent}
 .vl-sim .btn.o{background:#3a5245;color:#e6eee6;border-color:#5b7a68}
 .vl-sl{display:block;font-size:13px;font-weight:700;color:#c0d1c4;gap:2px;min-width:150px}.vl-sl.wide{min-width:260px;flex:1}.vl-sl input[type=range]{display:block;width:100%;accent-color:#9db9a6}
