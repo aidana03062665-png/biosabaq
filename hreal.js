@@ -6,12 +6,11 @@ const L=(kz,ru,p,h,info,side,on)=>({t:[kz,ru],p,h:h?[].concat(h):[],info:info||n
 const I=(kz,ru)=>[kz,ru];
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 /* жүктеу + өлшемге келтіру: size – биіктік (fit:'h') немесе ең үлкен өлшем; rot – [x,y,z] */
-const LITEV=['g/h_ecorche.glb','g/h_skeleton.glb','g/b_pcell.glb','g/b_hcell.glb','g/lungs.glb','g/frog.glb','g/lizard.glb','g/locust.glb','g/h_heart4ch.glb','g/b_teeth.glb'];
-function glb(par,url,o){o=o||{};return new Promise(res=>{if(window.__LITE&&LITEV.includes(url))url=url.replace('.glb','_lite.glb');if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group(),mats=[];if(o.rot){s.rotation.order='YXZ';s.rotation.set(o.rot[0],o.rot[1],o.rot[2])}w.add(s);
+function glb(par,url,o){o=o||{};return new Promise(res=>{GLBLOAD(url).then(gl=>{if(!gl){res(null);return}const s=gl.scene,w=new T.Group(),mats=[];if(o.rot){s.rotation.order='YXZ';s.rotation.set(o.rot[0],o.rot[1],o.rot[2])}w.add(s);
  s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material=m.material.clone();m.material.vertexTangents=false;['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
  const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=(o.size||1)/(o.fit==='h'?sz.y:o.fit==='xy'?Math.max(sz.x,sz.y):Math.max(sz.x,sz.y,sz.z));w.scale.setScalar(k);
  w.position.set(-c.x*k,o.feet?-b.min.y*k:-c.y*k,-c.z*k);if(o.at)w.position.add(o.at);par.add(w);
- w.userData.fade=op=>mats.forEach(M=>{const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.55});w.visibleIf=v=>w.visible=v;res(w)},undefined,()=>res(null))})}
+ w.userData.fade=op=>mats.forEach(M=>{const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.55});w.visibleIf=v=>w.visible=v;res(w)}).catch(()=>res(null))})}
 /* белгі: (x,y) нүктесінен модель бетіне сәуле түсіріп, беттегі нүктені табу */
 const RC=new T.Raycaster();
 function surf(objs,x,y,z0,dir){objs=[].concat(objs).filter(Boolean);objs.forEach(o=>o.updateMatrixWorld(true));RC.set(V(x,y,z0==null?50:z0),V(0,0,dir||-1));const h=RC.intersectObjects(objs,true);return h.length?h[0].point.clone():V(x,y,0)}
