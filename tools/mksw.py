@@ -8,8 +8,9 @@ for dp,dn,fn in os.walk(root):
         if rel.endswith('.png') and not rel.startswith(('icons/','assets/')): continue  # .gitignore: сайтта жоқ
         files.append(rel);b=open(os.path.join(dp,f),'rb').read();FH[rel]=hashlib.sha1(b).hexdigest()[:8]
 files.sort();[h.update((f+FH[f]).encode()) for f in files];ver=h.hexdigest()[:10]
-core=[f for f in files if not f.startswith(('m/','thumbs/','voice/','g/'))]
-rest=[f for f in files if f.startswith(('m/','thumbs/','voice/','g/')) and not f.startswith('voice/l/')]  # voice/l – ұзақ сабақ дыбыстары: ойнатқанда кэштеледі
+BIG=lambda f:f.startswith(('m/','voice/','g/')) and f!='m/manifest.js'  # thumbs және m/manifest.js бірден сақталады: интернет үзілсе де беттер суретімен ашылсын
+core=[f for f in files if not BIG(f)]
+rest=[f for f in files if BIG(f) and not f.startswith('voice/l/')]  # voice/l – ұзақ сабақ дыбыстары: ойнатқанда кэштеледі
 sw=f"""/* Автоматты жасалады: tools/mksw.py. Барлық файлды кэшке сақтайды — интернетсіз жұмыс.
    Жаңартуда өзгермеген файл (хэші бірдей) ескі кэштен көшіріледі – тек өзгергені жүктеледі.
    Ауыр файлдар (3D, дауыс) бет ашылғаннан кейін бір-бірлеп жүктеледі, сабақ кезінде желіні бөгемейді. */
