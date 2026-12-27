@@ -1,10 +1,10 @@
-/* Олимпиадаға дайындық. Деректер: oly7–oly10.js (window.OLY[сынып].tp), пішімі oly10.js басында.
+/* Олимпиадаға дайындық. Деректер: oly7–oly11.js (window.OLY[сынып].tp), пішімі oly10.js басында.
    Беттер: #oly – сынып пен тақырыптар, #ol-<сынып>-<тақырып> – теория/тест/дұрыс-бұрыс/есептер, #olx-<сынып> – байқау туры (25 сұрақ, 40 мин),
    #old-<id> – республикалық олимпиаданың нақты нұсқасы (old1–old5.js, window.OLDP). */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const LG=()=>window.BS.lg()?1:0,T=(k,r)=>LG()?r:k,esc=s=>window.BS.esc(s);
-const GR=[7,8,9,10],EXN=25,EXMIN=40;
+const GR=[7,8,9,10,11],EXN=25,EXMIN=40;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('bios_'+k))||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem('bios_'+k,JSON.stringify(v))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
