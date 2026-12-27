@@ -77,3 +77,12 @@
 | z_cow.glb | Cow Skin | gscreations2508 | CC BY 4.0 |
 | z_tooth.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
 | z_dog.glb | Animated Dog, Shiba Inu | quander | CC BY 4.0 |
+| z_eagle.glb | Golden eagle | WirtualneMuzeaMalopolski | CC0 |
+| z_swan.glb | Малый лебедь / Small swan | darwinmuseum.ru | CC BY 4.0 (тірегі алынған) |
+| z_leop.glb | Leopard Animation Run | GremorySaiyan | CC BY 4.0 (түсі өзгертілген: қар барысы, тұран жолбарысы) |
+| z_marm.glb | Marmot rig | quentin.cdt | CC BY 4.0 |
+| z_sturg.glb | Model 66A - Atlantic Sturgeon | DigitalLife3D | CC BY 4.0 |
+| z_saiga.glb | SAIGA SKULL | geoscan_uav | CC BY 4.0 |
+| z_tulip.glb | Orange Tulip | arkify | CC BY 4.0 |
+| f_tric.glb | Triceratops | geoffreymarchal | CC BY 4.0 (тұғыры алынған, түсі өзгертілген) |
+| f_smil.glb | Smilodon Saber-toothed tiger | Ars.archeo | CC BY 4.0 |
