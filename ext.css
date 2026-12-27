@@ -99,7 +99,7 @@ body.board .tmb{min-height:46px;font-size:16px;padding:6px 16px}
 body.board .og-task{font-size:20px}body.board .og-crit li{font-size:19px}body.board .rf-list{font-size:20px}body.board .og-hw{font-size:20px}
 body.board .og-steps button{min-height:56px;font-size:17px}
 /* Сенсорлы экран: 3D терезеде бет айналмасын */
-.stage canvas{touch-action:none}
+.stage canvas,.stage .lbl{touch-action:none}
 @media (pointer:coarse){.btn,.chip,.tabs button{min-height:48px}}
 .tbox input[type=checkbox]{min-height:0!important;width:22px;height:22px;accent-color:#7d9c89}
 .tbox .topt{justify-content:flex-start}

@@ -73,6 +73,13 @@ let was=null;
 function page(a){if(a!=='home')clean();root.classList.toggle('lite',lite());
  const key=location.hash,m=/^#og-(.+)/.exec(key);
  if(m){const h=$('.og-h'),o=last()||{};if(h)try{const t=o.c===m[1]&&o.t||['',''];t[root.lang==='ru'?1:0]=h.textContent.slice(0,90);localStorage.setItem(LAST,JSON.stringify({c:m[1],t}))}catch(e){}}
+ /* Таңдалған сынып, қадам, тоқсан жолақта көрініп тұрсын */
+ $$('#app .chrow,#app .og-steps,#app .labg,#app .gm-seg,#app .chips').forEach(b=>{const on=$('.on',b);if(on&&b.scrollWidth>b.clientWidth+4)b.scrollLeft+=on.getBoundingClientRect().left-b.getBoundingClientRect().left-(b.clientWidth-on.offsetWidth)/2});
  if(key!==was&&a!=='home'&&!calm()&&!lite()){const s=$('#app .wrap');if(s){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),600)}}was=key}
+/* Телефон: таймер түймесі жоғарғы жолаққа көшеді, мәтінді жаппайды */
+const mq=matchMedia('(max-width:700px),(max-height:500px) and (max-width:1000px)');
+function fab(){const f=document.querySelector('.tfab'),s=document.getElementById('sbtn');if(!f||!s)return;if(mq.matches)s.before(f);else if(f.parentNode!==document.body)document.body.append(f)}
+if(mq.addEventListener)mq.addEventListener('change',fab);else mq.addListener(fab);
+if(document.readyState==='complete')fab();else addEventListener('load',fab);
 window.LOOK={home,page};
 })();
