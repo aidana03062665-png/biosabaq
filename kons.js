@@ -76,7 +76,7 @@ window.KNR=(function(){
  function text(code,d,L){const k=N(KN[code]);return d.t[L]+'\n'+(k.nb||[]).map((z,i)=>(i+1)+'. '+z[L]).join('\n')+(k.q&&k.q.length?'\n\n'+(L?'Вопросы':'Сұрақтар')+':\n'+k.q.map((z,i)=>(i+1)+') '+z[L]).join('\n'):'')}
  function bind(root,code,d,L,openModel){root.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-kt]').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('[data-kp]').forEach(p=>p.hidden=p.dataset.kp!==b.dataset.kt)});
   root.querySelectorAll('[data-kpr]').forEach(b=>b.onclick=()=>print(code,d,L,b.dataset.kpr==='1'));
-  const cp=root.querySelector('[data-kcopy]');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(text(code,d,L));cp.textContent='✓'}catch(e){}};
+  const cp=root.querySelector('[data-kcopy]');if(cp)cp.onclick=()=>{COPY(text(code,d,L)).then(ok=>{cp.textContent=ok?'✓':'✗'})};
   root.querySelectorAll('.kn-pic').forEach(b=>b.onclick=()=>openModel&&openModel(b.dataset.m2,b.dataset.s2))}
  return {html,bind,sheet,svg,has:c=>!!KN[c]};
 })();

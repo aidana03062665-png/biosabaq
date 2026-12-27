@@ -95,7 +95,7 @@ async function docx(name,body,land){
  toast(TEACH.save(file,blob)?(LG?'Файл Word скачивается':'Word файлы жүктелуде'):t('dlNo'))}
 /* Басып шығару: телефон қосымшасында принтер жоқ, сондықтан ескертеді */
 const doPrint=(html,css,title)=>{if(!TEACH.print(html,css,title))toast(LG?'Печать доступна на компьютере: откройте сайт BioSabaq':'Басып шығару компьютерде: BioSabaq сайтын ашыңыз')};
-const copyTxt=async s=>{try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){toast('—')}};
+const copyTxt=async s=>toast(await COPY(s)?t('copied'):(LG?'Не удалось скопировать':'Көшірілмеді'));
 
 /* ---------- бағдарлама ---------- */
 let KTP={};
@@ -761,16 +761,16 @@ const RF=[
  {k:'mic',e:'🎤',n:['Микрофон','Микрофон']}];
 /* Санауға арналған нұсқалар: [кілт, түс, белгі, kz, ru] */
 const RFC={
- light:[['g','#12b886','🟢','Бәрін түсіндім','Всё понял(а)'],['y','#f2a516','🟡','Сұрағым бар','Есть вопросы'],['r','#e5484d','🔴','Түсінбедім','Не понял(а)']],
- tree:[['g','#e5484d','🍎','Жеміс: тақырыпты толық түсіндім, басқаға түсіндіре аламын','Плод: всё понял(а), могу объяснить другому'],['y','#2f9e44','🍃','Жапырақ: түсіндім, бірақ сұрағым бар','Лист: понял(а), но есть вопросы'],['r','#a0703c','🌰','Бүршік: әлі түсінбедім, көмек керек','Почка: пока не понял(а), нужна помощь']],
- mood:[['a','#12b886','😃','Қызықты, бәрі түсінікті','Интересно и понятно'],['b','#3b82f6','🙂','Жақсы, бірақ біраз қиын','Хорошо, но немного трудно'],['c','#f2a516','😐','Іш пысты / шаршадым','Скучно / устал(а)'],['d','#e5484d','😟','Түсініксіз болды','Было непонятно']],
- ladder:[['d','#4c6b58','4','Басқаға түсіндіре аламын','Могу объяснить другому'],['c','#22c3a6','3','Өзім орындай аламын','Могу выполнить сам(а)'],['b','#f2a516','2','Көмекпен орындаймын','Выполняю с помощью'],['a','#e5484d','1','Әлі қиын','Пока трудно']]};
+ light:[['g','#3f7d5c','🟢','Бәрін түсіндім','Всё понял(а)'],['y','#9a6b1f','🟡','Сұрағым бар','Есть вопросы'],['r','#b04a42','🔴','Түсінбедім','Не понял(а)']],
+ tree:[['g','#b04a42','🍎','Жеміс: тақырыпты толық түсіндім, басқаға түсіндіре аламын','Плод: всё понял(а), могу объяснить другому'],['y','#2f9e44','🍃','Жапырақ: түсіндім, бірақ сұрағым бар','Лист: понял(а), но есть вопросы'],['r','#a0703c','🌰','Бүршік: әлі түсінбедім, көмек керек','Почка: пока не понял(а), нужна помощь']],
+ mood:[['a','#3f7d5c','😃','Қызықты, бәрі түсінікті','Интересно и понятно'],['b','#3b82f6','🙂','Жақсы, бірақ біраз қиын','Хорошо, но немного трудно'],['c','#9a6b1f','😐','Іш пысты / шаршадым','Скучно / устал(а)'],['d','#b04a42','😟','Түсініксіз болды','Было непонятно']],
+ ladder:[['d','#4c6b58','4','Басқаға түсіндіре аламын','Могу объяснить другому'],['c','#22c3a6','3','Өзім орындай аламын','Могу выполнить сам(а)'],['b','#9a6b1f','2','Көмекпен орындаймын','Выполняю с помощью'],['a','#b04a42','1','Әлі қиын','Пока трудно']]};
 function rfHTML(k,d){const hint=`<p class="rf-hint">${LG?'Ученики отвечают в тетради или поднимают руку — планшет не нужен.':'Оқушылар дәптерге жазады немесе қол көтереді — планшет керек емес.'}</p>`;
  if(RFC[k]){const c=rfCnt(d.c,k),it=RFC[k],sum=it.reduce((a,x)=>a+(c[x[0]]||0),0);
   return `<p class="rf-hint">${LG?'Ученики показывают карточку / поднимают руку. Нажимайте, чтобы посчитать.':'Оқушылар карточка көрсетеді немесе қол көтереді. Санау үшін басыңыз.'}</p><div class="rf-cnt n${it.length}">${it.map(x=>`<button style="--c:${x[1]}" data-rf="${x[0]}" data-rk2="${k}"><em>${x[2]}</em><b>${c[x[0]]||0}</b><span>${esc(x[LG?4:3])}</span><i style="width:${sum?Math.round((c[x[0]]||0)/sum*100):0}%"></i></button>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn o s" data-rf="0" data-rk2="${k}">↺ ${LG?'Обнулить':'Нөлдеу'}</button><span class="note">${LG?'Всего':'Барлығы'}: ${sum}</span></div>`}
- if(k==='target'){const S=[['Білім','Знания','#7c5cff'],['Белсенділік','Активность','#12b886'],['Топтық жұмыс','Работа в группе','#f2a516'],['Қызығушылық','Интерес','#e5484d']];
-  return hint+`<div class="rf-tg"><svg viewBox="-110 -110 220 220">${[100,75,50,25].map((r,i)=>`<circle r="${r}" fill="${['#fff','#eef7f5','#d9f0ea','#bfe6dc'][i]}" stroke="#16302f33"/>`).join('')}${S.map((s,i)=>{const a=i*Math.PI/2;return`<line x1="0" y1="0" x2="${(Math.cos(a)*100).toFixed(1)}" y2="${(Math.sin(a)*100).toFixed(1)}" stroke="#16302f55"/><text x="${(Math.cos(a+Math.PI/4)*62).toFixed(1)}" y="${(Math.sin(a+Math.PI/4)*62).toFixed(1)}" fill="${s[2]}" font-size="11" font-weight="800" text-anchor="middle">${esc(s[LG])}</text>`}).join('')}<circle r="5" fill="#e5484d"/></svg>
+ if(k==='target'){const S=[['Білім','Знания','#6b6597'],['Белсенділік','Активность','#3f7d5c'],['Топтық жұмыс','Работа в группе','#9a6b1f'],['Қызығушылық','Интерес','#b04a42']];
+  return hint+`<div class="rf-tg"><svg viewBox="-110 -110 220 220">${[100,75,50,25].map((r,i)=>`<circle r="${r}" fill="${['#fff','#eef7f5','#d9f0ea','#bfe6dc'][i]}" stroke="#16302f33"/>`).join('')}${S.map((s,i)=>{const a=i*Math.PI/2;return`<line x1="0" y1="0" x2="${(Math.cos(a)*100).toFixed(1)}" y2="${(Math.sin(a)*100).toFixed(1)}" stroke="#16302f55"/><text x="${(Math.cos(a+Math.PI/4)*62).toFixed(1)}" y="${(Math.sin(a+Math.PI/4)*62).toFixed(1)}" fill="${s[2]}" font-size="11" font-weight="800" text-anchor="middle">${esc(s[LG])}</text>`}).join('')}<circle r="5" fill="#b04a42"/></svg>
   <div class="rf-list"><div><b>🎯</b>${LG?'Нарисуйте мишень в тетради. В каждом секторе поставьте точку: чем ближе к центру — тем лучше получилось.':'Дәптерге нысана салыңыз. Әр секторға нүкте қойыңыз: ортаға жақын болса — жақсы шықты.'}</div>${S.map(s=>`<div><b style="color:${s[2]}">●</b>${esc(s[LG])}</div>`).join('')}</div></div>`}
  if(k==='pmi'||k==='kwl'){const H=k==='pmi'?[['➕ Плюс','➕ Плюс','Не ұнады, не пайдалы болды','Что понравилось, что полезно'],['➖ Минус','➖ Минус','Не қиын болды, не ұнамады','Что было трудно, не понравилось'],['❓ Қызықты','❓ Интересно','Не таң қалдырды, тағы не білгім келеді','Что удивило, что хочу узнать']]:[['Білемін','Знаю','Сабаққа дейін не білдім','Что знал(а) до урока'],['Білгім келеді','Хочу знать','Сабақ басында не сұрадым','Что хотел(а) узнать'],['Білдім','Узнал(а)','Сабақта не білдім','Что узнал(а) на уроке']];
   return hint+`<div class="rf-tab">${H.map(h=>`<div><b>${esc(h[LG])}</b><small>${esc(h[LG?3:2])}</small><span></span></div>`).join('')}</div><p class="note">${LG?'Начертите такую таблицу в тетради и заполните.':'Дәптерге осындай кесте сызып, толтырыңыз.'}</p>`}
@@ -832,9 +832,9 @@ function vGoal(code){const g=+code.split('.')[0];const L=ogList(g);const k=L.fin
   $$('[data-gk]',p).forEach(b=>b.onclick=()=>{kspPre={g,id:b.dataset.gk};location.hash='ksp'});
   $$('[data-m2]',p).forEach(b=>b.onclick=()=>{if(cur&&cur.dispose)cur.dispose();cur=stage($('#st'),b.dataset.m2,true,b.dataset.s2);cur.setLect&&cur.setLect(code);quizUI($('#qz'),cur);if(b.classList.contains('kn-pic'))$('#st').scrollIntoView({behavior:'smooth',block:'center'})});
   $$('[data-fs]',p).forEach(b=>b.onclick=()=>{if(cur)present($('#st'),cur)});
-  const kc=$('#kscp');if(kc)kc.onclick=()=>{const tx=KS.map(n=>{const k=KD[n];return k?`§${n}. ${k.t}\n`+k.b.map(z=>z[0]+'\n'+z[1].map(l=>' • '+l).join('\n')).join('\n')+'\n'+(k.w||[]).join(', '):''}).join('\n\n');try{navigator.clipboard.writeText(`${x.c} ${d.t[LG]}\n\n`+tx);toast(t('copied'))}catch(e){}};
+  const kc=$('#kscp');if(kc)kc.onclick=()=>{const tx=KS.map(n=>{const k=KD[n];return k?`§${n}. ${k.t}\n`+k.b.map(z=>z[0]+'\n'+z[1].map(l=>' • '+l).join('\n')).join('\n')+'\n'+(k.w||[]).join(', '):''}).join('\n\n');copyTxt(`${x.c} ${d.t[LG]}\n\n`+tx)};
   const kp=$('#kspr');if(kp)kp.onclick=()=>doPrint(`<h2>${x.c} ${esc(d.t[LG])}</h2>`+p.innerHTML,'body{font:15px/1.45 Arial,sans-serif;margin:24px;color:#111}h2{font-size:18px}h4{margin:14px 0 4px}ul{margin:4px 0 8px 18px;padding:0}.chip{display:inline-block;border:1px solid #999;border-radius:10px;padding:1px 7px;margin:2px;font-size:13px}button{display:none}',x.c);
-  const hc=$('#hwc');if(hc)hc.onclick=()=>{try{navigator.clipboard.writeText(`${x.c} ${d.t[LG]}\n${(d.hw||['',''])[LG]}`);toast(t('copied'))}catch(e){}};
+  const hc=$('#hwc');if(hc)hc.onclick=()=>{copyTxt(`${x.c} ${d.t[LG]}\n${(d.hw||['',''])[LG]}`)};
   const dn=$('#ogdn');if(dn)dn.onclick=()=>{OGmark(x.c);toast(LG?'Отмечено':'Белгіленді');if(next)location.hash='og-'+next.c};
   $$('.og-steps button').forEach(b=>b.classList.toggle('seen',seen.has(b.dataset.st)))}
  pane();$$('.og-steps button').forEach(b=>b.onclick=()=>{OGstep=b.dataset.st;seen.add(OGstep);$$('.og-steps button').forEach(z=>z.classList.toggle('on',z===b));pane();if(innerWidth<900)$('#ogp').scrollIntoView({behavior:'smooth',block:'start'})})}
