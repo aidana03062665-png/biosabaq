@@ -113,6 +113,7 @@ body.board .og-steps button{min-height:56px;font-size:17px}
 .lbls.lead .lbl::after{width:var(--ll,22px);height:1.5px;background:#ffffffd0}
 .lbls.lead .lbl span{background:#26362ed9;border-color:#ffffff40;font-size:14px}
 .stage.bgl .lbls.lead .lbl::after{background:#26332bcc}
+.lbls.lead .lbl::after{transform-origin:0 50%;transform:rotate(var(--sk,0rad)) scaleX(var(--sl,1));transition:transform .2s}.lbls.lead .lbl.L::after{transform-origin:100% 50%}.lbls.lead .lbl span{position:relative;z-index:1;transform:translateY(var(--dy,0px));transition:transform .2s}
 .lbls.lead .lbl span{max-width:340px}
 .lbls.lead .lbl span{white-space:normal;line-height:1.2;overflow:visible;text-overflow:clip}
 /* ---- Mozaik стиліндегі толық экран 3D ойнатқыш ---- */
@@ -626,7 +627,7 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 #rel .chip{white-space:normal;height:auto;max-width:100%;text-align:start}
 /* виртуалды пациент: әңгіме мен талдау жауаптары */
 .vp-log{display:grid;gap:8px;margin:10px 0;max-height:320px;overflow:auto;padding-right:4px}
-.vp-l{border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.45;background:#12384a;color:#e6f3f6}
-.vp-l.pt{background:#fff;color:#12323b;font-size:16.5px}.vp-l.qa{background:#0b2b38}.vp-l.hot{box-shadow:inset 4px 0 0 #ff8a80}.vp-l.ok{background:#e4f6e9;color:#123c22}
+.vp-l{border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.45;background:#385044;color:#e6f3f6}
+.vp-l.pt{background:#fff;color:var(--ink,#26332b);font-size:16.5px}.vp-l.qa{background:var(--ink,#26332b)}.vp-l.hot{box-shadow:inset 4px 0 0 #ff8a80}.vp-l.ok{background:#e4f6e9;color:#123c22}
 .vp-l p{margin:4px 0 0}.vp-l table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}.vp-l td{padding:4px 6px;border-top:1px solid rgba(255,255,255,.14)}.vp-l td:last-child{opacity:.7;text-align:right}.vp-l .bad,.vp-l .bad td{color:#ffab9f;font-weight:800}
 .vl-simw.full .vp-log{max-height:26vh}

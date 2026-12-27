@@ -3,6 +3,27 @@
 
 | Файл | Модель | Авторы | Лицензия |
 |---|---|---|---|
+| n_hib.glb | Blooming hibiscus time-lapse animation | sketchfab.com/Zacxophone | CC BY 4.0 |
+| n_lily.glb | lily UVW | sketchfab.com/AnnaWachulec | CC BY 4.0 |
+| n_bee.glb | Bee | sketchfab.com/hellonintendo8 | CC BY 4.0 |
+| n_parasol.glb | Shaggy Parasol Mushroom (Mature + Young) | sketchfab.com/nebulousflynn | CC BY 4.0 |
+| n_amanita.glb | Amanita muscaria mushroom | sketchfab.com/JevinJ | CC BY 4.0 |
+| n_ant2.glb | Ant | sketchfab.com/martina.fabricci | CC BY 4.0 |
+| n_beetle.glb | カブトムシ ♂ Rhinoceros Beetle, Trypoxylus dichotomus | sketchfab.com/ffishAsia-and-floraZia | CC BY 4.0 |
+| n_spider.glb | ジョロウグモ Joro Spider, Nephila clavata | sketchfab.com/ffishAsia-and-floraZia | CC BY 4.0 |
+| n_lime.glb | Common Lime Butterfly (Smoothie-3D) | sketchfab.com/nebulousflynn | CC BY 4.0 |
+| n_cater.glb | Black Swallowtail Caterpillar (Smoothie 3D) | sketchfab.com/nebulousflynn | CC BY 4.0 |
+| n_lemon.glb | Lemon Leaf | sketchfab.com/sinnervoncrawsz | CC BY 4.0 |
+| n_virus.glb (+ _lite) | Coronavirus // virus model | sketchfab.com/anyaachan | CC BY 4.0 |
+| n_neuron2.glb | Neuron | sketchfab.com/versal | CC BY 4.0 |
+| n_uterus.glb | Uterus Anatomy | sketchfab.com/selvia.david.richard | CC BY 4.0 |
+| n_emb22.glb | Embryo Day 22 | sketchfab.com/anatomy_dundee | CC BY 4.0 |
+| n_emb28.glb | Embryo Day 28 | sketchfab.com/anatomy_dundee | CC BY 4.0 |
+| n_fetus.glb | Fetus | sketchfab.com/rodrigogelmi | CC BY 4.0 |
+| n_carrot.glb | carrot | sketchfab.com/xiezhong | CC BY 4.0 |
+| n_wroot.glb | Wheat seedling root system Xray-CT | sketchfab.com/marcusgriffiths | CC BY 4.0 |
+| n_ear.glb | Inner ear | sketchfab.com/science2see | CC BY 4.0 |
+| n_ear3.glb | Human ear with peel 3d | sketchfab.com/peel-3d.com | CC BY 4.0 |
 | hydra.glb | Hydra vulgaris model (fresh-water polyp) | emm (sketchfab.com/edemaistre) | CC BY 4.0 |
 | locust.glb | Migratory Locust, Locusta migratoria | ffish.asia / floraZia.com | CC BY 4.0 |
 | koi.glb | Koi Fish | SDPM Esare (sketchfab.com/sdpm) | CC BY 4.0 |
