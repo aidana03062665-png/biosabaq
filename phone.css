@@ -75,3 +75,10 @@
  .top .tfab{position:static;margin-inline-start:auto;min-width:40px;height:40px;padding:0 9px;box-shadow:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px}.top .tfab svg{width:20px;height:20px}.top .tfab.run{background:var(--v);color:#fff}.top .tfab+.sbtn{margin-inline-start:0}
  .tbox{bottom:8px;max-height:calc(100% - 16px);overflow:auto}
 }
+
+/* Ескі викторина: төрт жауап экранға сыймаса, топ түймелерінің үстіне шықпай, ортасы сырғиды */
+@media(max-width:700px),(max-height:500px){
+ .qzw .qopts{align-content:start;overflow-y:auto;gap:8px;padding-block:6px}
+ .qzw .qopt{min-height:56px;padding:8px 12px;font-size:17px;border-radius:16px}.qzw .qopt i{width:36px;height:36px}
+ .qzw .qq h2{font-size:20px}.qzw .qfoot{gap:8px}.qzw .qteam{padding:4px 12px}
+}
