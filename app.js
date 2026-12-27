@@ -116,7 +116,7 @@ function parseKtp(txt,g){const secs=[];let sec=null,i=0;
 
 /* ---------- базалық мазмұн ---------- */
 const partsCache={};
-function parts(m){if(partsCache[m])return partsCache[m];if(window.REAL&&REAL.has(m))return partsCache[m]=REAL.parts(m);let r=[];try{const g=new THREE.Group();const res=MODELS[m].build(g);r=res.labels.map(l=>({t:l.t,info:l.info}));g.traverse(o=>{o.geometry&&o.geometry.dispose()})}catch(e){}return partsCache[m]=r}
+function parts(m){if(partsCache[m])return partsCache[m];if(window.PARTS&&PARTS[m])return partsCache[m]=PARTS[m].map(a=>({t:a[0],info:a[1]||null}));if(window.REAL&&REAL.has(m))return partsCache[m]=REAL.parts(m);let r=[];try{const g=new THREE.Group();const res=MODELS[m].build(g);r=res.labels.map(l=>({t:l.t,info:l.info}));g.traverse(o=>{o.geometry&&o.geometry.dispose()})}catch(e){}return partsCache[m]=r}
 function content(tp,g){const F=FULL[tp.id];if(F)return {th:F.th[LG],tasks:F.tasks.map(x=>({lv:x.lv,q:x.q[LG],d:x.d[LG]})),lab:{t:F.lab.t[LG],aim:F.lab.aim[LG],eq:F.lab.eq[LG],st:F.lab.st[LG],q:F.lab.q[LG]},pisa:{ctx:F.pisa.ctx[LG],q:F.pisa.q[LG]},gifted:F.gifted[0][LG],weak:F.weak[0][LG],full:1};
  const ps=parts(tp.m),nm=ps.map(p=>p.t[LG]),T=tp.t[LG],a=nm.slice(0,3).join(', '),b=nm.slice(0,5).join(', '),x=nm[0]||T;
  const th=[LG?`Цель обучения: ${tp.g[2]}.`:`Оқу мақсаты: ${tp.g[1]}.`,...ps.filter(p=>p.info).map(p=>`${p.t[LG]} – ${p.info[LG]}`)];
