@@ -648,3 +648,6 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .mname{top:62px!important;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 @media(max-width:600px){.mname{display:none!important}}
 }
+/* Өте тар телефон (iPhone SE т.б.): ұзын сөз беттен шықпайды, логотип іздеу түймесінің астына кірмейді */
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:360px){.og-h{font-size:19px}.top .logo{min-width:0;gap:6px}.top .logo span{font-size:16px}}
