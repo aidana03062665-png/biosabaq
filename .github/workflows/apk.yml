@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency: { group: apk, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
@@ -30,10 +31,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: BioSabaq-apk, path: BioSabaq.apk }
       - name: Publish to "latest" release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: БиоСабақ — соңғы нұсқа
-          body: Android (интерактивті тақта, телефон, планшет) үшін APK. Жүктеп алып, орнатыңыз.
-          files: BioSabaq.apk
-          make_latest: true
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash tools/release.sh BioSabaq.apk
