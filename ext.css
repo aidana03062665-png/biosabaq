@@ -187,7 +187,7 @@ body.board .ks-b li{font-size:1.1em}
 @keyframes vlpop{from{transform:scale(.98);background:#4c6b58}to{transform:none}}
 .vl-tblw table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.vl-tblw th{background:#dfe8df;color:#26332b;text-align:left}.vl-tblw th,.vl-tblw td{border:1px solid #d3dcd3;padding:6px 8px}.vl-tblw td[contenteditable]:focus{outline:2px solid #9db9a6;background:#f7f9f6}
 .vl-tbl{overflow-x:auto}
-.vl-steps{padding-left:20px;margin:6px 0 0}.vl-steps li{margin:4px 0}.vl-steps input{accent-color:#4c6b58;transform:scale(1.15);margin-right:4px}
+.vl-steps{padding-left:20px;margin:6px 0 0}.vl-steps li{margin:8px 0}.vl-steps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.vl-steps input{accent-color:#4c6b58;flex:none;width:20px;height:20px;min-height:0;min-width:0;padding:0;margin:2px 0 0}
 .vl-steps label:has(input:checked){text-decoration:line-through;opacity:.6}
 .vl-safe{border-left:5px solid #d3a550}
 .vl-concl{width:100%;min-height:70px;margin-top:8px;border-radius:10px;border:1px solid #d3dcd3;padding:8px;font:inherit}
@@ -200,7 +200,7 @@ body.board .ks-b li{font-size:1.1em}
 .vl-chip{display:inline-flex;gap:6px;align-items:center;border:2px solid #b9c8bb;background:#fff;border-radius:999px;padding:6px 12px;font:600 14px var(--fd),system-ui,sans-serif;color:#26332b;cursor:grab}.vl-chip span{font-size:20px}.vl-chip.on{border-color:#4c6b58;background:#dfe8df;box-shadow:0 0 0 3px #9db9a655}.vl-chip.ok{border-color:#4f8f6c;background:#dcfce7}.vl-chip.no{border-color:#c0565a;background:#fee2e2}
 .vl-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}.vl-bins.ord{grid-template-columns:1fr}
 .vl-bin{min-height:80px;border:2px solid #d3dcd3;border-radius:14px;padding:8px;background:#f7f9f6;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer}.vl-bin>b{width:100%;font-size:14px;color:#4c6b58}.vl-bins.ord .vl-bin{min-height:48px;flex-wrap:nowrap;align-items:center}.vl-bins.ord .vl-bin>b{width:auto;min-width:28px}
-.vl-lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}.vl-lab label{display:flex;gap:6px;align-items:center;font-weight:700;color:#e6eee6}.vl-lab b{background:#4c6b58;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}.vl-lab select{flex:1;border-radius:8px;padding:5px;font:inherit}.vl-lab select.ok{outline:3px solid #4f8f6c}.vl-lab select.no{outline:3px solid #c0565a}
+.vl-lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}.vl-lab label{display:flex;gap:6px;align-items:center;font-weight:700;color:#e6eee6}.vl-lab b{background:#4c6b58;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}.vl-lab select{flex:1;min-width:0;color:#26332b;background:#fff;border-radius:8px;padding:5px;font:inherit}.vl-lab select.ok{outline:3px solid #4f8f6c}.vl-lab select.no{outline:3px solid #c0565a}
 .vl-nb{color:#0d1b2a!important;font-size:20px!important;font-weight:900!important;min-width:54px}
 .vl-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .vl-glinks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -541,6 +541,17 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .ws.mini{font-size:13px}.ws.mini .ws-h{display:flex;flex-direction:column;gap:4px;border-bottom:2px solid #4c6b58;padding-bottom:6px;margin-bottom:8px}
 .ws.mini .ws-s h5{margin:10px 0 4px;color:#4c6b58;font-size:14px}.ws.mini .ws-l{border-bottom:1px solid #cbd5e1;height:20px}.ws.mini .ws-f{margin-top:8px;color:#64748b}
 .ws.mini .ws-bank{background:#f1f5f9;border-radius:8px;padding:5px 9px}
+/* виртуалды зертхана: бүкіл экран */
+.vl-simw{position:relative}
+.vl-fs{display:block;margin:0 0 8px auto;padding:7px 14px;border-radius:12px;border:1px solid #5b7a68;background:#26332b;color:#e6eee6;font:700 14px var(--fd),system-ui,sans-serif;cursor:pointer}
+.vl-simw.full{position:fixed;inset:0;z-index:9000;background:#2c3f35;overflow:auto;padding:8px}
+.vl-simw.full .vl-sim{border-radius:0;box-shadow:none;max-width:1500px;margin:0 auto}
+.vl-simw.full .vl-cv{width:auto;max-width:100%;max-height:70vh;margin:0 auto}
+.vl-simw.full .vl-fs{position:fixed;right:14px;top:10px;z-index:3;font-size:22px}
+@media(max-width:560px){.vl-simw.full .vl-cv{max-height:none;width:100%}}
+.vl-in{width:96px;border-radius:10px;border:1px solid #5b7a68;padding:9px;font:700 16px var(--fd),system-ui,sans-serif;background:#fff;color:#26332b}
+.vl-big{font-size:19px!important;padding:16px 26px!important;min-height:62px;touch-action:none;user-select:none;-webkit-user-select:none}
+.vl-sl input[type=number]{color:#26332b;background:#fff}
 @media(max-width:600px){.lead .lbl span{font-size:12px;padding:4px 9px}}
 
 /* Басты бет: сынып таңдау қатары */
