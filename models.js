@@ -321,6 +321,9 @@ window.Viewer=function(host,lang){
  S.lang=lang||0;S.show=true;S.sel=null;
  function size(){const w=W(),h=H();if(!w||!h)return;const base=Math.min(2,devicePixelRatio*(window.__Z||1)),budget=LITE?.9e6:MOB?1.2e6:2.1e6;const pr=Math.max(.5,Math.min(base,Math.sqrt(budget/(w*h)))*S.q);S.pr=pr;S.r.setPixelRatio(pr);S.r.setSize(w,h,false);S.dirty=4;S.cam.aspect=w/h;S.cam.updateProjectionMatrix();if(S.fit&&!S.moved)S.fit()}
  const ro=new ResizeObserver(size);ro.observe(host);
+ /* Телефон: бір саусақпен жоғары-төмен сырғытқанда бет жылжиды (phone.css: touch-action pan-y), оңға-солға – модель айналады. Толық экранда бұрынғыдай */
+ const soft=e=>{if(e.touches.length<2&&innerWidth<=820&&!host.closest('.presw'))e.preventDefault=()=>{}};
+ ['touchstart','touchmove'].forEach(n=>host.addEventListener(n,soft,{capture:true,passive:true}));
  function hlMeshes(lb){const out=[];(lb.h||[]).forEach(o=>{if(o&&o.traverse)o.traverse(x=>{if(x.isMesh)out.push(x)})});return out}
  let GLOWT=null;function glowTex(){if(GLOWT)return GLOWT;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.95)');g.addColorStop(.42,'rgba(255,255,255,.35)');g.addColorStop(.62,'rgba(255,255,255,0)');g.addColorStop(.78,'rgba(255,255,255,.85)');g.addColorStop(.86,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);GLOWT=new T.CanvasTexture(c);SHARED.add(GLOWT);return GLOWT}
  function hlOff(){if(S.hlm){S.sc.remove(S.hlm.spr);S.hlm.spr.material.dispose();S.hlm=null}if(S.dim){S.dim.forEach(([mt,o])=>{mt.opacity=o.op;mt.transparent=o.tr;mt.depthWrite=o.dw;mt.needsUpdate=true});S.dim=null}}
