@@ -553,3 +553,23 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .vl-big{font-size:19px!important;padding:16px 26px!important;min-height:62px;touch-action:none;user-select:none;-webkit-user-select:none}
 .vl-sl input[type=number]{color:#0b2b38;background:#fff}
 @media(max-width:600px){.lead .lbl span{font-size:12px;padding:4px 9px}}
+
+/* Басты бет: сынып таңдау қатары */
+.bs-gs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.bs-gs button{border:0;border-radius:12px;min-height:46px;font-size:20px;font-weight:800;background:#ffffff26;color:#fff;cursor:pointer}
+.bs-gs button.on{background:#ffd36e;color:#3a2408}
+.bs-g[hidden]{display:none}
+.bs-g .off{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:10px 6px;min-height:60px;text-align:center;background:#ffffff1f;color:#fff}
+.bs-g .off b,.bs-g .off small{color:inherit}
+/* Оқулықтар беті */
+.bk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.bk{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;transition:border-color .15s,transform .15s}
+.bk:hover{border-color:var(--v);transform:translateY(-2px)}
+.bk-c{--c:#1f5f8b;flex:none;width:78px;height:100px;border-radius:4px 9px 9px 4px;background:var(--c);color:#fff;border-left:6px solid #0003;display:flex;flex-direction:column;justify-content:space-between;padding:8px 5px;overflow:hidden}
+.bk-ru .bk-c{--c:#8a3b52}.bk-en .bk-c{--c:#3f6b3a}.bk-mix .bk-c{--c:#6a5a24}
+.bk-c em,.bk-c i{font-style:normal;font-size:9px;line-height:1.15;min-height:11px}.bk-c b{font-size:32px;line-height:1}
+.bk-t{display:grid;gap:4px;min-width:0}.bk-t b{font-size:16px;line-height:1.25}.bk-t small{color:var(--mute)}
+.bk-l{margin-top:8px}
+.bk-go{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.labg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.labg::-webkit-scrollbar{display:none}.labg button{flex:0 0 auto;white-space:nowrap}
+#rel .chip{white-space:normal;height:auto;max-width:100%;text-align:start}
