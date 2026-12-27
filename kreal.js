@@ -19,7 +19,7 @@ function les(mesh,root){root.updateMatrixWorld(true);const inv=new T.Matrix4().c
   s.fragmentShader=`uniform vec4 uM[${NM}];uniform vec3 uC,uG;uniform float uA,uF;varying vec3 vLp;
 float lh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float ln(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z);}
-`+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  diffuseColor.rgb*=uG;if(uA>0.){float mk=0.;for(int i=0;i<${NM};i++){if(uM[i].w>0.){float d=distance(vLp,uM[i].xyz)+(ln(vLp*uF)-.5)*uM[i].w*.9;mk=max(mk,1.-smoothstep(uM[i].w*.55,uM[i].w,d));}}
  float lm=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb,uC*(.55+.9*lm),mk*uA);}`)};
  m.customProgramCacheKey=()=>'les';m.needsUpdate=true;

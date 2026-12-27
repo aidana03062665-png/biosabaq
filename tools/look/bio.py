@@ -81,10 +81,10 @@ def placed(rawm,dirs,R,s=1):
     return out
 M={}
 def mats():
-    M.update(shell=shell('shell','#ffd23f','#ffb400',.10,1.0),green=solid('green','#b8d400',.3,.3,.7,'#eaff5a'),gold=solid('gold','#ffb300',.3,.25,.6,'#ffe27a',.25,6),
-     amber=solid('amber','#ffb52e',.12,0,.55,'#fff0b0',trans=.55,ior=1.25),red=solid('red','#e5263a',.28,.35,.55,'#ff8f7a',.12,3),coral=solid('coral','#ff5a4a',.3,.3,.5,'#ffc0a0'),
-     white=solid('white','#f4f8ff',.3,.3,.4,'#ffffff'),cyan=solid('cyan','#19b8ff',.3,.2,.4,'#bff0ff'),nuc=solid('nuc','#ff7a2e',.35,.4,.5,'#ffd08a',.4,4),
-     mem=shell('mem','#ffe27a','#ffc12e',.05,.9,.5),bshell=shell('bshell','#8fe3ff','#3aa8ff',.06,.8,.5))
+    M.update(shell=shell('shell','#8f9a4a','#b9b56a',.10,.35),green=solid('green','#7f9440',.35,.3),gold=solid('gold','#c79a4a',.38,.25,bump=.25,scale=6),
+     amber=solid('amber','#cfa65c',.2,0,trans=.35,ior=1.25),red=solid('red','#a83a3f',.32,.3,bump=.12,scale=3),coral=solid('coral','#b9605a',.35,.3),
+     white=solid('white','#eceae2',.35,.3),cyan=solid('cyan','#6f95a3',.35,.2),nuc=solid('nuc','#c4805a',.4,.4,bump=.4,scale=4),
+     mem=shell('mem','#b98a55','#c99a62',.10,.3,.5),bshell=shell('bshell','#7fa3a0','#a9c4bf',.10,.3,.5))
 def volvox(par=None,n=620,seed=1):
     g=empty(par=par);obj('s',sphere(1,48),M['shell'],g)
     c=raw(sphere(.026,8));obj('c',merge(placed(c,fib(n),1.0)),M['green'],g)
@@ -169,7 +169,7 @@ def neuron(par=None):
     return g
 def light(s,loc,size,power,col):
     d=bpy.data.lights.new('a','AREA');d.size=size;d.energy=power;d.color=srgb(col)[:3];o=bpy.data.objects.new('a',d);s.collection.objects.link(o);o.location=loc;o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler();return o
-def world(s,c0='#1a6bff',c1='#0a2fc4',c2='#061a7a',cx=.5,cy=.52,sc=1.0):
+def world(s,c0='#e6ede6',c1='#d3ddd4',c2='#b3c2b7',cx=.5,cy=.52,sc=1.0):
     w=bpy.data.worlds.new('w');s.world=w
     try:w.use_nodes=True
     except Exception:pass
@@ -181,7 +181,7 @@ def cam(s,loc,look=(0,0,0),lens=50,focus=None,f=1.2):
     if focus:c.dof.use_dof=True;c.dof.focus_distance=focus;c.dof.aperture_fstop=f
     return o
 def rig(s):
-    light(s,(-4,-5,6),4,900,'#fff4d6');light(s,(6,2,3),4,600,'#8fd0ff');light(s,(0,6,-4),5,900,'#ffd060')
+    light(s,(-4,-5,6),4,620,'#fff8ea');light(s,(6,2,3),4,380,'#eaf3f0');light(s,(0,6,-4),5,420,'#fff1d8')
 def out(s,p,w,h,q=90,alpha=False):
     s.render.resolution_x=w;s.render.resolution_y=h;s.render.filepath=p;im=s.render.image_settings;im.file_format='PNG' if alpha else 'JPEG';im.color_mode='RGBA' if alpha else 'RGB';im.quality=q;s.render.film_transparent=alpha
     bpy.ops.render.render(write_still=True)

@@ -1,85 +1,112 @@
-/* БиоСабақ көрінісі: басты бет және қозғалыс. Стильдер – skin.css, суреттер – skin/ */
+/* Тері – кесінді (процедуралық, текстурасы canvas-та салынады): құрылысы, тер бөлу, терморегуляция
+   Күйлер (8.1.5.3–8.1.5.4 мақсаттары бойынша): burn күйік, frost үсік, acne безеу, fung теміреткі, scab қышыма */
 (function(){
-'use strict';
-const root=document.documentElement,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const lite=()=>{if(window.__LITE)return true;try{return localStorage.getItem('bs_lite')==='1'}catch(e){return false}};
-const HERO='skin/hero.mp4',POSTER='skin/hero.webp';
-const lensImg=g=>`skin/g${Math.min(11,Math.max(5,g))}.webp`;
-const PIC={lab:'skin/g10.webp',vlab:'skin/g12.webp',video:'skin/g8.webp'};
-const STEP=['thumbs/rheart.webp','thumbs/circ.webp','thumbs/heart_mi.webp','thumbs/microscope.webp','skin/g6.webp'];
-/* Үш деңгей: атауы, өлшем шкаласы, түсіндірме, модель */
-const ZOOM=[
- {img:'skin/z11.webp',m:'neuron',n:['Нейрон','Нейрон'],s:['100 мкм','100 мкм'],d:['Ми мен жұлын осындай жасушалардан тұрады. Денесінен дендриттер мен аксон тарайды.','Из таких клеток состоят головной и спинной мозг. От тела отходят дендриты и аксон.']},
- {img:'skin/z10.webp',m:'journey',n:['Жасуша','Клетка'],s:['10 мкм','10 мкм'],d:['Мембрананың ішінде ядро, митохондриялар және басқа органоидтар бар.','Внутри мембраны находятся ядро, митохондрии и другие органоиды.']},
- {img:'skin/z9.webp',m:'dna',n:['ДНҚ','ДНК'],s:['2 нм','2 нм'],d:['Ядродағы қос шиыршық. Тұқым қуалайтын ақпарат осында жазылған.','Двойная спираль в ядре. Здесь записана наследственная информация.']}];
-
-let sel=null,off=[];
-const on=(t,e,f,o)=>{t.addEventListener(e,f,o);off.push(()=>t.removeEventListener(e,f,o))};
-
-/* c – app.js береді: {LG,Q,STEPS,TOOLS,S,FEAT,sceneCard,svg,esc,QN,t} */
-function quarters(c){const T=(a,b)=>c.LG?b:a,q=c.Q.find(x=>x.g===sel)||c.Q[0];
- return `<a class="all" href="#goals" data-og="${q.g}" data-oq="0" style="--i:0"><b>${q.g} ${c.t('grade')}</b><small>${q.n} ${T('мақсат','целей')}</small></a>`+
-  q.q.map((n,i)=>`<a href="#goals" data-og="${q.g}" data-oq="${i+1}" style="--i:${i+1}"><b>${c.QN[i]}</b> ${T('тоқсан','четверть')} <small>${n}</small></a>`).join('')}
-function home(app,c){const {LG,esc,svg}=c,T=(a,b)=>LG?b:a;
- off.forEach(f=>f());off=[];
- if(!c.Q.some(x=>x.g===sel))sel=(c.Q.find(x=>x.g===c.grade)||c.Q[0]).g;
- const [H1,T1]=c.TOOLS[0],[H2,T2]=c.TOOLS[1],S=c.S,still=calm()||lite();
- app.innerHTML=`<div class="hm">
- <section class="hm-hero"><div class="hm-bg"><img src="${POSTER}" alt="">${still?'':`<video src="${HERO}" poster="${POSTER}" autoplay muted loop playsinline></video>`}</div>
-  <div class="hm-t"><h1><span><i>${T('Тірі','Живая')}</i></span><span><i>${T('биология','биология')}</i></span></h1>
-   <p>${T('Бір оқу мақсаты. Бір платформа. Жаңа мүмкіндіктер.','Одна цель обучения. Одна платформа. Новые возможности.')}</p>
-   <div class="hm-act"><button class="hm-find" id="hs">${svg('srch')}${T('Тақырып, мүше, ауру іздеу','Найти тему, орган, болезнь')}</button><a class="hm-pres" href="#about">${svg('about')}${T('Жоба туралы','О проекте')}</a></div></div>
-  <div class="hm-pick"><div class="lenses" role="group" aria-label="${T('Сыныпты таңдаңыз','Выберите класс')}">${c.Q.map((x,i)=>`<button class="lens" data-lens="${x.g}" aria-pressed="${x.g===sel}" aria-label="${x.g} ${c.t('grade')}" style="--i:${i}"><img src="${lensImg(x.g)}" alt=""><b>${x.g}</b></button>`).join('')}</div>
-   <div class="quart">${quarters(c)}</div></div></section>
- <section class="hm-sec"><div class="hm-w"><h2 class="rv">${T('Биология сабағының 5 кезеңі','Урок биологии в 5 этапов')}</h2>
-  <div class="path"><svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M100 86C200 86 200 142 300 142S400 86 500 86S600 142 700 142S800 86 900 86"/></svg>
-  ${c.STEPS.map((s,i)=>`<a class="rv" style="--i:${i}" href="${s[3]}"><span class="pic"><img src="${STEP[i]||STEP[0]}" alt="" loading="lazy"></span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></a>`).join('')}</div></div></section>
- <section class="zoom" aria-label="${T('Нейроннан ДНҚ-ға дейін','От нейрона до ДНК')}"><div class="zoom-s">${ZOOM.map(z=>`<div class="zl"><img src="${z.img}" alt="" loading="lazy"></div>`).join('')}
-  ${ZOOM.map(z=>`<div class="zt"><h2>${z.n[LG]}</h2><p>${z.d[LG]}</p><div class="zbar">${z.s[LG]}</div><br><button class="btn g" data-sk="${z.m}" data-ss="">${T('3D модельді ашу','Открыть 3D-модель')}</button></div>`).join('')}</div></section>
- <section class="hm-sec"><div class="hm-w"><h2 class="rv">${esc(H1)}</h2>
-  <div class="hm-b">${T1.map(([i,h,tt,d],k)=>`<a class="k-${i} ${PIC[i]?'im':''} rv" style="--i:${k%4}" href="${h}">${PIC[i]?`<img src="${PIC[i]}" alt="" loading="lazy">`:''}${svg(i)}<b>${esc(tt)}</b><small>${esc(d)}</small></a>`).join('')}</div>
-  <div class="hm-ls"><h3>${esc(H2)}</h3>${T2.map(([i,h,tt,d])=>`<a href="${h}">${svg(i)}<b>${esc(tt)}</b><small>${esc(d)}</small></a>`).join('')}</div></div></section>
- <section class="hm-sec" style="padding-top:0"><div class="hm-w"><h2 class="rv">${T('Қалыпты және ауру мүше','Норма и патология')}</h2><div class="scenes">${c.FEAT.map(f=>c.sceneCard(f[0],f[1],f[2][LG],f[3][LG])).join('')}</div></div></section>
- <section class="hm-sec hm-n"><div class="hm-w">${[[S.goals,T('оқу мақсаты','целей обучения')],[S.m3,T('3D модель','3D-моделей')],[S.labs,T('виртуалды жұмыс','виртуальных работ')],[S.tb,T('тест сұрағы','тестовых вопросов')]].map(n=>`<div><b data-n="${n[0]}">${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></section>
- <footer class="hm-f"><span>© ${T('Сисекенова Айдана Мырзағалиқызы, биология пәні мұғалімі, №1 Хромтау орта мектебі','Сисекенова Айдана Мырзагалиевна, учитель биологии, СШ №1 г. Хромтау')}</span><span>${T('Тегін, интернетсіз де жұмыс істейді','Бесплатно, работает и без интернета')}. <a href="#install">${T('Орнату','Установить')}</a></span></footer></div>`;
- bind(app,c,still)}
-function bind(app,c,still){
- const qb=$('.quart',app),hero=$('.hm-hero',app),bg=$('.hm-bg',app),vid=$('video',bg);
- qb.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();c.pick(+a.dataset.og,+a.dataset.oq);dive($(`.lens[data-lens="${sel}"]`,app),'goals',still)});
- $$('.lens',app).forEach(b=>b.onclick=()=>{const g=+b.dataset.lens;if(g===sel){qb.firstElementChild.click();return}
-  sel=g;$$('.lens',app).forEach(x=>x.setAttribute('aria-pressed',x===b));qb.innerHTML=quarters(c)});
- if(vid){vid.muted=true;const pl=()=>{const p=vid.play();p&&p.catch(()=>{})};pl();
-  const io=new IntersectionObserver(e=>{e[0].isIntersecting?pl():vid.pause()});io.observe(hero);off.push(()=>{io.disconnect();vid.pause();vid.removeAttribute('src');vid.load()})}
- if(!still&&matchMedia('(pointer:fine)').matches)on(hero,'pointermove',e=>{bg.style.transform=`translate3d(${(.5-e.clientX/innerWidth)*2.4}%,${(.5-e.clientY/innerHeight)*2.4}%,0)`},{passive:true});
- /* айналдырғанда пайда болу */
- const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- $$('.rv',app).forEach(x=>still?x.classList.add('in'):ro.observe(x));off.push(()=>ro.disconnect());
- /* сандар */
- if(!still){const no=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;no.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/1100));e.target.textContent=Math.round(n*(1-Math.pow(1-p,4)));if(p<1&&e.target.isConnected)requestAnimationFrame(f)})(t0)}));$$('.hm-n b',app).forEach(x=>no.observe(x));off.push(()=>no.disconnect())}
- /* сүңгу: әр деңгей алдыңғысының ортасынан ашылады */
- const z=$('.zoom',app),L=$$('.zl',z),X=$$('.zt',z);let raf=0;
- const upd=()=>{raf=0;document.body.classList.toggle('scrolled',scrollY>innerHeight*.7);
-  const r=z.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
-  const p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*(L.length-1);
-  L.forEach((l,i)=>{const d=p-i,e=Math.max(0,Math.min(1,(d+.72)/.72)),k=i?e*e*(3-2*e):1;l.style.transform=`scale(${(k*(1+Math.max(0,d)*.6)).toFixed(4)})`;l.style.visibility=k<=0||d>1.02?'hidden':''});
-  const a=Math.round(p);X.forEach((x,i)=>x.classList.toggle('on',i===a))};
- on(window,'scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});on(window,'resize',upd);upd()}
-/* Таңдалған линза бүкіл экранға үлкейеді де, келесі бет ашылады */
-function dive(b,hash,still){const go=()=>{location.hash=hash};if(!b||still||!b.animate)return go();
- const z=window.__Z||1,r=b.getBoundingClientRect(),d=document.createElement('div');d.className='dive';d.innerHTML=$('img',b).outerHTML;
- d.style.cssText=`left:${r.left/z}px;top:${r.top/z}px;width:${r.width/z}px;height:${r.height/z}px`;document.body.appendChild(d);
- const cx=r.left+r.width/2,cy=r.top+r.height/2,k=2.3*Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))/r.width;
- d.offsetWidth;d.style.transform=`scale(${k})`;setTimeout(()=>{go();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),380)},60)},600)}
-
-/* Барлық бет: app.js route() соңында шақырады */
-let last=null;
-function page(a){const h=a==='home';document.body.classList.toggle('at-home',h);if(!h){document.body.classList.remove('scrolled');off.forEach(f=>f());off=[]}
- root.classList.toggle('lite',lite());
- /* әр бөлімнің жанында басқа ағза */
- const k=[...a].reduce((s,x)=>s+x.charCodeAt(0),0);$$('img',dr).forEach((im,i)=>{const u=`skin/${DR[(i+k)%3]}.webp`;if(im.getAttribute('src')!==u)im.src=u});
- const key=location.hash;if(key!==last&&!h&&!calm()&&!lite()){const s=$('#app .wrap');if(s){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),900)}}last=key}
-const dr=document.createElement('div');dr.className='drift';dr.setAttribute('aria-hidden','true');const DR=['pollen','volvox','diatom'];dr.innerHTML=DR.map(n=>`<img src="skin/${n}.webp" alt="" loading="lazy">`).join('');
-document.body.prepend(dr);
-window.SKIN={home,page};
+const {T,V,C,PM,add,sph,tube,cyl,sm,rnd,seed,noise,anchor}=NH;const {fl,cloud,ball}=PATH;
+const L=(kz,ru,p,h,info,side,o)=>Object.assign({t:[kz,ru],p,h:h?[].concat(h):[],info:info||null,side},o||{});
+const D=(kz,ru,p,h,from,info,side)=>L(kz,ru,p,h,info,side,{dis:1,from});const I=(a,b)=>[a,b];
+const W=3.4,DP=1.5,TOP=1.15,BOT=-1.35,ZF=DP/2,HH=TOP-BOT;
+/* қабат шекаралары (x бойынша) */
+const cor=x=>TOP-.075-.012*Math.sin(x*9),epi=x=>TOP-.25-.055*Math.sin(x*15)-.02*Math.sin(x*37),der=x=>-.62+.07*Math.sin(x*3.1)+.03*Math.sin(x*8);
+let TXF=null;function faceTex(){const w=2040,h=1500,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const X=v=>(v+W/2)/W*w,Y=v=>(TOP-v)/HH*h;seed(77);
+ const band=(f0,f1,col)=>{x.beginPath();for(let i=0;i<=200;i++){const u=-W/2+W*i/200;i?x.lineTo(X(u),Y(f0(u))):x.moveTo(X(u),Y(f0(u)))}for(let i=200;i>=0;i--){const u=-W/2+W*i/200;x.lineTo(X(u),Y(f1(u)))}x.closePath();x.fillStyle=col;x.fill()};
+ // дерма
+ const g=x.createLinearGradient(0,Y(.9),0,Y(-.7));g.addColorStop(0,'#e59a93');g.addColorStop(1,'#d9857f');band(()=>TOP,der,g);
+ for(let i=0;i<2600;i++){const u=-W/2+rnd()*W,v=-.75+rnd()*1.7;if(v<der(u)||v>epi(u)-.02)continue;const l=20+rnd()*60,a=(rnd()-.5)*.9;x.strokeStyle=rnd()<.5?`rgba(255,214,204,${.18+.25*rnd()})`:`rgba(168,72,72,${.10+.18*rnd()})`;x.lineWidth=1+rnd()*3;x.beginPath();x.moveTo(X(u),Y(v));x.bezierCurveTo(X(u)+l*.3,Y(v)+a*l-9,X(u)+l*.6,Y(v)+a*l+9,X(u)+l,Y(v)+a*l*.6);x.stroke()}
+ // май қабаты
+ band(der,()=>BOT,'#c98a3c');const fat=[];for(let k=0;k<2600&&fat.length<330;k++){const u=-W/2+rnd()*W,v=BOT+rnd()*.85,r=.045+rnd()*.05;if(v>der(u)-r*.6)continue;if(fat.some(q=>Math.hypot(q[0]-u,q[1]-v)<(q[2]+r)*.93))continue;fat.push([u,v,r])}
+ fat.forEach(([u,v,r])=>{const R=r/W*w,gx=X(u),gy=Y(v),q=x.createRadialGradient(gx-R*.3,gy-R*.35,R*.1,gx,gy,R);q.addColorStop(0,'#fff0b8');q.addColorStop(.7,'#f6cf6b');q.addColorStop(1,'#d79f3c');x.fillStyle=q;x.beginPath();x.arc(gx,gy,R,0,7);x.fill()});
+ // эпидермис: тірі жасушалар
+ band(cor,epi,'#d98a7a');for(let i=0;i<150;i++){const u=-W/2+W*(i+.5)/150;const yb=epi(u);for(let k=0;k<7;k++){const v=yb+.014+k*.026+.004*Math.sin(i*3+k);if(v>cor(u)-.012)break;const f=k/6,rx=W/150*.5*w/W*(k?1.12:.86),ry=k?9-f*4.5:12;x.fillStyle=k?`rgb(${224+f*14|0},${150+f*32|0},${134+f*26|0})`:'#b8606e';x.strokeStyle='rgba(120,40,50,.4)';x.lineWidth=1.5;x.beginPath();x.ellipse(X(u+(k%2)*W/300),Y(v),rx,ry,0,0,7);x.fill();x.stroke();x.fillStyle=`rgba(86,34,86,${.85-.6*f})`;x.beginPath();x.ellipse(X(u+(k%2)*W/300),Y(v),3.4,k?2.6:4.4,0,0,7);x.fill()}}
+ // мүйізді қабат
+ band(()=>TOP,cor,'#ead0ae');for(let i=0;i<900;i++){const u=-W/2+rnd()*W,v=TOP-rnd()*.075;x.strokeStyle=rnd()<.6?'rgba(150,100,60,.45)':'rgba(255,248,230,.6)';x.lineWidth=1.6;x.beginPath();x.moveTo(X(u),Y(v));x.quadraticCurveTo(X(u)+20,Y(v)-4,X(u)+40+rnd()*30,Y(v)+1);x.stroke()}
+ const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
+const glowTex=(stops)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);stops.forEach(([o,k])=>g.addColorStop(o,k));x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)};
+function skin(g,st){seed(5);const B=new T.Group();g.add(B);
+ const fm=new T.MeshStandardMaterial({map:faceTex(),roughness:.62});const face=add(B,new T.PlaneGeometry(W,HH),fm,V(0,(TOP+BOT)/2,ZF));
+ const sg=new T.PlaneGeometry(DP,HH),uv=sg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*DP/W);[1,-1].forEach(s=>{const m=add(B,sg.clone(),fm,V(s*W/2,(TOP+BOT)/2,0));m.rotation.y=s*Math.PI/2});
+ // беті: сайшалар мен саңылаулар
+ const tg=new T.PlaneGeometry(W,DP,150,66);tg.rotateX(-Math.PI/2);{const p=tg.attributes.position,cs=new Float32Array(p.count*3),c=new T.Color();for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);const n=noise(x*6,z*6,1),l=Math.min(Math.abs(Math.sin(x*11+z*7+n*2)),Math.abs(Math.sin(x*8-z*12+n*2)));const e=Math.min(1,(ZF-Math.abs(z))*8,(W/2-Math.abs(x))*8);p.setY(i,TOP+.022*e*Math.min(1,l*3)-.012*e+.02*(n-.5)*e);c.setRGB(.93,.72,.60).multiplyScalar(.86+.16*Math.min(1,l*3)+.08*n);c.toArray(cs,i*3)}tg.setAttribute('color',new T.BufferAttribute(cs,3));tg.computeVertexNormals()}
+ const top=add(B,tg,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.55,clearcoat:.15}));
+ // май жасушалары бедері
+ const fatc=cloud(B,120,new T.SphereGeometry(1,16,12),0xf7d06a,{ei:.05});const Fq=[];for(let k=0;k<4000&&Fq.length<120;k++){const x=-W/2+.08+rnd()*(W-.16),y=BOT+.06+rnd()*.62,r=.055+rnd()*.045;if(y>der(x)-r||(Math.hypot(x-.95,y+.92)<.27)||Fq.some(q=>Math.hypot(q[0]-x,q[1]-y)<(q[2]+r)*.9))continue;Fq.push([x,y,r])}
+ fatc.each((i,o)=>{const q=Fq[i];if(!q)return false;o.position.set(q[0],q[1],ZF);o.scale.set(q[2],q[2],q[2]*.55)});
+ // шаш: қап, пиязшық, май безі, бұлшықет
+ const hair=(x,z,len,full)=>{const H=new T.Group();H.position.set(x,TOP,z);B.add(H);const o={H};const lean=.32;
+  if(full){const pr=[[.02,-1.52],[.12,-1.5],[.155,-1.42],[.13,-1.33],[.085,-1.2],[.078,-.7],[.075,-.3],[.09,-.05],[.1,0]];o.fol=add(H,new T.LatheGeometry(pr.map(([r,y])=>new T.Vector2(r,y)),32),PM(0xc9736c,{r:.5,op:.93}));o.fol.scale.z=.8;o.bulb=sph(H,.1,0x5b3a2e,V(0,-1.42,.06),[1,1,.8],{r:.5});o.pap=sph(H,.045,0xd8413c,V(0,-1.485,.09),[1,1.2,1]);
+   o.sh=tube(H,[V(0,-1.4,.075),V(0,-.7,.075),V(0,0,.05),V(lean*.5*len,len*.6,0),V(lean*1.3*len,len,-.02)],.034,0x4a2f22,{r:.4},50,12);
+   o.seb=[];[[.15,-.52,.11],[.24,-.58,.1],[.17,-.66,.1],[.27,-.48,.085],[.22,-.42,.07]].forEach(([a,b,r],i)=>o.seb.push(sph(H,r,0xf0cf86,V(a,b,.02),[1,1,.8],{r:.35})));o.sd=tube(H,[V(.16,-.46,.05),V(.1,-.38,.05),V(.06,-.32,.05)],.035,0xf0cf86,{r:.35},10,8);
+   o.mus=tube(H,[V(.1,-1.02,.0),V(.38,-.72,-.0),V(.66,-.36,-.0),V(.8,-.24,0)],.045,0xb23a34,{r:.45},24,10)}
+  else o.sh=tube(H,[V(0,-.05,0),V(lean*.4*len,len*.55,0),V(lean*1.3*len,len,-.02)],.022,0x4a2f22,{r:.4},20,8);return o};
+ const h1=hair(-.72,ZF,.75,1),hs=[hair(-1.3,-.2,.5),hair(-.2,-.35,.55),hair(.5,-.1,.5),hair(1.35,-.4,.55),hair(-.95,-.5,.5)];
+ // тер безі
+ const GX=.95,GY=-.78,coil=[];for(let i=0;i<=90;i++){const t=i/90,a=t*Math.PI*9;coil.push(V(GX+Math.cos(a)*(.17-.05*Math.sin(t*9))*(.7+.3*Math.sin(t*5)),GY-.03+(.5-t)*-.24+Math.sin(a*1.5)*.07,ZF+.03+Math.sin(a)*.09))}
+ const duct=[coil[90],V(GX+.02,-.5,ZF+.03),V(GX-.03,-.1,ZF+.03),V(GX+.03,.35,ZF+.03),V(GX,.75,ZF+.03)];for(let i=1;i<=18;i++){const a=i*.9;duct.push(V(GX+Math.sin(a)*.026,.78+i/18*.37,ZF+.02+Math.cos(a)*.022))}
+ const sw=[tube(B,coil,.043,0x7cb6cf,{r:.3},240,10),tube(B,duct,.032,0x8cc4da,{r:.3},120,10)];const pore=add(B,new T.TorusGeometry(.045,.014,8,24),PM(0xa8685a),V(GX,TOP+.012,ZF-.02));pore.rotation.x=Math.PI/2;
+ // тамырлар
+ const art=[V(-W/2,-.5,ZF+.02),V(-.9,-.46,ZF+.03),V(.1,-.52,ZF+.03),V(.62,-.48,ZF+.02),V(W/2,-.45,ZF+.02)],ven=art.map(p=>p.clone().add(V(0,-.11,.01)));const VS=[];const vt=(p,r,c,seg)=>{const m=tube(B,p,1,c,{r:.35},seg||60,10);m.userData.cv=p;m.userData.r=r;m.geometry.dispose();m.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(p),seg||60,r,10,false);VS.push(m);return m};
+ const mA=vt(art,.042,0xc62828),mV=vt(ven,.05,0x34529e);const loops=[];[-1.38,-1.12,-.25,.05,.35,.6,1.25,1.5].forEach((x,i)=>{const yt=epi(x)-.05,p1=[V(x-.035,-.48,ZF+.02),V(x-.05,0,ZF+.02),V(x-.04,yt-.2,ZF+.02),V(x-.025,yt-.03,ZF+.02),V(x,yt,ZF+.025)],p2=[V(x,yt,ZF+.025),V(x+.025,yt-.03,ZF+.02),V(x+.04,yt-.2,ZF+.02),V(x+.05,0,ZF+.02),V(x+.035,-.59,ZF+.02)];loops.push(vt(p1,.015,0xd23a34,26),vt(p2,.017,0x4767b4,26));if(i%2===0||i===5)loops.F=(loops.F||[]).concat([p1.concat(p2.slice(1))])});
+ const cg=[V(.62,-.48,ZF+.03),V(.75,-.62,ZF+.1),V(.8,-.85,ZF+.15),V(1.0,-.98,ZF+.15),V(1.15,-.8,ZF+.15),V(1.05,-.62,ZF+.13),V(1.2,-.57,ZF+.05)];const mC=vt(cg,.02,0xc4504a,50);
+ // жүйке мен рецепторлар
+ const ny=0xf2d24a,nv=[tube(B,[V(-W/2,-.32,ZF+.04),V(-.6,-.3,ZF+.05),V(.2,-.34,ZF+.05),V(W/2,-.28,ZF+.04)],.024,ny,{r:.4},60,8),tube(B,[V(.2,-.34,ZF+.05),V(.22,.2,ZF+.04),V(.2,.72,ZF+.03),V(.18,.93,ZF+.02)],.012,ny,{},30,6),tube(B,[V(-.35,-.31,ZF+.05),V(-.42,.2,ZF+.04),V(-.4,.66,ZF+.03)],.012,ny,{},30,6),tube(B,[V(.0,-.33,ZF+.05),V(-.06,-.7,ZF+.06),V(-.05,-.86,ZF+.06)],.014,ny,{},20,6)];
+ const mei=sph(B,.05,0xf5e3a0,V(-.4,.74,ZF+.02),[.8,1.5,.7]);const pac=[];for(let i=0;i<5;i++)pac.push(sph(B,.13-i*.022,i%2?0xe8b9a8:0xf4d6c6,V(-.05,-.98,ZF+.03+i*.012),[.85,1.25,.55],{r:.4}));
+ /* ---- анимация бөліктері ---- */
+ const swF=fl(B,coil.slice(10).concat(duct),46,ball(.017),0x38c6ff,{ei:1}),inF=fl(B,cg,16,ball(.02),0xffe04a,{ei:1}),sbF=fl(B,[V(-.52,TOP-.5,ZF+.12),V(-.62,TOP-.38,ZF+.12),V(-.68,TOP-.2,ZF+.11),V(-.67,TOP+.03,ZF+.06)],12,ball(.02),0xffe9a8,{ei:1});
+ const bl=(loops.F||[]).map(p=>fl(B,p,14,ball(.014),0xff9a86,{ei:1,seg:60}));const drops=[];for(let i=0;i<7;i++){const m=add(B,new T.SphereGeometry(.05,20,14),new T.MeshPhysicalMaterial({color:0xbfeaff,transparent:true,opacity:.7,roughness:.03,clearcoat:1}),V(i?-1.5+rnd()*3:GX,TOP+.02,i?-.55+rnd()*1.05:ZF-.04),[1,.75,1]);drops.push(m)}
+ const heat=cloud(B,60,ball(.022),0xff8a4a,{ei:.8,op:.75}),hq=Array.from({length:60},()=>[rnd(),rnd(),rnd()]);
+ const setR=k=>{const key=Math.round(k*12);if(setR.k===key)return;setR.k=key;VS.forEach((m,i)=>{const s=i<2?1+(k-1)*.5:k;m.geometry.dispose();m.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(m.userData.cv),m.geometry.parameters.tubularSegments,m.userData.r*s,10,false)})};
+ const tilt=k=>{hs.concat(h1).forEach(h=>{if(h===h1){h.sh.rotation.z=.0}else h.H.rotation.z=.33*k})};
+ const base=[L("Мүйізді қабат","Роговой слой",V(1.5,TOP-.03,ZF+.01),[],I("Өлі, мүйізденген жасушалар; үнемі түлеп, жаңарады.","Мёртвые ороговевшие клетки; постоянно слущиваются и обновляются."),1),
+  L("Эпидермис","Эпидермис",V(1.62,TOP-.17,ZF+.01),[],I("Қан тамыры жоқ. Төменгі қабаты бөлініп, меланин түзеді.","Не имеет сосудов. Нижний слой делится, здесь образуется меланин."),1),
+  L("Дерма (нағыз тері)","Дерма (собственно кожа)",V(1.55,.2,ZF+.01),[],I("Коллаген мен эластин талшықтары, тамырлар, жүйке, бездер.","Волокна коллагена и эластина, сосуды, нервы, железы."),1),
+  L("Тері асты май шелі","Подкожная жировая клетчатка",V(1.5,-1.12,ZF+.05),[fatc.im],I("Жылу сақтайды, соққыдан қорғайды, энергия қоры.","Сохраняет тепло, защищает от ударов, запас энергии."),1),
+  L("Тер безі","Потовая железа",V(GX+.12,-.86,ZF+.15),sw,I("2–3 млн тер безі бар. Тәулігіне 0,5 л-ден, ыстықта бірнеше литр тер бөледі.","Их 2–3 млн. В сутки выделяют от 0,5 л пота, в жару – несколько литров."),1),
+  L("Май безі","Сальная железа",V(-.5,TOP-.55,ZF+.1),h1.seb,I("Тері майын бөліп, шаш пен теріні жұмсартады.","Выделяет кожное сало, смягчает волосы и кожу."),-1),
+  L("Шаш","Волос",V(-.62,TOP+.35,ZF),[h1.sh],null,-1),L("Шаш қапшығы мен пиязшығы","Волосяная сумка и луковица",V(-.8,-.2,ZF+.1),[h1.fol,h1.bulb],null,-1),
+  L("Шаш көтеретін бұлшықет","Мышца, поднимающая волос",V(-.3,.45,ZF+.04),[h1.mus],I("Суықта жиырылып, «қаз тері» пайда болады.","На холоде сокращается – появляется «гусиная кожа»."),-1),
+  L("Қан тамырлары","Кровеносные сосуды",V(-1.4,-.5,ZF+.05),[mA,mV,...loops],null,-1),L("Қысым рецепторы","Рецептор давления",V(-.05,-1.0,ZF+.1),pac,I("Пачини денешігі: қысым мен дірілді сезеді.","Тельце Пачини: ощущает давление и вибрацию."),-1),L("Жанасу рецепторы","Рецептор прикосновения",V(-.4,.74,ZF+.06),[mei],null,-1)];
+ const R=(steps,anim,ex,keep)=>({lead:1,noViv:1,still:1,lit:.54,view:[.22,.52,1],focus:{p:V(0,-.2,.1),d:innerWidth<600?7.4:5.7},steps,anim,labels:(keep?base.filter((_,i)=>keep.includes(i)):base).concat(ex||[]).map(l=>{if(/^Пузырь|^Пробка/.test(l.t[1]))l.to=2;return l})});
+ const off=()=>{drops.forEach(m=>m.visible=false);swF.set(0,0);inF.set(0,0);sbF.set(0,0)};
+ const heatS=(t,on,up)=>{heat.im.visible=on;if(on)heat.each((i,o)=>{const q=hq[i],u=(t*.35+q[0])%1;o.position.set(-1.6+q[1]*3.2,TOP+.05+u*(up?.75:.2),-.65+q[2]*1.3);o.scale.setScalar((1-u)*(up?1:.5))})};
+ const decal=(tx,w,h,x,y,ro)=>{const x0=Math.max(-W/2,x-w/2),x1=Math.min(W/2,x+w/2),y0=Math.max(BOT,y-h/2),y1=Math.min(TOP,y+h/2),ge=new T.PlaneGeometry(x1-x0,y1-y0),q=ge.attributes.uv;for(let i=0;i<4;i++)q.setXY(i,((q.getX(i)?x1:x0)-(x-w/2))/w,((q.getY(i)?y1:y0)-(y-h/2))/h);const m=add(B,ge,new T.MeshBasicMaterial({map:tx,transparent:true,opacity:0,depthWrite:false}),V((x0+x1)/2,(y0+y1)/2,ZF+.006));m.renderOrder=ro||1;return m};
+ const topd=(tx,w,x,z)=>{const m=add(B,new T.PlaneGeometry(w,w*.8),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:0,depthWrite:false}),V(x,TOP+.03,z||0));m.rotation.x=-Math.PI/2;return m};
+ const RED=()=>glowTex([[0,'rgba(214,24,18,.95)'],[.5,'rgba(220,30,24,.6)'],[1,'rgba(220,30,24,0)']]);
+ if(!st)return R([I("Тері үш қабаттан тұрады: эпидермис, дерма, тері асты май шелі","Кожа состоит из трёх слоёв: эпидермис, дерма, подкожная клетчатка"),I("Бөліп шығару: тер безі қаннан су, тұз, мочевинаны алып, тер түрінде шығарады","Выделение: потовая железа забирает из крови воду, соли, мочевину и выводит их с потом"),I("Ыстықта: тамырлар кеңейеді, тер буланып, денені салқындатады","В жару: сосуды расширяются, пот испаряется и охлаждает тело"),I("Суықта: тамырлар тарылады, тер азаяды, түк тікірейеді – жылу сақталады","На холоде: сосуды сужаются, пота меньше, волоски поднимаются – тепло сохраняется"),I("Май безі шаш пен теріні майлап, кебуден қорғайды","Сальная железа смазывает волосы и кожу, защищает от высыхания")],
+  (p,t)=>{const hot=p>=2&&p<3,cold=p>=3&&p<4;setR(hot?1+.75*sm(2,2.5,p):cold?1-.45*sm(3,3.5,p):1);swF.set(t,p>=1&&p<3,hot?.13:.08,1,hot?1:.6);inF.set(t,p>=1&&p<3,.15);bl.forEach(f=>f.set(t,1,hot?.3:cold?.06:.16,1,cold?.4:1));sbF.set(t,p>=4,.15);tilt(cold?sm(3,3.6,p):0);heatS(t,hot||cold,hot);
+   drops.forEach((m,i)=>{const on=p>=1.4&&p<3;const s=on?(hot?.6+.5*Math.abs(Math.sin(t*.5+i)):i?0:.7):0;m.visible=s>.02;m.scale.set(s,s*.7,s)})});
+ if(st==='burn'){const r1=decal(RED(),3.0,1.0,0,.95),r2=decal(RED(),2.6,2.2,0,.45),bk=decal(glowTex([[0,'rgba(24,14,10,.97)'],[.55,'rgba(52,26,16,.9)'],[.8,'rgba(225,210,180,.55)'],[1,'rgba(240,220,190,0)']]),2.4,2.6,0,.55,2),tr=topd(RED(),2.6,0),tb=topd(glowTex([[0,'rgba(20,12,8,.98)'],[.6,'rgba(50,26,16,.92)'],[1,'rgba(230,210,180,0)']]),2.0,0,.1);
+  const bg=new T.SphereGeometry(.5,40,20,Math.PI,Math.PI,0,Math.PI/2);const bz=add(B,bg,new T.MeshPhysicalMaterial({color:0xf6dcae,transparent:true,opacity:.72,roughness:.08,clearcoat:1,side:T.DoubleSide}),V(.0,TOP-.05,ZF));const cut=add(B,new T.CircleGeometry(.5,40,0,Math.PI),new T.MeshPhysicalMaterial({color:0xf8cf7a,transparent:true,opacity:.75,roughness:.1,clearcoat:1}),V(0,TOP-.05,ZF+.004));
+  return R([I("Сау тері","Здоровая кожа"),I("I дәреже: тек эпидермис зақымданады – тері қызарады, ауырады","I степень: повреждён только эпидермис – кожа краснеет и болит"),I("II дәреже: эпидермис ажырап, сұйықтық толған көпіршік пайда болады. Көпіршікті жаруға болмайды","II степень: эпидермис отслаивается, появляется пузырь с жидкостью. Вскрывать его нельзя"),I("III–IV дәреже: терінің барлық қабаты, бездер мен жүйке өледі. Дереу 103-ке қоңырау шалу керек","III–IV степень: гибнут все слои кожи, железы и нервы. Срочно звонить 103")],
+   (p,t)=>{off();heatS(t,p>=.6&&p<3.6,true);const a=sm(.9,1.6,p),b=sm(1.9,2.7,p),c=sm(2.95,3.5,p);r1.material.opacity=a*.75;tr.material.opacity=a*.8;r2.material.opacity=b*.6;const s=b*(1-c);bz.visible=cut.visible=s>.02;bz.scale.set(1.2*s+.01,.72*s+.01,.8*s+.01);cut.scale.set(1.2*s+.01,.72*s+.01,1);bk.material.opacity=c;tb.material.opacity=c;setR(1+.6*a*(1-c));bl.forEach((f,i)=>f.set(t,c<.5||i===0||i>3,.2));const hv=c<.6;h1.H.visible=hv;loops.forEach((m,i)=>m.visible=hv||i<4||i>11);nv[1].visible=nv[2].visible=mei.visible=hv;h1.sh.visible=hv;hs.forEach((h,i)=>h.H.visible=hv||i===3)},
+   [D("Қызарған эпидермис","Покраснение эпидермиса",V(-1.0,TOP-.1,ZF+.02),[r1],1.2,null,-1),D("Көпіршік (сұйықтық)","Пузырь с жидкостью",V(.1,TOP+.2,ZF+.02),[bz,cut],2.2,null,1),D("Өлген ұлпа (некроз)","Омертвевшая ткань (некроз)",V(.35,.75,ZF+.02),[bk],3.1,null,1)],[2,3,4,9])}
+ if(st==='frost'){const wh=decal(glowTex([[0,'rgba(226,240,255,.95)'],[.6,'rgba(200,225,250,.7)'],[1,'rgba(200,225,250,0)']]),3.3,2.0,0,.75),bu=decal(glowTex([[0,'rgba(70,40,110,.85)'],[.6,'rgba(90,60,130,.55)'],[1,'rgba(90,60,130,0)']]),2.6,2.0,0,.6,2),tw=topd(glowTex([[0,'rgba(235,246,255,.98)'],[.7,'rgba(215,235,255,.8)'],[1,'rgba(215,235,255,0)']]),3.0,0);
+  const ice=cloud(B,70,new T.OctahedronGeometry(.035,0),0xd8f1ff,{ei:.35,op:.9}),iq=Array.from({length:70},()=>[-1.4+rnd()*2.8,.1+rnd()*1.0,rnd(),rnd()]);
+  return R([I("Сау тері: тамырларда қан еркін ағады","Здоровая кожа: кровь свободно течёт по сосудам"),I("Суық: тамырлар қатты тарылады, тері бозарып, сезімталдығын жоғалтады","Холод: сосуды резко сужаются, кожа бледнеет и теряет чувствительность"),I("Жасушаларда мұз кристалдары түзіліп, оларды зақымдайды","В тканях образуются кристаллы льда и повреждают клетки"),I("Біртіндеп жылыту керек. Қармен ысқылауға, ыстық суға салуға болмайды","Согревать нужно постепенно. Нельзя растирать снегом и опускать в горячую воду")],
+   (p,t)=>{off();heatS(t,false);const a=sm(.9,1.8,p),b=sm(1.9,2.7,p),c=sm(3,3.7,p);setR(1-.55*a*(1-c));bl.forEach(f=>f.set(t,b<.6||c>.4,.16*(1-a*.8)*(1-c)+.12*c,1,1-.7*a*(1-c)));wh.material.opacity=a*.8*(1-c);tw.material.opacity=a*(1-c*.8);bu.material.opacity=b*.6*(1-c*.6);tilt(a);const s=b*(1-c);ice.im.visible=s>.02;ice.each((i,o)=>{const q=iq[i];o.position.set(q[0],Math.min(q[1],TOP-.05),ZF+.03);o.rotation.set(q[2]*6,q[3]*6,0);o.scale.set(s,s*(1+q[2]),s)})},
+   [D("Тарылған тамырлар","Суженные сосуды",V(.35,.45,ZF+.04),loops,1.2,null,1),D("Мұз кристалдары","Кристаллы льда",V(-1.1,.5,ZF+.05),[ice.im],2.2,null,-1)],[1,2,3,9])}
+ if(st==='acne'){const X0=-.72,red=decal(RED(),1.35,1.5,X0,.72),tr=topd(RED(),1.2,X0,.35);const plug=add(B,new T.CylinderGeometry(.085,.07,.32,20),PM(0xe9d9a0,{r:.7,cc:.1}),V(X0,TOP-.12,ZF+.05));const cap=sph(B,.075,0x3b2a1c,V(X0,TOP+.03,ZF+.03),[1,.45,.8],{r:.8,cc:0});
+  const dome=add(B,new T.SphereGeometry(.34,36,20),PM(0xd9534a,{r:.35}),V(X0,TOP-.06,ZF-.05),[1,.6,1]),pus=add(B,new T.SphereGeometry(.17,28,20),PM(0xf6eeb0,{r:.25}),V(X0,TOP-.12,ZF+.06),[1,1.3,.7]);const bc=cloud(B,70,new T.CylinderGeometry(.008,.008,.045,6),0x49d17c,{ei:.5}),q=Array.from({length:70},()=>[rnd(),rnd(),rnd()]);
+  return R([I("Қалыпты: тері майы шаш бойымен еркін шығады","Норма: кожное сало свободно выходит вдоль волоса"),I("Жасөспірімде гормондар әсерінен май көп бөлініп, саңылау бітеледі – қара нүкте (комедон)","У подростков из-за гормонов сала много, пора закупоривается – чёрная точка (комедон)"),I("Май ішінде бактериялар көбейеді","Внутри сала размножаются бактерии"),I("Қабыну: тері қызарып, іріңді безеу пайда болады. Сығуға болмайды – инфекция тереңге кетеді","Воспаление: кожа краснеет, появляется гнойный прыщ. Выдавливать нельзя – инфекция уйдёт вглубь")],
+   (p,t)=>{off();heatS(t,false);const a=sm(.9,1.6,p),b=sm(1.8,2.6,p),c=sm(2.8,3.5,p);sbF.set(t,p<1.5,.15);bl.forEach(f=>f.set(t,1,.16));plug.visible=cap.visible=a>.02;plug.scale.setScalar(Math.max(.01,a));cap.scale.set(a,.45*a,.8*a);h1.seb.forEach(m=>{if(!m.userData.s)m.userData.s=m.scale.clone();m.scale.copy(m.userData.s).multiplyScalar(1+.4*a)});red.material.opacity=.8*c;tr.material.opacity=.8*c;dome.visible=pus.visible=c>.02;dome.scale.set(c+.01,.6*c+.01,c+.01);pus.scale.set(c+.01,1.3*c+.01,.7*c+.01);if(c>.3)cap.visible=false;
+    bc.im.visible=b>.01;bc.each((i,o)=>{const s=q[i];if(s[0]>b)return false;o.position.set(X0+(s[1]-.5)*.2+(s[1]>.7?.12:0),TOP-.2-s[2]*.42+.008*Math.sin(t*3+i),ZF+.13);o.rotation.set(0,0,i+t*.4)})},
+   [D("Тығын (комедон)","Пробка (комедон)",V(X0-.05,TOP-.02,ZF+.1),[plug,cap],1.2,null,-1),D("Бактериялар","Бактерии",V(X0+.08,TOP-.45,ZF+.14),[bc.im],2.1,null,1),D("Ірің","Гной",V(X0,TOP-.15,ZF+.18),[pus,dome],3,null,-1)],[1,2,5,7])}
+ if(st==='fung'){const tr=topd(glowTex([[0,'rgba(240,200,180,.25)'],[.45,'rgba(235,150,130,.35)'],[.7,'rgba(205,30,24,.95)'],[.85,'rgba(214,40,30,.5)'],[1,'rgba(220,30,24,0)']]),1.9,.2,.0),red=decal(RED(),2.4,.9,.2,.9);const hy=[],sp=[];const br=(p,a,d)=>{const pts=[p];let q=p.clone(),aa=a;for(let i=0;i<5;i++){aa+=(rnd()-.5)*.7;q=q.clone().add(V(Math.cos(aa)*.1,Math.sin(aa)*.02,(rnd()-.5)*.04));q.x=Math.max(-W/2+.15,Math.min(W/2-.15,q.x));q.y=Math.min(TOP+.02,Math.max(TOP-.13,q.y));pts.push(q)}const m=tube(B,pts,.0095,0xbfe08a,{em:0x7fb040,ei:.4},24,6);m.userData.n=m.geometry.index.count;hy.push([m,d]);if(d<3){br(q,aa+.5,d+1);if(rnd()<.8)br(pts[3],aa-.6,d+1)}else sp.push(q)};
+  for(let i=0;i<5;i++)br(V(.2+(i-2)*.1,TOP-.04-.02*i,ZF+.015),i%2?0:Math.PI,0);const spo=cloud(B,sp.length,ball(.022),0xe6f5a8,{ei:.5});const fk=cloud(B,46,new T.BoxGeometry(.1,.008,.07),0xf3e3cc,{ei:.1}),fq=Array.from({length:46},()=>{const a=rnd()*6.28;return[a,.55+rnd()*.25,rnd(),rnd()]});
+  return R([I("Сау тері","Здоровая кожа"),I("Саңырауқұлақ споралары ауру адамнан, жануардан немесе ортақ сүлгіден түседі","Споры гриба попадают от больного человека, животного или через общее полотенце"),I("Жіпшелері (гифтер) мүйізді қабатта өсіп, кератинмен қоректенеді","Нити гриба (гифы) растут в роговом слое и питаются кератином"),I("Қызарған сақина пайда болып, тері қабыршақтанады, қышиды. Дәрігер зеңге қарсы дәрі береді","Появляется красное кольцо, кожа шелушится и зудит. Врач назначает противогрибковое средство")],
+   (p,t)=>{off();heatS(t,false);bl.forEach(f=>f.set(t,1,.16));const k=sm(1.4,3,p),c=sm(2.7,3.5,p);hy.forEach(([m,d])=>{const u=Math.max(0,Math.min(1,k*4-d));m.visible=u>0;m.geometry.setDrawRange(0,Math.floor(m.userData.n*u/3)*3)});spo.each((i,o)=>{const a=sm(.6,1.3,p);if(p<1.4){o.position.set(.2+(i/sp.length-.5)*.7,TOP+.04+.7*(1-a)*(1+(i%5)*.2),ZF-.03);return p>.6}o.position.copy(sp[i]);return k>.95});tr.material.opacity=c;red.material.opacity=.5*c;fk.im.visible=c>.02;fk.each((i,o)=>{const q=fq[i];o.position.set(.2+Math.cos(q[0])*q[1],TOP+.035+.03*q[2],Math.sin(q[0])*q[1]*.8);if(o.position.z>ZF-.04)return false;o.rotation.set(q[2]*.8,q[3]*6,.5*q[3]);o.scale.setScalar(c)})},
+   [D("Саңырауқұлақ жіпшелері (гифтер)","Нити гриба (гифы)",V(.5,TOP-.05,ZF+.03),hy.map(x=>x[0]),2,null,1),D("Қызыл сақина","Красное кольцо",V(-.45,TOP+.04,.1),[tr],3,null,-1),D("Қабыршақ","Чешуйки",V(.75,TOP+.06,-.2),[fk.im],3.1,null,1)],[2,5,8])}
+ /* scab */
+ const red=decal(RED(),2.4,1.0,.2,.85),tp=[[-.6,.1],[-.1,-.3],[.45,.2],[.9,-.2],[.2,.35],[1.2,.25]].map(([x,z])=>topd(RED(),.35,x,z));
+ const tun=[V(-.55,TOP+.0,ZF+.0),V(-.35,TOP-.055,ZF+.01),V(0,TOP-.075,ZF+.012),V(.4,TOP-.06,ZF+.012),V(.75,TOP-.08,ZF+.012)],tc=new T.CatmullRomCurve3(tun),tm=add(B,new T.TubeGeometry(tc,60,.045,10,false),PM(0x7a4534,{r:.9,cc:0}));const tn=tm.geometry.index.count;
+ const mt=new T.Group();B.add(mt);sph(mt,.095,0xe8dcc0,V(0,0,0),[1.15,.85,1],{r:.4});sph(mt,.035,0xb98a5c,V(.1,-.01,0),[1.2,.8,1]);const lg=[];for(let s=-1;s<=1;s+=2)for(let i=0;i<4;i++){const l=tube(mt,[V(.06-i*.045,-.03,s*.06),V(.09-i*.05,-.07,s*.12),V(.1-i*.05,-.1,s*.13)],.011,0xa9764a,{},8,6);lg.push(l)}for(let i=0;i<5;i++)tube(mt,[V(-.08,.04-.02*i,(i-2)*.03),V(-.2,.06-.03*i,(i-2)*.05)],.004,0xa9764a,{},4,5);
+ const eg=[0,1,2,3,4,5].map(i=>{const p=tc.getPointAt(.15+i*.1);return sph(B,.03,0xfaf6e6,p.clone().add(V(0,0,.04)),[1.5,1,1],{r:.25})});
+ return R([I("Сау тері","Здоровая кожа"),I("Қышыма кенесі (0,3–0,4 мм) ауру адаммен жанасқанда теріге өтеді","Чесоточный клещ (0,3–0,4 мм) переходит на кожу при контакте с больным"),I("Ұрғашы кене мүйізді қабатта жол қазып, жұмыртқа салады","Самка прогрызает ход в роговом слое и откладывает яйца"),I("Аллергиялық қабыну: түнде күшейетін қышу, ұсақ бөртпелер. Бүкіл отбасы емделеді, киім мен төсек қайнатылады","Аллергическое воспаление: зуд, усиливающийся ночью, мелкая сыпь. Лечат всю семью, одежду и бельё кипятят")],
+  (p,t)=>{off();heatS(t,false);bl.forEach(f=>f.set(t,1,.16));const a=sm(.5,1.3,p),k=sm(1.8,3,p),c=sm(2.9,3.6,p);mt.visible=p>.5;if(p<1.8){mt.position.lerpVectors(V(-1.4,TOP+.12,ZF-.05),V(-.55,TOP+.1,ZF-.0),a);mt.rotation.z=0}else{const u=Math.min(.999,.02+k*.97),q=tc.getPointAt(u);mt.position.set(q.x,q.y+.005,ZF+.07)}lg.forEach((l,i)=>l.rotation.y=.2*Math.sin(t*7+i*1.7));tm.visible=k>.01;tm.geometry.setDrawRange(0,Math.floor(tn*k/3)*3);eg.forEach((m,i)=>m.visible=k>.3+i*.1);red.material.opacity=.7*c;tp.forEach((m,i)=>m.material.opacity=sm(2.9+i*.08,3.4+i*.08,p))},
+  [D("Қышыма кенесі","Чесоточный клещ",mt,[mt],1,null,1),D("Кене жолы","Ход клеща",V(.1,TOP-.07,ZF+.05),[tm],2.2,null,-1),D("Жұмыртқалар","Яйца",V(-.2,TOP-.07,ZF+.07),eg,2.6,null,-1)],[2,3,7])}
+const S=(id,n,d)=>({id,n,d});
+MODELS.skin={n:I("Тері","Кожа"),view:[.22,.52,1],stNorm:I("Құрылысы мен қызметі","Строение и работа"),about:I("Тері – ең үлкен мүше: ересек адамда ауданы 1,5–2 м². Қорғайды, сезеді, тер арқылы бөліп шығарады, жылуды реттейді.","Кожа – самый большой орган: у взрослого 1,5–2 м². Защищает, ощущает, выделяет вещества с потом, регулирует тепло."),build:skin,states:[
+ S('burn',I("Күйік","Ожог"),I("Алғашқы көмек: 10–20 минут салқын (мұздай емес) су, таза құрғақ таңғыш. Май, қаймақ жағуға, көпіршікті жаруға болмайды.","Первая помощь: 10–20 минут прохладная (не ледяная) вода, чистая сухая повязка. Нельзя мазать маслом и сметаной, вскрывать пузыри.")),
+ S('frost',I("Үсік","Обморожение"),I("Алғашқы көмек: жылы бөлме, құрғақ жылы таңғыш, жылы шай. Қармен ысқылауға болмайды.","Первая помощь: тёплое помещение, сухая тёплая повязка, тёплый чай. Нельзя растирать снегом.")),
+ S('acne',I("Безеу (акне)","Угри (акне)"),I("Май безінің қабынуы. Бетті күніне 2 рет жұмсақ құралмен жуу, қолмен тигізбеу, сықпау.","Воспаление сальной железы. Умываться мягким средством 2 раза в день, не трогать руками, не выдавливать.")),
+ S('fung',I("Теміреткі (микоз)","Стригущий лишай (микоз)"),I("Саңырауқұлақ тудыратын жұқпалы ауру. Бөтен тарақ, сүлгі, бас киім пайдаланбау керек.","Заразная грибковая болезнь. Не пользоваться чужой расчёской, полотенцем, головным убором.")),
+ S('scab',I("Қышыма","Чесотка"),I("Қышыма кенесі тудыратын жұқпалы ауру. Жеке гигиена, жеке төсек-орын мен сүлгі қажет.","Заразная болезнь, вызываемая чесоточным клещом. Нужны личная гигиена, своё бельё и полотенце."))]};
 })();

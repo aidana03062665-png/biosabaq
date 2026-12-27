@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
 from bio import *
 N=240
 def build():
-    s=reset();mats();rig(s);world(s,'#2a86ff','#0b36d0','#05165f',.70,.52,.95);cam(s,(0,-9,0),lens=42,focus=8.4,f=.22);R=random.Random(3);it=[]
+    s=reset();mats();rig(s);world(s,'#e9f0e9','#d6e0d7','#b9c8bd',.62,.5,1.1);cam(s,(0,-9,0),lens=42,focus=8.4,f=.22);R=random.Random(3);it=[]
     def add(o,loc,sc,rot,amp=.16,spin=.35):o.location=loc;o.scale=(sc,)*3;o.rotation_euler=rot;it.append((o,Vector(loc),rot,amp,spin,R.uniform(0,TAU),R.uniform(0,TAU)))
     def h(f):
         g=empty();o=f(g);return g
