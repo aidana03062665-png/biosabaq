@@ -120,11 +120,10 @@ ORG.push({n:I('Адам (сүтқоректілер)','Человек (млек�
    a:(t,on)=>{const b=Math.sin(t*1.6);w.scale.setScalar(s*(1+.035*b));dia.position.y=-.66-.05*b;lob.forEach(m=>m.scale.set(.25*(1+.04*b),.55*(1+.03*b),.26*(1+.04*b)));alv.forEach((m,i)=>m.scale.setScalar(1+.12*b));fl.forEach(f=>f.set(t*.3,on,1))}}}});
 
 /* ---------- шынайы модельдер (g/*.glb, Objaverse/Sketchfab, CC-BY/CC0 – g/CREDITS.md) ---------- */
-const LITEV=['g/h_ecorche.glb','g/h_skeleton.glb','g/b_pcell.glb','g/b_hcell.glb','g/lungs.glb','g/frog.glb','g/lizard.glb','g/locust.glb','g/h_heart4ch.glb','g/b_teeth.glb'];
-function real(q,url,len,dx,dy){return new Promise(res=>{if(window.__LITE&&LITEV.includes(url))url=url.replace('.glb','_lite.glb');if(!T.GLTFLoader){res(null);return}new T.GLTFLoader().load(url,gl=>{const s=gl.scene,w=new T.Group();w.add(s);const mats=[];
+function real(q,url,len,dx,dy){return new Promise(res=>{GLBLOAD(url).then(gl=>{if(!gl){res(null);return}const s=gl.scene,w=new T.Group();w.add(s);const mats=[];
  s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material.vertexTangents=false;m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
  const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=len/Math.max(sz.x,sz.y,sz.z);w.scale.setScalar(k);w.position.copy(c).multiplyScalar(-k).add(V(dx||0,dy||0,0));q.add(w);
- w.userData.fade=o=>mats.forEach(M=>{const tr=o<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=o;M.depthWrite=o>.6});res(w)},undefined,()=>res(null))})}
+ w.userData.fade=o=>mats.forEach(M=>{const tr=o<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=o;M.depthWrite=o>.6});res(w)}).catch(()=>res(null))})}
 const show=(arr,o)=>arr.forEach(m=>{m.visible=o>.02;if(m.material){m.material.transparent=true;m.material.opacity=o}});
 const XR=f=>sm(.3,.55,f);   // қадамның ортасынан бастап «рентген»
 // 2 гидра – оқу моделі (кесіндісі бар)
