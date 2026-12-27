@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency: { group: windows, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
@@ -21,10 +22,7 @@ jobs:
         run: npm run dist
       - uses: actions/upload-artifact@v4
         with: { name: BioSabaq-windows, path: "desktop/dist/*.exe" }
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: БиоСабақ — соңғы нұсқа
-          files: |
-            desktop/dist/BioSabaq-Setup.exe
-            desktop/dist/BioSabaq-portable.exe
+      - name: Publish to "latest" release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash tools/release.sh desktop/dist/BioSabaq-Setup.exe desktop/dist/BioSabaq-portable.exe
