@@ -12,3 +12,8 @@
   document.querySelectorAll('link[rel=stylesheet]').forEach(function(l){if(l.href.indexOf(location.origin)&&location.protocol!=='file:')return;fetch(l.href).then(function(r){return r.text()}).then(function(t){if(!/inset:/.test(t))return;var s=document.createElement('style');s.textContent=fix(t);l.after(s)}).catch(function(){})});
  }
 })();
+
+/* Мәтінді көшіру: ескі тақта браузерінде де жұмыс істейді. Нәтижесі – Promise<bool> */
+window.COPY=function(s){
+ var old=function(){var a=document.createElement('textarea'),ok=false;a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();try{a.setSelectionRange(0,s.length);ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
+ return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s).then(function(){return true},old):Promise.resolve(old())};
