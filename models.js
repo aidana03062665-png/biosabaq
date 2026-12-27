@@ -301,7 +301,7 @@ const slim=gl=>{if(!gl||!(MOB||window.__LITE))return gl;const S=new Set();gl.sce
  S.forEach(t=>{const im=t.image;if(!im||!im.width)return;let c=done.get(im);if(!c){const k=cap/Math.max(im.width,im.height);if(k>=1)return;c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);done.set(im,c)}t.image=c;t.needsUpdate=true});
  done.forEach((c,im)=>{if(im.close)try{im.close()}catch(e){}});return gl};
 /* GLB жүктеу: 20 с қозғалыс болмаса – қайта көреді (жеңіл нұсқасымен), мәңгі айналып тұрмайды */
-const LITEV=['h_ecorche','h_skeleton','b_pcell','b_hcell','lungs','frog','lizard','locust','h_heart4ch','b_teeth','n_virus'].map(k=>'g/'+k+'.glb');
+const LITEV=['h_ecorche','h_skeleton','lungs','frog','lizard','locust','h_heart4ch','b_teeth','n_virus'].map(k=>'g/'+k+'.glb');
 window.GLBLOAD=url=>{const lt=LITEV.includes(url)?url.replace('.glb','_lite.glb'):url;
  const one=u=>new Promise((ok,no)=>{if(!T.GLTFLoader)return no();let tm;const arm=()=>{clearTimeout(tm);tm=setTimeout(no,20000)};arm();new T.GLTFLoader().load(u,g=>{clearTimeout(tm);ok(g)},arm,()=>{clearTimeout(tm);no()})});
  return one(window.__LITE||MOB?lt:url).catch(()=>one(lt)).then(slim).catch(()=>{window.V3D.fail=1;return null})};
@@ -351,8 +351,8 @@ window.Viewer=function(host,lang){
   if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
   const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()).length();
   g.position.sub(c);g.traverse(o=>{if(o.material&&o.material.clippingPlanes&&o.userData.clipX!=null)o.material.clippingPlanes[0].constant=o.userData.clipX+g.position.x});
-  const bx=bb.getSize(new T.Vector3());const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();S.moved=false;
-  S.fit=()=>{if(res.focus){const d=new T.Vector3(...(res.view||[0,.12,1])).normalize().multiplyScalar(res.focus.d*Math.max(1,Math.min(bx.y>bx.x*1.35?1.12:1.75,1.2/S.cam.aspect)));S.cam.position.copy(tg).add(d)}else{
+  const bx=bb.getSize(new T.Vector3());const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();S.moved=false;S.fw=res.fw;S.fwi=0;
+  S.fit=()=>{if(res.focus){const d=new T.Vector3(...(res.view||[0,.12,1])).normalize().multiplyScalar(res.focus.d*Math.max(1,Math.min(bx.y>bx.x*1.35?1.12:1.75,1.2/S.cam.aspect))*(res.fw&&S.cam.aspect<1.3?res.fw[S.fwi||0]||1:1));S.cam.position.copy(tg).add(d)}else{
     const dir=new T.Vector3(...(res.view||[0,.12,1])).normalize();const vf=S.cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*S.cam.aspect);
     const hw=Math.max(bx.x,bx.z)/2,hh=bx.y/2+Math.abs(dir.y)*Math.max(bx.x,bx.z)*.35,dp=Math.min(bx.x,bx.z)*.3;
     const fill=res.fill||(S.cam.aspect<1?.92:.8);const d=Math.max(hh/Math.tan(vf),hw/Math.tan(hf)*(S.cam.aspect>1.2?1.12:1))/fill+dp;
@@ -389,7 +389,7 @@ window.Viewer=function(host,lang){
  function loop(){raf=requestAnimationFrame(loop);const now=performance.now();if(S.lost){lt=now;return}if(LITE&&now-lt<30)return;const dt=Math.min(.1,(now-lt)/1000);lt=now;if(!vis||document.hidden)return;const t=(now-t0)/1000;
   const camMoved=S.ctl?S.ctl.update():false;const busy=camMoved||S.anim||S.up||(S.ctl&&S.ctl.autoRotate)||(!S.ctl&&S.g&&S.rot!==false)||(S.dirty>0);if(!busy&&now-lastR<300)return;lastR=now;if(S.dirty>0)S.dirty--;
   if(busy){acc+=dt;if(++nf>=45){const avg=acc/nf;acc=0;nf=0;if(avg>.05){S.good=0;if(S.q>.45){if(S.up1){S.cap=S.q/1.12;S.up1=0}S.q*=.8;size()}S.bad=(S.bad||0)+1;if(S.bad>=3&&!document.hidden)goLite()}else{S.bad=0;if(avg<.02&&S.q<(S.cap||1)&&++S.good>=4){S.good=0;S.up1=1;S.q=Math.min(S.cap||1,S.q*1.12);size()}}}}else{acc=0;nf=0}
-  if(S.up)try{S.up(t)}catch(e){if(!S.err++)console.warn(e)}if(S.anim){const end=(S.steps||[0]).length-1+.7;if(S.play){S.prog=Math.min(end,S.prog+dt*.22);if(S.prog>=end)S.play=false}try{S.anim(S.prog,t)}catch(e){}if(S.onprog)S.onprog(S.prog,S.play)}if(!S.ctl&&S.g&&S.rot!==false)S.g.rotation.y+=.004;hlTick(t);try{S.r.render(S.sc,S.cam)}catch(e){if(!S.err++)console.warn(e)}
+  if(S.up)try{S.up(t)}catch(e){if(!S.err++)console.warn(e)}if(S.anim){const end=(S.steps||[0]).length-1+.7;if(S.play){S.prog=Math.min(end,S.prog+dt*.22);if(S.prog>=end)S.play=false}try{S.anim(S.prog,t)}catch(e){}if(S.fw&&!S.moved){const q=Math.floor(S.prog+1e-4);if(q!==S.fwi){S.fwi=q;if(S.cam.aspect<1.3&&S.fit)S.fit()}}if(S.onprog)S.onprog(S.prog,S.play)}if(!S.ctl&&S.g&&S.rot!==false)S.g.rotation.y+=.004;hlTick(t);try{S.r.render(S.sc,S.cam)}catch(e){if(!S.err++)console.warn(e)}
   if(S.anim&&S.steps){const i=Math.max(0,Math.min(S.steps.length-1,Math.floor(S.prog)));const k=i+'_'+S.lang;if(cap._k!==k){cap._k=k;const st=S.steps[i];cap.innerHTML='<b>'+(i+1)+'/'+S.steps.length+'</b><span></span>';cap.querySelector('span').textContent=Array.isArray(st)?st[S.lang]:String(st);}cap.hidden=!info.hidden||S.capOff}else cap.hidden=true;
   numMode();
   if(S.show&&S.L&&S.num){const w=W(),h=H(),placed=[];const camd=S.cam.position.length();S.L.forEach((lb,i)=>{let vis=true;const pv=S.prog||0;if(lb.on)vis=pv>=lb.on[0]-.05&&pv<lb.on[1];if((lb.from!=null&&pv<lb.from)||(lb.to!=null&&pv>=lb.to+1))vis=false;if(lb._n!==vis){lb._n=vis;lb.el.style.visibility=vis?'':'hidden';lb.el.style.pointerEvents=vis?'':'none';lb._v=null;S.leg.children[i].hidden=!vis;S.ren=1}if(!vis)return;

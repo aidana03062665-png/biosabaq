@@ -39,8 +39,6 @@
 | h_digest.glb | digestive system | 7D_Production | CC BY 4.0 |
 | h_heart.glb | Human heart | Freddan755 | CC BY 4.0 |
 | h_heart4ch.glb | Cardiac Anatomy: Other Half Apical 4 Chamber | eLearning UMCG | CC BY 4.0 |
-| b_hcell.glb | Human Cell | markdragan | CC BY 4.0 |
-| b_pcell.glb | Plant Cell Organelles | cvallance01 | CC BY 4.0 |
 | b_rbc.glb | Red Blood Cells | skaf13 | CC BY 4.0 |
 | b_teeth.glb | Permanent Dentition | Dundee Dental Education Centre | CC BY 4.0 |
 | b_molar.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
@@ -73,3 +71,35 @@
 | f_mamm.glb | Mammoth | Bernardo.Delgado | CC BY 4.0 |
 | f_strom.glb | Stromatolite: Collenia versiformis (Cornell U.) | DigitalAtlasOfAncientLife | CC0 |
 | f_trilo.glb | Trilobite: Elrathia kingii (PRI 76837) | DigitalAtlasOfAncientLife | CC0 |
+| z_strawb.glb | Forest Strawberry - Macro scan | nikska | CC BY 4.0 |
+| z_cow.glb | Cow Skin | gscreations2508 | CC BY 4.0 |
+| z_tooth.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
+| z_dog.glb | Animated Dog, Shiba Inu | quander | CC BY 4.0 |
+| z_eagle.glb | Golden eagle | WirtualneMuzeaMalopolski | CC0 |
+| z_swan.glb | Малый лебедь / Small swan | darwinmuseum.ru | CC BY 4.0 (тірегі алынған) |
+| z_leop.glb | Leopard Animation Run | GremorySaiyan | CC BY 4.0 (түсі өзгертілген: қар барысы, тұран жолбарысы) |
+| z_marm.glb | Marmot rig | quentin.cdt | CC BY 4.0 |
+| z_sturg.glb | Model 66A - Atlantic Sturgeon | DigitalLife3D | CC BY 4.0 |
+| z_saiga.glb | SAIGA SKULL | geoscan_uav | CC BY 4.0 |
+| z_tulip.glb | Orange Tulip | arkify | CC BY 4.0 |
+| z_cone.glb | Pine Cone from Turkey | nikska | CC BY 4.0 |
+| f_tric.glb | Triceratops | geoffreymarchal | CC BY 4.0 (тұғыры алынған, түсі өзгертілген) |
+| f_smil.glb | Smilodon Saber-toothed tiger | Ars.archeo | CC BY 4.0 |
+| z_salm.glb | ヤマメ Masu Salmon, Oncorhynchus masou masou | ffishAsia-and-floraZia | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_shark.glb | Model 9A - Blacktip Shark | DigitalLife3D | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_clown.glb | Clown Fish | VapTor | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_roman.glb | Romanesco broccoli | calidos | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_brocc.glb | Broccoli | FFT_kedar | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_cocoa.glb | Cocoa Pod | RISDNaturelab | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_apple.glb | Apple | fredfroehlich | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_bpep.glb | Red Pepper - Cross Polarization | mosheca | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_cabb.glb | Cabbage | FFT_kedar | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_lemon.glb | Lemon 1 | dazzzz | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_bread.glb | Bread | ChemicalXandco | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_walnut.glb | Walnuts in a wooden bowl | blenderboom | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_boat.glb | Old Fishing Boat - Metascan Photogrammetry | mosheca | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_daph.glb | Daphnia | MNHNcl | CC0 (жеңілдетілген, түсі нүктелерде) |
+| z_carp.glb | Crucian Carp, Carassius auratus langsdorfii | ffishAsia-and-floraZia | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+
+- `p_resp.glb`, `p_photo.glb` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 5LDW, 1BGY, 1OCC, 5ARA, 1HRC, 3WU2, 1VF5, 1JB0, 6FKF. `poly3d.js`: 4HHB, 1MBN, 1IGT, 5PEP, 4INS, 1BKV, 1UBQ.
+- `p_gen.glb`, `gen7d.js` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 1AOI (nucleosome), 1TAQ, 2J1N (OmpC porin), 1IGT, 2E2I (RNA polymerase II).
