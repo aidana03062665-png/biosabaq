@@ -97,6 +97,9 @@
 | z_lemon.glb | Lemon 1 | dazzzz | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 | z_bread.glb | Bread | ChemicalXandco | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 | z_walnut.glb | Walnuts in a wooden bowl | blenderboom | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_boat.glb | Old Fishing Boat - Metascan Photogrammetry | mosheca | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_daph.glb | Daphnia | MNHNcl | CC0 (жеңілдетілген, түсі нүктелерде) |
+| z_carp.glb | Crucian Carp, Carassius auratus langsdorfii | ffishAsia-and-floraZia | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 
 - `p_resp.glb`, `p_photo.glb` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 5LDW, 1BGY, 1OCC, 5ARA, 1HRC, 3WU2, 1VF5, 1JB0, 6FKF. `poly3d.js`: 4HHB, 1MBN, 1IGT, 5PEP, 4INS, 1BKV, 1UBQ.
 - `p_gen.glb`, `gen7d.js` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 1AOI (nucleosome), 1TAQ, 2J1N (OmpC porin), 1IGT, 2E2I (RNA polymerase II).
