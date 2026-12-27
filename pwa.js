@@ -1,7 +1,7 @@
 /* Офлайн жұмыс және «Орнату» түймесі (телефон, тақта, ноутбук) */
 (function(){
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{const go=()=>{if(r.active)r.active.postMessage('fill')};setTimeout(go,25000);setInterval(go,240000)}).catch(()=>{}));
   }
   let ev=null;const ru=()=>document.documentElement.lang==='ru';
   const b=document.createElement('button');b.className='sbtn instb';b.hidden=true;

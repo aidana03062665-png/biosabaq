@@ -3,7 +3,8 @@
 (function(){
 const T=window.THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
 let MAN=null,BIN={};
-const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const load1=src=>new Promise((ok,no)=>{const s=document.createElement('script'),tm=setTimeout(()=>{s.remove();no(new Error('timeout '+src))},45000);s.src=src;s.onload=()=>{clearTimeout(tm);ok()};s.onerror=()=>{clearTimeout(tm);s.remove();no(new Error('load '+src))};document.head.appendChild(s)});
+const load=src=>load1(src).catch(()=>load1(src));
 async function man(){if(MAN)return MAN;if(!window.__MAN)await load('m/manifest.js');return MAN=window.__MAN}
 async function bin(k){if(BIN[k])return BIN[k];if(!(window.__BIN&&window.__BIN[k]))await load('m/'+k+'.js');const s=atob(window.__BIN[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);delete window.__BIN[k];return BIN[k]=u.buffer}
 function hash(x,y,z){const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)}
