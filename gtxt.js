@@ -46,7 +46,7 @@ window.GBOOK=function(g,name,src){if(name)KBN[g]=name;const G=((window.OG||{})[g
 const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 window.KBH={has:c=>!!KBOOK[c],
  qs:(c,L)=>{const b=KBOOK[c];return b?b.q.map((z,i)=>`<div class="og-task"><span class="lv">§${E(b.s)}</span>${E(z.q[L])}<button class="tmb" data-min="2" data-lbl="§${E(b.s)}">⏱ 2′</button><button class="tmb sh" data-ans>👁 ${L?'Ответ':'Жауап'}</button><div class="ans">${E(z.a[L])}</div></div>`).join(''):''},
- html:(c,L)=>{const b=KBOOK[c];if(!b)return'';return `<p class="note ks-src">📖 ${E(KBN[b.g][L])}. ${L?'Часть':'Бөлім'} ${b.v}, §${E(b.s)}, ${L?'с.':''} ${b.p}${L?'':'-бет'}. ${L?'Пересказ своими словами.':'Өз сөзімізбен қысқаша.'}</p>
+ html:(c,L)=>{const b=KBOOK[c];if(!b)return'';return `<p class="note ks-src">📖 ${E(KBN[b.g][L])}. ${L?(/[IVX]/.test(b.v)?'Глава':'Часть'):'Бөлім'} ${b.v}, §${E(b.s)}, ${L?'с.':''} ${b.p}${L?'':'-бет'}. ${L?'Пересказ своими словами.':'Өз сөзімізбен қысқаша.'}</p>
   <div class="ks"><h4 class="ks-t">${L?'Главное из параграфа':'Параграфтың негізгісі'}</h4><div class="ks-b"><ul>${b.t.map(z=>`<li>${E(z[L])}</li>`).join('')}</ul></div></div>
   ${b.pr?`<div class="ks"><h4 class="ks-t">🧪 ${L?'Сделай сам':'Өзің жаса'}</h4><p>${E(b.pr[L])}</p></div>`:''}
   <h4 class="ks-t">❓ ${L?'Вопрос к параграфу':'Параграф сұрағы'}</h4>${KBH.qs(c,L)}
