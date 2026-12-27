@@ -82,3 +82,23 @@
  .qzw .qopt{min-height:56px;padding:8px 12px;font-size:17px;border-radius:16px}.qzw .qopt i{width:36px;height:36px}
  .qzw .qq h2{font-size:20px}.qzw .qfoot{gap:8px}.qzw .qteam{padding:4px 12px}
 }
+
+/* --- Викториналар: сұрақ пен жауап бір экранға сыйсын --- */
+@media(max-width:700px){
+ .gm-modes.nw{grid-template-columns:1fr 1fr}
+ .gm-top{flex-wrap:nowrap;gap:8px;margin-bottom:8px}.gm-top h2{font-size:17px;line-height:1.15;flex:1;min-width:0}.gm-sub{display:none}.gm-back{padding:10px;white-space:nowrap}
+ .gm-tag{font-size:12.5px;margin-bottom:3px}
+ .tg-q{padding:10px 12px;font-size:18px}.tg-rope{margin:8px 0 14px;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.tg-line{flex:1 0 100%;order:3;margin-top:8px}.tg-t{font-size:15px}.tg-sides{grid-template-columns:1fr 1fr;gap:8px}.tg-side{padding:6px;gap:7px;border-radius:14px}.tg-side button{padding:9px 8px;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+ .tf-btns{gap:10px}.tf-btns button{flex:1;min-width:0;padding:16px 8px;font-size:20px}.tf-card{padding:16px}
+ .mt-cols{grid-template-columns:1.15fr 1fr;gap:8px}.mt-cols>div{gap:7px}.mt-l,.mt-r{padding:8px;font-size:13.5px;line-height:1.2;min-height:58px;border-radius:12px;overflow-wrap:anywhere}.mt-top{font-size:16px;margin-bottom:8px}
+ .wh-w{max-width:290px;margin:12px auto 0}.wh{gap:12px}
+ .ml-q{margin:12px 0;padding:14px;border-radius:22px;font-size:18px}.ml-o{gap:8px}.ml-o button{padding:11px 16px;border-radius:22px}
+ .gm-win{padding:20px 6px}
+ .qx-top{flex-wrap:wrap}.qx-top .cd-score,.qx>.cd-score{flex:1 0 100%;margin:8px 0 0}.qx>.cd-score{margin:0 0 8px}.qx-sc{font-size:15px;gap:8px}.qx-sc span{padding:4px 10px}.qx-top{margin-bottom:8px}.qx-n{font-size:16px}
+ .qx-box{padding:12px;border-radius:20px}.qx-h{font-size:20px;margin-bottom:10px}.qx-say{margin:8px 0 16px}
+ .qx-clues li{padding:7px 10px 7px 42px;font-size:15.5px;margin-bottom:5px}.qx-clues li::before{left:8px;width:26px;height:26px;margin-top:-13px;line-height:26px;font-size:14px}.qx-clues li.q{padding-top:4px;padding-bottom:4px}
+ .qx-row{margin:4px 0;min-height:44px;flex-wrap:nowrap}.qx-val{font-size:13px;line-height:1.2;margin-right:6px}.qx-row .gm-btn{font-size:13px;padding:9px 10px}
+ .qx-opts,.qx-tiles{grid-gap:8px}.qx-opts button,.qx-tiles button{padding:8px;font-size:15px;min-height:52px;overflow-wrap:break-word;hyphens:auto}
+ .qx-pic{max-width:240px}.qx-sub{font-size:13.5px;line-height:1.3;margin:-6px 0 8px}.qx-ord{grid-gap:8px}.qx-ord li,.qx-chips button{font-size:13.5px;padding:6px 8px;min-height:44px;margin-bottom:6px;border-radius:12px;overflow-wrap:anywhere}.qx-ord li::before{flex-basis:18px}
+ .qx-own{grid-gap:6px}.qx-own .hd{font-size:11px;padding:2px 0;overflow-wrap:anywhere}.qx-own .hd i{font-size:22px}.qx-own button,.qx-own .gone{min-height:56px;border-radius:12px}.qx-own button{font-size:18px}
+}
