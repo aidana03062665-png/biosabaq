@@ -85,7 +85,14 @@
 | z_cone.glb | Pine Cone from Turkey | nikska | CC BY 4.0 |
 | f_tric.glb | Triceratops | geoffreymarchal | CC BY 4.0 (тұғыры алынған, түсі өзгертілген) |
 | f_smil.glb | Smilodon Saber-toothed tiger | Ars.archeo | CC BY 4.0 |
-| z_pepper.glb | Red Pepper 3D Scan - Artec Spider | cimtech | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_salm.glb | ヤマメ Masu Salmon, Oncorhynchus masou masou | ffishAsia-and-floraZia | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_shark.glb | Model 9A - Blacktip Shark | DigitalLife3D | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_clown.glb | Clown Fish | VapTor | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_roman.glb | Romanesco broccoli | calidos | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_brocc.glb | Broccoli | FFT_kedar | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_cocoa.glb | Cocoa Pod | RISDNaturelab | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_apple.glb | Apple | fredfroehlich | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
+| z_bpep.glb | Red Pepper - Cross Polarization | mosheca | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 | z_cabb.glb | Cabbage | FFT_kedar | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 | z_lemon.glb | Lemon 1 | dazzzz | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
 | z_bread.glb | Bread | ChemicalXandco | CC BY 4.0 (жеңілдетілген, түсі нүктелерде) |
