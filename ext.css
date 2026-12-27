@@ -551,3 +551,4 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 @media(max-width:560px){.vl-simw.full .vl-cv{max-height:none;width:100%}}
 .vl-in{width:96px;border-radius:10px;border:1px solid #2b6f86;padding:9px;font:700 16px Nunito,system-ui,sans-serif;background:#fff;color:#0b2b33}
 .vl-big{font-size:19px!important;padding:16px 26px!important;min-height:62px;touch-action:none;user-select:none;-webkit-user-select:none}
+.vl-sl input[type=number]{color:#0b2b38;background:#fff}

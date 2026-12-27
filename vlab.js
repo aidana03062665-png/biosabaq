@@ -26,7 +26,7 @@ function msg(el){let m=el.querySelector('.vl-msg');if(!m){m=document.createEleme
 const SIM={};
 
 /* ===================== 1. ПРОБИРКАЛАР ЖӘНЕ РЕАКТИВТЕР ===================== */
-SIM.tubes=(el,p,api)=>{const C=cv(el,800,430),x=C.x;const n=p.samples.length;const sp=Math.min(130,700/n),x0=400-sp*(n-1)/2;
+SIM.tubes=(el,p,api)=>{const nr=narrow(el),W=nr?480:800,C=cv(el,W,430),x=C.x;const n=p.samples.length;const sp=Math.min(130,(nr?410:700)/n),x0=W/2-sp*(n-1)/2,two=nr&&n>4;
  const tb=p.samples.map((s,i)=>({s,i,x:x0+i*sp,c:s.c||'#dbeafe',cur:s.c||'#dbeafe',to:s.c||'#dbeafe',k:1,heat:false,res:null,ppt:null,lay:null,bub:0,foam:0,txt:'',hot:0}));let sel=0,drop=null,say=msg(el);
  api.cols([p.sc||['Үлгі','Образец'],...p.reagents.map(r=>r.n)]);tb.forEach(t=>api.row(t.i,[T(t.s.n)]));
  const c=ctl(el);c.innerHTML=`<div class="vl-row"><span class="vl-lbl">${T(['Реактив қосу:','Добавить реактив:'])}</span>`+p.reagents.map((r,i)=>`<button class="btn s vl-rg" data-r="${i}" style="--rc:${r.c}"><i></i>${esc(T(r.n))}</button>`).join('')+(p.heat?btn('🔥 '+T(['Су моншасында қыздыру','Нагреть на водяной бане']),'o','data-h'):'')+btn('↺ '+T(['Қайта бастау','Сначала']),'o','data-z')+'</div>';
@@ -35,7 +35,7 @@ SIM.tubes=(el,p,api)=>{const C=cv(el,800,430),x=C.x;const n=p.samples.length;con
  c.querySelector('[data-z]').onclick=()=>{tb.forEach(t=>{t.cur=t.to=t.c;t.k=1;t.heat=false;t.res=t.ppt=t.lay=null;t.bub=t.foam=0;t.lastR=null});say(T(['Пробиркалар тазартылды','Пробирки очищены']))};
  function apply(t,rg){const r=p.rule(t.s,rg.id,{heat:t.heat})||{};t.lastR=rg;t.from=t.cur;t.to=r.c||t.cur;t.k=0;t.ppt=r.ppt||null;t.lay=r.lay||null;t.bub=r.bub||0;t.foam=r.foam||0;const tx=T(r.t||['өзгеріс жоқ','без изменений']);api.set(t.i,1+p.reagents.indexOf(rg),tx);say(`<b>${esc(T(t.s.n))} + ${esc(T(rg.n))}:</b> ${esc(tx)}`+(r.hint?` <i>${esc(T(r.hint))}</i>`:''))}
  C.c.addEventListener('pointerdown',e=>{const [px,py]=C.pt(e);tb.forEach(t=>{if(Math.abs(px-t.x)<sp/2&&py>60&&py<400)sel=t.i})});
- loop(el,(tm,dt)=>{const A=window.VART;x.clearRect(0,0,800,430);A.rack(x,800,430);
+ loop(el,(tm,dt)=>{const A=window.VART;x.clearRect(0,0,W,430);A.rack(x,W,430);
   tb.forEach(t=>{const X=t.x,top=110,bot=330,w=34;if(t.k<1){t.k=Math.min(1,t.k+dt*1.2);t.cur=mix(t.from&&t.from[0]==='#'?t.from:'#dbeafe',t.to,t.k)}
    if(t.heat){t.hot=Math.min(1,t.hot+dt*.6);const q=x.createRadialGradient(X,bot-30,6,X,bot-30,64);q.addColorStop(0,`rgba(255,140,40,${.55*t.hot})`);q.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=q;x.fillRect(X-64,bot-94,128,128)}
    const ly=top+(bot-top)*(1-.5);x.save();x.beginPath();x.moveTo(X-w/2,top);x.lineTo(X-w/2,bot-w/2);x.arc(X,bot-w/2,w/2,Math.PI,0,true);x.lineTo(X+w/2,top);x.clip();
@@ -48,7 +48,7 @@ SIM.tubes=(el,p,api)=>{const C=cv(el,800,430),x=C.x;const n=p.samples.length;con
    x.restore();
    A.tubeGlass(x,X,top,bot,w,sel===t.i);
    if(t.heat){x.fillStyle='#ff6d00';font(x,18);x.textAlign='center';x.fillText('🔥',X+w/2+10,bot-4)}
-   x.fillStyle='#0b2b33';font(x,13);x.textAlign='center';wrap(x,T(t.s.n),X,366,sp-8,15)});A.plank(x,36,186,728,16);
+   x.fillStyle='#0b2b33';font(x,nr?14.5:13);x.textAlign='center';wrap(x,T(t.s.n),cl(X,two?60:40,W-(two?60:40)),366+(two&&t.i%2?34:0),two?sp*2-8:sp-8,15)});A.plank(x,36,186,W-72,16);
   if(drop){drop.k+=dt*1.8;const X=drop.t.x,yb=lerp(20,90,cl(drop.k*2,0,1));A.dropper(x,X,yb+8,drop.rg.c);
    if(drop.k>.5){const f=(drop.k-.5)*2;x.fillStyle=drop.rg.c;x.beginPath();x.arc(X,lerp(yb,200,f),5,0,7);x.fill()}if(drop.k>=1){apply(drop.t,drop.rg);drop=null}}
   font(x,13,600);x.fillStyle='#37474f';x.textAlign='left';x.fillText('👆 '+T(['Пробирканы таңдап, реактив қосыңыз','Выберите пробирку и добавьте реактив']),16,22)});
@@ -164,7 +164,7 @@ SIM.graph=(el,p,api)=>{const nr=narrow(el),C=nr?cv(el,400,850):cv(el,800,440),x=
  say(T(p.tip||['Мәнді таңдап, «Өлшеу» батырмасын басыңыз. Нәтиже кестеге және графикке түседі.','Выберите значение и нажмите «Измерить». Результат попадёт в таблицу и на график.']))};
 
 /* ===================== 4. САНАУ: жылдық сақина / квадрат ===================== */
-SIM.count=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);let rnd=R(Date.now()%9999);
+SIM.count=(el,p,api)=>{const nr=narrow(el)&&p.mode!=='rings',C=nr?cv(el,480,740):cv(el,800,440),x=C.x;const say=msg(el);let rnd=R(Date.now()%9999);
  if(p.mode==='rings'){let N,W,marked;const gen=()=>{N=7+Math.floor(rnd()*14);W=[];for(let i=0;i<N;i++)W.push(.6+rnd()*1.2);marked=new Set()};gen();api.cols([['Сақина №','Кольцо №'],['Ені','Ширина'],['Жыл түрі','Тип года']]);
   const c=ctl(el);c.innerHTML=`<div class="vl-row"><label class="vl-sl">${T(['Ағаштың жасы (сіздің жауабыңыз):','Возраст дерева (ваш ответ):'])} <input type="number" min="1" max="60" data-a style="width:70px"></label>${btn('✓ '+T(['Тексеру','Проверить']),'','data-ck')}${btn('🌳 '+T(['Жаңа кесінді','Новый спил']),'o','data-n')}</div>`;
   c.querySelector('[data-ck]').onclick=()=>{const a=+c.querySelector('[data-a]').value;say(a===N?`✅ ${T(['Дұрыс! Ағаштың жасы','Верно! Возраст дерева'])} <b>${N}</b>`:`❌ ${T(['Қайта санаңыз. Сақиналарды басып белгілеңіз.','Пересчитайте. Отмечайте кольца щелчком.'])}`);api.clear();W.forEach((w,i)=>api.add([String(i+1),w.toFixed(1),w>1.2?T(['жылы, жауынды','тёплый, влажный']):w<.8?T(['құрғақ/суық','сухой/холодный']):T(['орташа','средний'])]))};
@@ -179,9 +179,9 @@ SIM.count=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);let rnd=R(
  const c=ctl(el);const ui=()=>{c.innerHTML=`<div class="vl-row">${p.plots.map((q,i)=>`<button class="chip ${i===plot?'on':''}" data-p="${i}">${esc(T(q))}</button>`).join('')}${btn('🌡 '+T(['Абиотикалық факторларды өлшеу','Измерить абиотические факторы']),'o','data-ab')}</div>`;c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{plot=+b.dataset.p;ui()});c.querySelector('[data-ab]').onclick=()=>{const a=p.abio[plot];say(`${esc(T(p.plots[plot]))}: ${a.map(z=>`<b>${esc(T(z[0]))}</b> ${esc(z[1])}`).join(' · ')}`)}};ui();
  C.c.addEventListener('pointerdown',e=>{const [px,py]=C.pt(e);const it=plots[plot].find(o=>Math.hypot(o.x-px,o.y-py)<18);if(it){it.on=!it.on;SP.forEach((s,i)=>api.set(i,1+plot,plots[plot].filter(o=>o.i===i&&o.on).length))}});
  const lawn=[0,1].map(k=>{const c=document.createElement('canvas');c.width=960;c.height=880;const y=c.getContext('2d');y.scale(2,2);window.VART.lawn(y,0,0,480,440,!k,k+3);return c});
- loop(el,t=>{x.clearRect(0,0,800,440);x.drawImage(lawn[plot],0,0,480,440);x.strokeStyle='rgba(255,255,255,.34)';x.lineWidth=1;for(let k=0;k<=10;k++){x.beginPath();x.moveTo(40+k*40,40);x.lineTo(40+k*40,400);x.stroke();x.beginPath();x.moveTo(40,40+k*36);x.lineTo(440,40+k*36);x.stroke()}x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(40,40,400,360);
+ loop(el,t=>{x.clearRect(0,0,800,740);x.drawImage(lawn[plot],0,0,480,440);x.strokeStyle='rgba(255,255,255,.34)';x.lineWidth=1;for(let k=0;k<=10;k++){x.beginPath();x.moveTo(40+k*40,40);x.lineTo(40+k*40,400);x.stroke();x.beginPath();x.moveTo(40,40+k*36);x.lineTo(440,40+k*36);x.stroke()}x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(40,40,400,360);
   plots[plot].forEach(o=>{window.VART.org(x,SP[o.i].e,o.x,o.y,1.15,t+o.x,o.an);if(o.on){x.strokeStyle='#fff176';x.lineWidth=3;x.beginPath();x.arc(o.x,o.y,17,0,7);x.stroke()}});
-  x.fillStyle='#0f2a38';x.fillRect(480,0,320,440);font(x,16,800);x.fillStyle='#fff';x.textAlign='left';x.fillText(T(p.plots[plot])+' · 1 м²',500,40);SP.forEach((s,i)=>{x.fillStyle='#d9e8c8';rr(x,498,64+i*42,30,30,8);x.fill();window.VART.org(x,s.e,513,79+i*42,.85,0);x.textAlign='left';font(x,14,700);x.fillStyle='#cfd8dc';x.fillText(T(s.n)+': '+plots[plot].filter(o=>o.i===i&&o.on).length,536,84+i*42);x.fillStyle='#fff'});font(x,12,600);x.fillStyle='#80cbc4';wrap(x,T(['Әр ағзаны бір рет басып санаңыз.','Отметьте каждый организм один раз.']),500,400,280,16)});
+  x.save();if(nr)x.translate(-480,440);x.fillStyle='#0f2a38';x.fillRect(480,0,nr?480:320,440);font(x,16,800);x.fillStyle='#fff';x.textAlign='left';x.fillText(T(p.plots[plot])+' · 1 м²',500,40);SP.forEach((s,i)=>{x.fillStyle='#d9e8c8';rr(x,498,64+i*42,30,30,8);x.fill();window.VART.org(x,s.e,513,79+i*42,.85,0);x.textAlign='left';font(x,14,700);x.fillStyle='#cfd8dc';x.fillText(T(s.n)+': '+plots[plot].filter(o=>o.i===i&&o.on).length,536,84+i*42);x.fillStyle='#fff'});font(x,12,600);x.fillStyle='#80cbc4';wrap(x,T(['Әр ағзаны бір рет басып санаңыз.','Отметьте каждый организм один раз.']),nr?710:500,nr?90:400,nr?230:280,16);x.restore()});
  say(T(['Квадраттағы ағзаларды басып санаңыз, сосын екінші учаскеге ауысыңыз.','Посчитайте организмы в квадрате щелчком, затем перейдите на второй участок.']))};
 
 /* ===================== 5. ДИХОТОМИЯЛЫҚ КІЛТ ===================== */
@@ -246,7 +246,7 @@ SIM.moth=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);let env=0,g
  say(T(['Сіз – құссыз. «Аулауды бастау» басып, 10 секунд ішінде көрген көбелектерді басыңыз.','Вы – птица. Нажмите «Начать охоту» и за 10 секунд ловите замеченных бабочек.']))};
 
 /* ===================== 10. ПЕТРИ ТОСТАҒАНЫ ===================== */
-SIM.petri=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);let k=0,run=false;const D=p.discs;api.cols([['Зат','Вещество'],['Тежелу аймағы, мм','Зона подавления, мм'],['Әсері','Действие']]);
+SIM.petri=(el,p,api)=>{const nr=narrow(el),C=nr?cv(el,540,690):cv(el,800,440),x=C.x;const say=msg(el);let k=0,run=false;const D=p.discs;api.cols([['Зат','Вещество'],['Тежелу аймағы, мм','Зона подавления, мм'],['Әсері','Действие']]);
  const c=ctl(el);c.innerHTML=`<div class="vl-row">${btn('🌡 '+T(['Термостатқа қою (37 °C, 24 сағ)','Поставить в термостат (37 °C, 24 ч)']),'','data-go')}${btn('↺','o','data-z')}</div>`;
  c.querySelector('[data-go]').onclick=()=>{if(run||k>=1)return;run=true};c.querySelector('[data-z]').onclick=()=>{k=0;run=false;api.clear()};
  const dc=document.createElement('canvas');dc.width=960;dc.height=880;const dx=dc.getContext('2d');dx.scale(2,2);let dk=-1;
@@ -254,9 +254,9 @@ SIM.petri=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);let k=0,ru
  C.c.addEventListener('pointerdown',e=>{if(k<1)return;const [px,py]=C.pt(e);const i=pos.findIndex(q=>Math.hypot(q[0]-px,q[1]-py)<40);if(i>=0)say(`📏 ${esc(T(D[i].n))}: <b>${D[i].z} мм</b>`)});
  loop(el,(t,dt)=>{if(run){k=Math.min(1,k+dt*.3);if(k>=1){run=false;D.forEach(d=>api.add([T(d.n),String(d.z),d.z>=15?T(['күшті','сильное']):d.z>=8?T(['орташа','среднее']):d.z>0?T(['әлсіз','слабое']):T(['жоқ','нет'])]));say(T(['Дайын! Аймақтың диаметрін білу үшін дискіні басыңыз.','Готово! Нажмите на диск, чтобы узнать диаметр зоны.']))}}
   const pk=Math.round(k*20);if(pk!==dk){dk=pk;dx.clearRect(0,0,480,440);window.VART.petri(dx,270,220,190,pk/20,D.map((d,i)=>[...pos[i],Math.max(13,d.z*2.5*pk/20+(d.z?3:0))]))}
-  x.fillStyle='#1c2b33';x.fillRect(0,0,800,440);x.drawImage(dc,0,0,480,440);
+  x.fillStyle='#1c2b33';x.fillRect(0,0,800,690);x.drawImage(dc,0,0,480,440);
   D.forEach((d,i)=>{const [a,b]=pos[i];x.fillStyle='rgba(60,40,10,.3)';x.beginPath();x.arc(a+2,b+3,13,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(a,b,12,0,7);x.fill();x.strokeStyle=d.c||'#666';x.lineWidth=3;x.stroke();font(x,12,800);x.fillStyle='#37474f';x.textAlign='center';x.fillText(i+1,a,b+4)});
-  font(x,15,800);x.fillStyle='#fff';x.textAlign='left';x.fillText(T(['Петри тостағаны: бактериялар себілген агар','Чашка Петри: агар с посевом бактерий']),490,40);D.forEach((d,i)=>{font(x,13,700);dot(x,506,75+i*26,6,d.c||'#ccc');x.fillStyle='#e6eef2';x.textAlign='left';x.fillText(`${i+1}. ${T(d.n)}`,520,80+i*26)});font(x,13,600);x.fillStyle='#90a4ae';x.fillText(k<1?`${T(['Уақыт','Время'])}: ${Math.round(k*24)} ${T(['сағ','ч'])}`:T(['Мөлдір аймақ – бактерия өспеген жер','Прозрачная зона – бактерии не выросли']),490,400)});
+  x.save();if(nr)x.translate(-450,440);font(x,15,800);x.fillStyle='#fff';x.textAlign='left';x.fillText(T(['Петри тостағаны: бактериялар себілген агар','Чашка Петри: агар с посевом бактерий']),490,40);D.forEach((d,i)=>{font(x,13,700);dot(x,506,75+i*26,6,d.c||'#ccc');x.fillStyle='#e6eef2';x.textAlign='left';x.fillText(`${i+1}. ${T(d.n)}`,520,80+i*26)});font(x,13,600);x.fillStyle='#90a4ae';x.fillText(k<1?`${T(['Уақыт','Время'])}: ${Math.round(k*24)} ${T(['сағ','ч'])}`:T(['Мөлдір аймақ – бактерия өспеген жер','Прозрачная зона – бактерии не выросли']),490,nr?222:400);x.restore()});
  say(T(['Агарға заттар сіңірілген қағаз дискілер қойылды. Термостатқа қойыңыз.','На агар положены бумажные диски с веществами. Поставьте в термостат.']))};
 
 /* ===================== 11. СЕЗІМ МҮШЕЛЕРІ ===================== */
