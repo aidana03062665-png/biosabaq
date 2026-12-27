@@ -3,7 +3,7 @@
 @media(max-width:820px),(max-height:500px){.bbtn{display:none}}
 @media(max-width:820px){
  /* Модель үстінен жоғары-төмен сырғытса – бет жылжиды, оңға-солға – модель айналады (models.js: soft) */
- .stage canvas{touch-action:pan-y!important}.presw .stage canvas{touch-action:none!important}
+ .stage canvas,.stage .lbl{touch-action:pan-y!important}.presw .stage canvas,.presw .stage .lbl{touch-action:none!important}
 }
 @media(max-width:1100px){
  .tab{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
