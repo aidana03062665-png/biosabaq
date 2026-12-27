@@ -347,7 +347,7 @@ function page(host,L,lg,o){LG=lg;o=o||{};const sims=L.sims||[L.sim];let si=0;con
  run(0);
  const sw=host.querySelector('.vl-simw'),fb=sw.querySelector('.vl-fs'),full=on=>{sw.classList.toggle('full',on);fb.textContent=on?'✕':'⛶ '+T(['Бүкіл экранға','На весь экран']);document.body.classList.toggle('noscroll',on)};fb.onclick=()=>full(!sw.classList.contains('full'));
  const esk=e=>{if(!document.body.contains(sw)){removeEventListener('keydown',esk);return}if(e.key==='Escape')full(false)};addEventListener('keydown',esk);
- host.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{host.querySelectorAll('[data-t]').forEach(z=>z.classList.toggle('on',z===b));run(+b.dataset.t)});
+ host.querySelectorAll('.vl-tabs [data-t]').forEach(b=>b.onclick=()=>{host.querySelectorAll('.vl-tabs [data-t]').forEach(z=>z.classList.toggle('on',z===b));run(+b.dataset.t)});
  host.querySelector('[data-ar]').onclick=()=>{TB.rows.push(TB.cols.map(()=>''));render()};
  host.querySelector('[data-cp]').onclick=()=>{const s=[TB.cols.map(T).join('\t'),...TB.rows.map(r=>TB.cols.map((_,j)=>r[j]||'').join('\t'))].join('\n');COPY(s).then(ok=>o.toast&&o.toast(T(ok?['Көшірілді','Скопировано']:['Көшірілмеді','Не удалось скопировать'])))};
  const a=host.querySelector('[data-ans]');if(a)a.onclick=()=>a.closest('.og-task').classList.toggle('open');
