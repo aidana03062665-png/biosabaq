@@ -1,5 +1,6 @@
 /* Олимпиадаға дайындық. Деректер: oly7–oly10.js (window.OLY[сынып].tp), пішімі oly10.js басында.
-   Беттер: #oly – сынып пен тақырыптар, #ol-<сынып>-<тақырып> – теория/тест/дұрыс-бұрыс/есептер, #olx-<сынып> – байқау туры (25 сұрақ, 40 мин). */
+   Беттер: #oly – сынып пен тақырыптар, #ol-<сынып>-<тақырып> – теория/тест/дұрыс-бұрыс/есептер, #olx-<сынып> – байқау туры (25 сұрақ, 40 мин),
+   #old-<id> – «Дарын» олимпиадасының нақты нұсқасы (old1–old3.js, window.OLDP). */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const LG=()=>window.BS.lg()?1:0,T=(k,r)=>LG()?r:k,esc=s=>window.BS.esc(s);
@@ -16,7 +17,7 @@ if(EX&&!topics(EX.g).length)EX=null;
 /* аяқталмаған тур сақталады: бетті жаңартса да, тіл ауыстырса да жалғасады */
 const exQ=()=>EX.it.map(x=>{const t=topics(EX.g).find(t=>t.id===x.t);return{x,t,q:t&&t.q[x.i]}}).filter(z=>z.q);
 const stop=()=>{clearInterval(timer);timer=null};
-window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#olx-'))stop()});
+window.addEventListener('hashchange',()=>{if(!/^#ol[xd]-/.test(location.hash))stop()});
 
 function vHub(app){if(!topics(G).length)G=GR.find(g=>topics(g).length)||10;const L=topics(G),best=load('olb',{}),n=k=>L.reduce((s,t)=>s+t[k].length,0),live=EX&&!EX.done&&EX.g===G;
  app.innerHTML=`<section class="band"><div class="wrap ol">
@@ -24,6 +25,7 @@ function vHub(app){if(!topics(G).length)G=GR.find(g=>topics(g).length)||10;const
  <div class="og-bar">${GR.filter(g=>topics(g).length).map(g=>`<button class="chip ${g===G?'on':''}" data-g="${g}">${g} ${T('сынып','класс')}</button>`).join('')}</div>
  <div class="ol-exam"><div><b>⏱ ${T('Байқау туры','Пробный тур')}</b><span>${EXN} ${T('сұрақ','вопросов')} · ${EXMIN} ${T('минут','минут')}${best['x'+G]!=null?` · ${T('үздік нәтиже','лучший результат')}: ${best['x'+G]}/${EXN}`:''}</span></div>
   <div class="row"><a class="btn" href="#olx-${G}">${live?T('Жалғастыру','Продолжить'):T('Бастау','Начать')}</a><button class="btn o" data-pr="0">🖨 ${T('Нұсқа басып шығару','Печать варианта')}</button></div></div>
+ ${papers(G,best)}
  <p class="note">${L.length} ${T('тақырып','тем')} · ${n('q')} ${T('сұрақ','вопросов')} · ${n('tf')} ${T('тұжырым','утверждений')} · ${n('pr')} ${T('есеп','задач')}</p>
  <div class="ol-grid">${L.map(t=>{const b=best[G+'-'+t.id];return `<a class="ol-card" href="#ol-${G}-${t.id}"><img loading="lazy" src="${thumb(t.m)}" alt=""><div><b>${t.ic} ${esc(t.n[LG()])}</b><small>${t.q.length} ${T('сұрақ','вопросов')} · ${t.pr.length} ${T('есеп','зад.')}</small>${b!=null?`<i class="${b===t.q.length?'ok':''}">${T('Тест','Тест')}: ${b}/${t.q.length}</i>`:''}</div></a>`}).join('')}</div></div></section>`;
  $$('[data-g]',app).forEach(b=>b.onclick=()=>{G=+b.dataset.g;save('olg',G);vHub(app)});
@@ -100,5 +102,45 @@ function printSheet(Z,title,min,t){const w=window.open('','_blank');if(!w){alert
  <div class="k"><h2>${T('Жауаптары (мұғалімге)','Ответы (для учителя)')}</h2>${Z.map((z,i)=>`<p><b>${i+1}. ${'ABCD'[z.ord.indexOf(0)]}</b> – ${esc(z.q[4+l])}</p>`).join('')}${t?`<h2>${T('Есептердің шешуі','Решения задач')}</h2>${t.pr.map((p,i)=>`<p><b>${i+1}.</b> ${br(p[2+l])}</p>`).join('')}`:''}</div>
  <script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()}
 
-window.vOly=function(app,h){if(h==='oly')return vHub(app);if(h.startsWith('olx-'))return vExam(app,+h.slice(4));const m=/^ol-(\d+)-(\w+)$/.exec(h);m?vTopic(app,+m[1],m[2]):vHub(app)};
+/* ——— Нақты нұсқалар: рет пен балл түпнұсқадағыдай, жауаптар араластырылмайды ——— */
+const PP=()=>window.OLDP||[],pts=(p,i)=>p.pt.find(x=>i<x[0])[1],pmax=p=>p.q.reduce((s,_,i)=>s+pts(p,i),0);
+const right=(q,k)=>k===q[4]||!!(q[7]&&q[7].alt&&q[7].alt.includes(k)),pscore=(p,a)=>p.q.reduce((s,q,i)=>s+(right(q,a[i])?pts(p,i):0),0);
+let OX=load('olp',null),OP={};
+if(OX&&!PP().some(p=>p.id===OX.id))OX=null;
+const papers=(g,best)=>{const L=PP().filter(p=>p.g.includes(g));return L.length?`<h2 class="ol-h2">📜 ${T('Нақты нұсқалар: «Дарын», аудандық кезең','Настоящие варианты: «Дарын», районный этап')}</h2>
+ <div class="ol-pp">${L.map(p=>`<a href="#old-${p.id}"><b>${esc(p.n[LG()])}</b><span>${p.q.length} ${T('сұрақ','вопросов')} · ${p.min} ${T('минут','минут')} · ${pmax(p)} ${T('балл','баллов')}</span>${OX&&!OX.done&&OX.id===p.id?`<i>${T('Жалғастыру','Продолжить')} →</i>`:best['p'+p.id]!=null?`<i>${T('Үздік нәтиже','Лучший результат')}: ${best['p'+p.id]}/${pmax(p)}</i>`:''}</a>`).join('')}</div><p class="note"><a href="https://olympiads.bc-pf.org/biology/oblast" target="_blank" rel="noopener">${T('Облыстық кезең тапсырмалары, 2013–2024 (Beyond Curriculum сайты)','Задания областного этапа, 2013–2024 (сайт Beyond Curriculum)')} ↗</a></p>`:''};
+const pfig=q=>{const o=q[7]||{},l=LG(),t=o.t&&o.t[l];return (o.im?`<img class="ol-fig" src="thumbs/old/${o.im[l]||o.im[0]}.webp" alt="${T('Тапсырма суреті','Рисунок к заданию')}">`:'')+(t?`<div class="ol-tb"><table>${t.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:'')};
+const pq=(p,i,pick,shown)=>{const q=p.q[i];return `<p class="${q[LG()].length>220||/\n/.test(q[LG()])?'lg':''}">${i+1}. ${br(q[LG()])} <small class="ol-pt">${pts(p,i)} ${T('балл','балл.')}</small></p>${pfig(q)}<div class="ol-ops one">${q[2+LG()].map((o,k)=>`<button data-k="${k}" ${shown?'disabled':''} class="${shown?(right(q,k)?'ok':k===pick?'no':''):k===pick?'sel':''}"><em>${'ABCDE'[k]}</em><span>${esc(o)}</span></button>`).join('')}</div>${shown?`<div class="ol-ex">💡 ${esc(q[5+LG()])}</div>`:''}`};
+const pback=()=>`<p class="note"><a href="#oly">← ${T('Олимпиада','Олимпиада')}</a></p>`;
+const pkey=()=>`<p class="note">${T('Тапсырмалар түпнұсқадан алынды. Ресми жауап кілті жоқ, жауаптар мен түсіндірмелер осы платформа үшін жазылған.','Задания взяты из оригинала. Официального ключа нет, ответы и разбор написаны для этой платформы.')}</p>`;
+const pdots=(p,a,cur,rev)=>`<div class="ol-dots">${p.q.map((q,j)=>`<button data-j="${j}" class="${j===cur?'on':''} ${a[j]==null?'':rev?(right(q,a[j])?'gd':'bd'):'dn'}">${j+1}</button>`).join('')}</div>`;
+const pnav=(p,i)=>`<div class="og-nav">${i?`<button class="btn o" data-j="${i-1}">← ${T('Алдыңғы','Назад')}</button>`:'<span></span>'}${i<p.q.length-1?`<button class="btn" data-j="${i+1}">${T('Келесі','Далее')} →</button>`:''}</div>`;
+function pfinish(p){stop();OX.done=1;const s=pscore(p,OX.a),b=load('olb',{});if(!(b['p'+p.id]>=s)){b['p'+p.id]=s;save('olb',b)}save('olp',OX)}
+function vPaper(app,id){const p=PP().find(p=>p.id===id);if(!p){location.hash='oly';return}stop();if(!p.g.includes(G))G=p.g[0];
+ const mine=OX&&OX.id===id;if(mine&&!OX.done&&Date.now()>=OX.end)pfinish(p);
+ if(OP.id===id)return ptrain(app,p);if(mine)return OX.done?presult(app,p):prun(app,p);
+ app.innerHTML=`<section class="band"><div class="wrap ol">${pback()}<div class="ol-start"><h1>📜 ${esc(p.n[LG()])}</h1><p>${T('«Дарын» республикалық олимпиадасы, екінші (аудандық) кезең, биология.','Республиканская олимпиада «Дарын», второй (районный) этап, биология.')} ${p.q.length} ${T('сұрақ','вопросов')}, ${p.min} ${T('минут','минут')}, ${pmax(p)} ${T('балл','баллов')}.</p>
+ <div class="row ol-c"><button class="btn" id="opx">⏱ ${T('Олимпиададағыдай өту','Пройти как на олимпиаде')}</button><button class="btn o" id="opt">💡 ${T('Талдап шешу','Решать с разбором')}</button><button class="btn o" id="opp">🖨 ${T('Басып шығару','Печать')}</button></div></div>${pkey()}</div></section>`;
+ $('#opx',app).onclick=()=>{OX={id,end:Date.now()+p.min*6e4,cur:0,a:p.q.map(()=>null)};save('olp',OX);vPaper(app,id)};
+ $('#opt',app).onclick=()=>{OP={id,cur:0,a:p.q.map(()=>null)};vPaper(app,id)};$('#opp',app).onclick=()=>printPaper(p)}
+function ptrain(app,p){const i=OP.cur,done=OP.a.filter(x=>x!=null).length,ok=p.q.filter((q,j)=>right(q,OP.a[j])).length;
+ app.innerHTML=`<section class="band"><div class="wrap ol">${pback()}<div class="ol-top"><b>${ok}/${done}</b><span>${esc(p.n[LG()])}</span><button class="btn o s" id="opq">${T('Нұсқа беті','К варианту')}</button></div>${pdots(p,OP.a,i,1)}<div class="ol-q big">${pq(p,i,OP.a[i],OP.a[i]!=null)}</div>${pnav(p,i)}${pkey()}</div></section>`;
+ $$('[data-j]',app).forEach(b=>b.onclick=()=>{OP.cur=+b.dataset.j;ptrain(app,p)});$$('.ol-ops button',app).forEach(b=>b.onclick=()=>{OP.a[i]=+b.dataset.k;ptrain(app,p)});$('#opq',app).onclick=()=>{OP={};vPaper(app,p.id)}}
+function prun(app,p){const i=OX.cur,left=OX.a.filter(x=>x==null).length;
+ app.innerHTML=`<section class="band"><div class="wrap ol"><div class="ol-top"><b id="olt"></b><span>${T('Жауапсыз','Без ответа')}: ${left}</span><button class="btn s" id="olf">${T('Аяқтау','Завершить')}</button></div>${pdots(p,OX.a,i)}<div class="ol-q big">${pq(p,i,OX.a[i],false)}</div>${pnav(p,i)}<div id="olc"></div></div></section>`;
+ $$('[data-j]',app).forEach(b=>b.onclick=()=>{OX.cur=+b.dataset.j;save('olp',OX);prun(app,p)});$$('.ol-ops button',app).forEach(b=>b.onclick=()=>{OX.a[i]=+b.dataset.k;save('olp',OX);prun(app,p)});
+ const end=()=>{pfinish(p);vPaper(app,p.id);scrollTo(0,0)};
+ $('#olf',app).onclick=()=>{if(!left){end();return}$('#olc',app).innerHTML=`<div class="ol-res"><span>${T('Жауапсыз сұрақ','Вопросов без ответа')}: ${left}. ${T('Аяқтайсыз ба?','Завершить?')}</span><button class="btn" id="oly1">${T('Иә, аяқтау','Да, завершить')}</button><button class="btn o" id="oly0">${T('Жалғастыру','Продолжить')}</button></div>`;$('#oly1',app).onclick=end;$('#oly0',app).onclick=()=>{$('#olc',app).innerHTML=''};$('#olc',app).scrollIntoView({block:'center'})};
+ const tick=()=>{const e=$('#olt',app);if(!e){stop();return}const s=Math.max(0,Math.ceil((OX.end-Date.now())/1000));e.textContent='⏱ '+(s/60|0)+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',s<300);if(!s)end()};stop();timer=setInterval(tick,500);tick()}
+function presult(app,p){const s=pscore(p,OX.a),ok=p.q.filter((q,j)=>right(q,OX.a[j])).length;
+ app.innerHTML=`<section class="band"><div class="wrap ol">${pback()}<div class="ol-start"><h1>${s} / ${pmax(p)} ${T('балл','баллов')}</h1><p>${esc(p.n[LG()])}. ${T('Дұрыс жауап','Верных ответов')}: ${ok}/${p.q.length}</p><button class="btn" id="oln">↺ ${T('Қайта өту','Пройти снова')}</button></div>${pkey()}${p.q.map((q,i)=>`<div class="ol-q">${pq(p,i,OX.a[i],true)}${OX.a[i]==null?`<small class="ol-na">${T('Жауап берілмеген','Нет ответа')}</small>`:''}</div>`).join('')}</div></section>`;
+ $$('.ol-fig',app).forEach(m=>m.loading='lazy');$('#oln',app).onclick=()=>{OX=null;save('olp',null);vPaper(app,p.id);scrollTo(0,0)}}
+function printPaper(p){const w=window.open('','_blank');if(!w){alert(T('Қалқымалы терезеге рұқсат беріңіз','Разрешите всплывающие окна'));return}const l=LG(),base=location.href.replace(/[^/]*(#.*)?$/,'');
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${esc(base)}"><title>${esc(p.n[l])}</title><style>@page{size:A4;margin:12mm}body{font:9.5pt/1.35 Arial,sans-serif;color:#111;margin:0}h1{font-size:14pt;margin:0 0 4px}h2{font-size:12pt}.h{border-bottom:2px solid #1238d6;padding-bottom:6px;margin-bottom:10px}.q{break-inside:avoid;margin:0 0 11px}img{display:block;max-width:100%;max-height:48mm;margin:5px 0}.c{columns:2;column-gap:8mm}table{border-collapse:collapse;margin:5px 0}td,th{border:1px solid #888;padding:2px 7px;font-weight:400}small{color:#555}.ol-tb th{font-weight:700}.k{break-before:page;columns:2;column-gap:9mm}.k p{margin:0 0 5px;break-inside:avoid;font-size:9.5pt}</style></head><body>
+ <div class="h"><h1>${T('Биология олимпиадасы, аудандық кезең','Олимпиада по биологии, районный этап')}. ${esc(p.n[l])}</h1>${T('Аты-жөні','Ф.И.')}: ______________________ ${T('Сынып','Класс')}: ______ ${T('Уақыты','Время')}: ${p.min} ${T('мин','мин')} · ${pmax(p)} ${T('балл','баллов')}</div>
+ <div class="c">${p.q.map((q,i)=>`<div class="q"><b>${i+1}.</b> ${br(q[l])} <small>(${pts(p,i)} ${T('балл','балл.')})</small>${pfig(q)}<div>${q[2+l].map((o,k)=>`${'ABCDE'[k]}) ${esc(o)}`).join('<br>')}</div></div>`).join('')}</div>
+ <div class="k"><h2>${T('Жауаптары (мұғалімге)','Ответы (для учителя)')}</h2>${p.q.map((q,i)=>`<p><b>${i+1}. ${'ABCDE'[q[4]]}</b> – ${esc(q[5+l])}</p>`).join('')}</div>
+ <script>onload=()=>setTimeout(()=>print(),200)<\/script></body></html>`);w.document.close()}
+
+window.vOly=function(app,h){if(h==='oly')return vHub(app);if(h.startsWith('old-'))return vPaper(app,h.slice(4));if(h.startsWith('olx-'))return vExam(app,+h.slice(4));const m=/^ol-(\d+)-(\w+)$/.exec(h);m?vTopic(app,+m[1],m[2]):vHub(app)};
 })();
