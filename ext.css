@@ -584,3 +584,9 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .bk-go{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .labg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.labg::-webkit-scrollbar{display:none}.labg button{flex:0 0 auto;white-space:nowrap}
 #rel .chip{white-space:normal;height:auto;max-width:100%;text-align:start}
+/* виртуалды пациент: әңгіме мен талдау жауаптары */
+.vp-log{display:grid;gap:8px;margin:10px 0;max-height:320px;overflow:auto;padding-right:4px}
+.vp-l{border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.45;background:#12384a;color:#e6f3f6}
+.vp-l.pt{background:#fff;color:#12323b;font-size:16.5px}.vp-l.qa{background:#0b2b38}.vp-l.hot{box-shadow:inset 4px 0 0 #ff8a80}.vp-l.ok{background:#e4f6e9;color:#123c22}
+.vp-l p{margin:4px 0 0}.vp-l table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}.vp-l td{padding:4px 6px;border-top:1px solid rgba(255,255,255,.14)}.vp-l td:last-child{opacity:.7;text-align:right}.vp-l .bad,.vp-l .bad td{color:#ffab9f;font-weight:800}
+.vl-simw.full .vp-log{max-height:26vh}
