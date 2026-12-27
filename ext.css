@@ -99,7 +99,7 @@ body.board .tmb{min-height:46px;font-size:16px;padding:6px 16px}
 body.board .og-task{font-size:20px}body.board .og-crit li{font-size:19px}body.board .rf-list{font-size:20px}body.board .og-hw{font-size:20px}
 body.board .og-steps button{min-height:56px;font-size:17px}
 /* Сенсорлы экран: 3D терезеде бет айналмасын */
-.stage canvas{touch-action:none}
+.stage canvas,.stage .lbl{touch-action:none}
 @media (pointer:coarse){.btn,.chip,.tabs button{min-height:48px}}
 .tbox input[type=checkbox]{min-height:0!important;width:22px;height:22px;accent-color:#7d9c89}
 .tbox .topt{justify-content:flex-start}
@@ -631,3 +631,23 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .vp-l.pt{background:#fff;color:var(--ink,#26332b);font-size:16.5px}.vp-l.qa{background:var(--ink,#26332b)}.vp-l.hot{box-shadow:inset 4px 0 0 #ff8a80}.vp-l.ok{background:#e4f6e9;color:#123c22}
 .vp-l p{margin:4px 0 0}.vp-l table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}.vp-l td{padding:4px 6px;border-top:1px solid rgba(255,255,255,.14)}.vp-l td:last-child{opacity:.7;text-align:right}.vp-l .bad,.vp-l .bad td{color:#ffab9f;font-weight:800}
 .vl-simw.full .vp-log{max-height:26vh}
+/* ---------- Ескі тақта браузері: aspect-ratio мен color-mix жоқ болса ---------- */
+@supports not (aspect-ratio:1/1){
+.vd-th::before,.kn-pic::before{content:"";display:block;padding-top:56.25%}.kn-pic::before{padding-top:75%}.kn-pic img{position:absolute;left:0;top:0}
+.vd-scr{height:calc(100vh - 210px)}
+.cd-grid button{min-height:120px}.wh-go{height:22%}.an-tiles button{height:clamp(46px,4.6vw,70px)}
+.dp-l{height:min(440px,40vw)}.path .pic{height:140px}
+}
+@supports not (color:color-mix(in srgb,red,blue)){
+.cd-grid button{background:var(--k)}.gm-play{background:#ecf0eb}.gm-modes i,.kn-def{background:#e7ece6}
+.labnav,.top,.tab,body.board .bdock{background:var(--card)}
+.ol-q .ok,.ol-dots .gd{background:#dcebe0}.ol-q .no,.ol-dots .bd{background:#f4dfdc}
+}
+@supports not (container-type:inline-size){
+.tools{left:12px;flex-wrap:wrap;justify-content:flex-end}.tools .ib:not(.tr) span{display:none!important}.tools .ib{padding:0 10px!important}.tools .ib.tr{order:-1}
+.mname{top:62px!important;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+@media(max-width:600px){.mname{display:none!important}}
+}
+/* Өте тар телефон (iPhone SE т.б.): ұзын сөз беттен шықпайды, логотип іздеу түймесінің астына кірмейді */
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:360px){.og-h{font-size:19px}.top .logo{min-width:0;gap:6px}.top .logo span{font-size:16px}}

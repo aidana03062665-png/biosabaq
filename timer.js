@@ -79,7 +79,7 @@
     box.addEventListener('pointerup',()=>{on=false});})();
 
   // Тапсырмалардағы ⏱ түймелері
-  document.addEventListener('click',e=>{const b=e.target.closest('.tmb');if(!b)return;e.preventDefault();open(+b.dataset.min||Math.round(total/60),b.dataset.lbl||'')});
+  document.addEventListener('click',e=>{const b=e.target.closest('.tmb');if(!b||b.hasAttribute('data-ans'))return;e.preventDefault();open(+b.dataset.min||Math.round(total/60),b.dataset.lbl||'')});
 
   function open(min,lbl){label=lbl||'';set(min*60);box.hidden=false;txt();draw()}
   window.BTimer={open,start,pause,set:m=>set(m*60)};
