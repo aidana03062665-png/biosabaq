@@ -103,3 +103,10 @@
  .qx-pic{max-width:240px}.qx-sub{font-size:13.5px;line-height:1.3;margin:-6px 0 8px}.qx-ord{grid-gap:8px}.qx-ord li,.qx-chips button{font-size:13.5px;padding:6px 8px;min-height:44px;margin-bottom:6px;border-radius:12px;overflow-wrap:anywhere}.qx-ord li::before{flex-basis:18px}
  .qx-own{grid-gap:6px}.qx-own .hd{font-size:11px;padding:2px 0;overflow-wrap:anywhere}.qx-own .hd i{font-size:22px}.qx-own button,.qx-own .gone{min-height:56px;border-radius:12px}.qx-own button{font-size:18px}
 }
+/* Сынып чемпионаты */
+@media(max-width:700px){.ch-card{flex-wrap:wrap;padding:14px;border-radius:20px}.ch-card>i{flex-basis:50px;height:50px;font-size:27px;margin-right:12px}.ch-card p{font-size:14.5px}.ch-cb{flex:1 0 100%;margin:10px 0 0}.ch-cb .gm-btn{margin:3px 0}
+ .ch-row{margin:10px 0}.ch-row>b{flex:1 0 100%;margin-bottom:4px}.ch-names{grid-template-columns:1fr 1fr;grid-gap:8px}.ch-names label{padding:2px 8px}.ch-names i{font-size:22px;margin-right:4px}.ch-names input{font-size:16px}.ch-go .gm-btn{width:100%;margin:4px 0}
+ .ch-top{margin-bottom:6px}.ch-tm{min-width:64px;min-height:44px;font-size:19px}.ch-q h2{font-size:18.5px;margin-bottom:8px}.ch-o{grid-gap:6px}.ch-o li{min-height:48px;padding:6px 8px;border-radius:13px;font-size:14.5px;hyphens:auto}.ch-o b{flex-basis:26px;height:26px;font-size:14px;margin-right:7px}
+ .ch-mid{margin:6px 0;min-height:52px}.ch-mid span{flex:0 1 auto;min-width:0;margin-right:8px;font-size:14px}.ch-mid .gm-btn{flex:none;margin:0;font-size:14.5px;padding:9px 12px}
+ .ch-tms{grid-template-columns:1fr 1fr;grid-gap:6px}.ch-t{padding:6px;border-radius:14px}.ch-n{margin-bottom:4px;min-height:28px}.ch-n i{font-size:19px;margin-right:4px}.ch-n span{font-size:13px}.ch-n b{font-size:15px}.ch-l{grid-gap:4px}.ch-l button{min-height:44px;font-size:17px}.ch-x{margin-top:5px;font-size:13px}
+ .ch-rk{padding:8px 10px}.ch-rk>*{margin-right:8px}.ch-rk span{flex:1 1 auto}.ch-rk u{display:none}.ch-rk i{font-size:25px}.ch-hard a{display:block;margin:0}}
