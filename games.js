@@ -6,7 +6,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 let AC=null;const snd=k=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);
  const seq={ok:[[660,0],[880,.09],[1320,.18]],no:[[220,0],[180,.12]],win:[[523,0],[659,.12],[784,.24],[1047,.36],[1319,.5]],tick:[[900,0]]}[k]||[[440,0]];o.type=k==='no'?'sawtooth':'triangle';
  seq.forEach(([f,d])=>o.frequency.setValueAtTime(f,t+d));const e=seq[seq.length-1][1]+.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k==='tick'?.05:.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+e);o.start(t);o.stop(t+e+.05)}catch(e){}};
-const confetti=()=>{const c=document.createElement('canvas');c.className='gm-conf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,a:Math.random()*6,s:6+Math.random()*8,c:['#ffd36e','#12b886','#3b82f6','#e64980','#7c5cff','#f0643f'][Math.random()*6|0]}));let n=0;
+const confetti=()=>{const c=document.createElement('canvas');c.className='gm-conf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,a:Math.random()*6,s:6+Math.random()*8,c:['#e3c77c','#4f8f6c','#5f7d9c','#b0677f','#4c6b58','#c47653'][Math.random()*6|0]}));let n=0;
  const f=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a+n/20)*1.5;x.save();x.translate(p.x,p.y);x.rotate(p.a+n/10);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++n<220)requestAnimationFrame(f);else c.remove()};f();snd('win')};
 const GS={g:8,q:0,c:'',mode:null,n:10};
 try{Object.assign(GS,JSON.parse(localStorage.getItem('bios_games')||'{}'));GS.mode=null}catch(e){}
@@ -22,14 +22,14 @@ function pool(){const G=((window.OG||{})[GS.g]||{}).goals||{},l=LG()?1:0,out=[],
 function model(){const G=((window.OG||{})[GS.g]||{}).goals||{};const gs=GS.c?[GS.c]:goals().map(x=>x.c);const ms=[];gs.forEach(c=>{const x=G[c];if(x&&x.m&&!ms.find(m=>m[0]===x.m))ms.push([x.m,x.s||'',x.t?x.t[LG()?1:0]:c])});return ms}
 const mix=q=>{const idx=shuf([0,1,2,3].slice(0,q.o.length));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(0),ans:q.o[0]}};
 const MODES=[
- ['tug','⚔️',['Екі топ жарысы','Битва двух команд'],['Бір тақтада екі топ: кім бірінші дұрыс басады — арқан соған тартылады','Две команды на одной доске: кто первым ответит верно — тянет канат'],'#3b82f6'],
- ['cards','🃏',['Сұрақ карточкалары','Карточки с вопросами'],['Нөмірлі карточканы таңдап, аударып, жауабын тексеру','Выбираешь карточку, отвечаешь, переворачиваешь'],'#7c5cff'],
- ['tf','✅',['Дұрыс па, бұрыс па?','Верно или неверно?'],['Тұжырымды оқып, қол көтеріп жауап беру','Читаем утверждение, отвечаем поднятием руки'],'#12b886'],
- ['match','🔗',['Сәйкестендіру','Найди пару'],['Сұрақты жауабымен жалғау — уақытқа','Соедини вопрос с ответом — на время'],'#f0643f'],
- ['wheel','🎡',['Сәттілік дөңгелегі','Колесо удачи'],['Дөңгелекті айналдыр — сұрақ кездейсоқ түседі','Крути колесо — вопрос выпадает случайно'],'#e64980'],
- ['mill','💰',['Миллионер','Миллионер'],['10 сұрақ, ұпай баспалдағы, «50/50» көмегі','10 вопросов, лестница баллов, подсказка «50/50»'],'#f2a516'],
- ['ana','🔤',['Сөз құрастыр','Собери слово'],['Шашылған әріптерден биологиялық терминді құрау','Собери биологический термин из букв'],'#0f8f83'],
- ['find','🧊',['3D модельден тап','Найди на 3D-модели'],['Топтар кезекпен мүшенің бөлігін 3D-де көрсетеді','Команды по очереди находят часть органа в 3D'],'#0b3f46']];
+ ['tug','⚔️',['Екі топ жарысы','Битва двух команд'],['Бір тақтада екі топ: кім бірінші дұрыс басады — арқан соған тартылады','Две команды на одной доске: кто первым ответит верно — тянет канат'],'#5f7d9c'],
+ ['cards','🃏',['Сұрақ карточкалары','Карточки с вопросами'],['Нөмірлі карточканы таңдап, аударып, жауабын тексеру','Выбираешь карточку, отвечаешь, переворачиваешь'],'#4c6b58'],
+ ['tf','✅',['Дұрыс па, бұрыс па?','Верно или неверно?'],['Тұжырымды оқып, қол көтеріп жауап беру','Читаем утверждение, отвечаем поднятием руки'],'#4f8f6c'],
+ ['match','🔗',['Сәйкестендіру','Найди пару'],['Сұрақты жауабымен жалғау — уақытқа','Соедини вопрос с ответом — на время'],'#c47653'],
+ ['wheel','🎡',['Сәттілік дөңгелегі','Колесо удачи'],['Дөңгелекті айналдыр — сұрақ кездейсоқ түседі','Крути колесо — вопрос выпадает случайно'],'#b0677f'],
+ ['mill','💰',['Миллионер','Миллионер'],['10 сұрақ, ұпай баспалдағы, «50/50» көмегі','10 вопросов, лестница баллов, подсказка «50/50»'],'#d3a550'],
+ ['ana','🔤',['Сөз құрастыр','Собери слово'],['Шашылған әріптерден биологиялық терминді құрау','Собери биологический термин из букв'],'#4c6b58'],
+ ['find','🧊',['3D модельден тап','Найди на 3D-модели'],['Топтар кезекпен мүшенің бөлігін 3D-де көрсетеді','Команды по очереди находят часть органа в 3D'],'#3f5a4a']];
 let teamsN=['1-топ','2-топ'];try{const o=JSON.parse(localStorage.getItem('bios_games')||'{}');if(Array.isArray(o.t)&&o.t.length===2)teamsN=o.t}catch(e){}
 function hub(app){const l=LG()?1:0,QN=B().QN||['I','II','III','IV'];const gl=goals();if(GS.c&&!gl.find(x=>x.c===GS.c))GS.c='';const P=pool();
  app.innerHTML=`<section class="band"><div class="wrap"><div class="gm-head"><div><h1>🎮 ${T('Ойындар мен викториналар','Игры и викторины')}</h1><p>${T('Сабақтың кез келген кезеңінде — тақтада, топпен. Оқушыларға телефон керек емес.','На любом этапе урока — на доске, командами. Телефоны ученикам не нужны.')}</p></div></div>
@@ -62,7 +62,7 @@ function tug(A,P){let k=0,pos=0,sc=[0,0];const N=5;
    else{snd('no');b.classList.add('no');lock[s]=true;$$(`.tg-side.s${s}`,A).forEach(d=>d.classList.add('lock'));if(lock[0]&&lock[1]){done=true;$('#msg',A).innerHTML=`${T('Екі топ та қателесті. Дұрысы','Обе ошиблись. Верно')}: <b>${esc(q.ans)}</b> <button class="gm-btn" id="nx">${T('Келесі','Далее')} →</button>`;$('#nx',A).onclick=()=>{k++;draw()}}}})};
  A.insertAdjacentHTML('beforebegin','');draw()}
 /* 2. Карточкалар */
-function cards(A,P){P=P.slice(0,Math.min(20,P.length));const done=new Set(),sc=[0,0];const cols=['#7c5cff','#3b82f6','#12b886','#f0643f','#e64980','#f2a516','#0f8f83'];
+function cards(A,P){P=P.slice(0,Math.min(20,P.length));const done=new Set(),sc=[0,0];const cols=['#4c6b58','#5f7d9c','#4f8f6c','#c47653','#b0677f','#d3a550','#4c6b58'];
  const grid=()=>{A.innerHTML=`<div class="cd-score">${teamsN.map((n,i)=>`<span class="t${i}">${esc(n)}: <b>${sc[i]}</b></span>`).join('')}</div><div class="cd-grid">${P.map((_,i)=>`<button data-i="${i}" class="${done.has(i)?'done':''}" style="--k:${cols[i%cols.length]}">${i+1}</button>`).join('')}</div>`;
   $$('.cd-grid button',A).forEach(b=>b.onclick=()=>open(+b.dataset.i))};
  const open=i=>{const q=mix(P[i]);A.innerHTML=`<div class="cd-card"><div class="cd-in"><div class="cd-f"><small>№${i+1}</small><h2>${esc(q.q)}</h2><ol type="A">${q.o.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><button class="gm-btn" id="flip">🔄 ${T('Жауабын көрсету','Показать ответ')}</button></div>
@@ -82,11 +82,11 @@ function match(A,P){const short=P.filter(p=>p.o[0].length<=48&&p.q.length<=110);
   A.innerHTML=`<div class="mt-top"><span id="mtt">⏱ 0 ${T('сек','сек')}</span><span>${T('Қате','Ошибок')}: <b id="mtm">0</b></span></div><div class="mt-cols"><div>${S.map((p,i)=>`<button class="mt-l" data-i="${i}">${esc(p.q)}</button>`).join('')}</div><div>${R.map(r=>`<button class="mt-r" data-i="${r.i}">${esc(r.t)}</button>`).join('')}</div></div><div class="gm-msg" id="msg"></div>`;
   const tm=setInterval(()=>{const e=$('#mtt',A);if(!e)return clearInterval(tm);e.textContent='⏱ '+Math.round((Date.now()-t0)/1000)+' '+T('сек','сек')},500);timers.push(tm);
   $$('.mt-l',A).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;$$('.mt-l',A).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
-  $$('.mt-r',A).forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;if(b.dataset.i===sel.dataset.i){const c=['#12b886','#3b82f6','#7c5cff','#f0643f','#e64980'][ok%5];[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.style.setProperty('--m',c)});sel=null;ok++;snd('ok');
+  $$('.mt-r',A).forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;if(b.dataset.i===sel.dataset.i){const c=['#4f8f6c','#5f7d9c','#4c6b58','#c47653','#b0677f'][ok%5];[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.style.setProperty('--m',c)});sel=null;ok++;snd('ok');
     if(ok===S.length){clearInterval(tm);setTimeout(confetti,200);$('#msg',A).innerHTML=`🎉 ${T('Бәрі жалғанды!','Все пары найдены!')} ${Math.round((Date.now()-t0)/1000)} ${T('сек','сек')} <button class="gm-btn" id="nx">${T('Келесі раунд','Следующий раунд')} →</button>`;$('#nx',A).onclick=()=>{round++;if(round*5>=src.length)round=0;go()}}}
    else{miss++;snd('no');$('#mtm',A).textContent=miss;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}})};go()}
 /* 5. Сәттілік дөңгелегі */
-function wheel(A,P){const N=Math.min(12,P.length),used=new Set();let ang=0,spinning=false;const cols=['#3b82f6','#e64980','#12b886','#f2a516','#7c5cff','#f0643f','#0f8f83','#e5484d','#22c3a6','#5b3fd1','#ff9f5a','#2f9e44'];
+function wheel(A,P){const N=Math.min(12,P.length),used=new Set();let ang=0,spinning=false;const cols=['#5f7d9c','#b0677f','#4f8f6c','#d3a550','#4c6b58','#c47653','#4c6b58','#c0565a','#7d9c89','#4c6b58','#dcb468','#2f9e44'];
  A.innerHTML=`<div class="wh"><div class="wh-w"><canvas width="560" height="560"></canvas><i class="wh-pin">▼</i><button class="wh-go">${T('АЙНАЛДЫР','КРУТИ')}</button></div><div class="wh-q" id="whq"><p class="note">${T('Дөңгелекті айналдырыңыз — түскен нөмірдегі сұраққа топ жауап береді.','Крутите колесо — команда отвечает на выпавший вопрос.')}</p></div></div>`;
  const cv=$('canvas',A),x=cv.getContext('2d');
  const draw=()=>{x.clearRect(0,0,560,560);const s=Math.PI*2/N;for(let i=0;i<N;i++){x.beginPath();x.moveTo(280,280);x.arc(280,280,270,ang+i*s,ang+(i+1)*s);x.closePath();x.fillStyle=used.has(i)?'#cfd8d6':cols[i%cols.length];x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.stroke();
