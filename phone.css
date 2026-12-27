@@ -87,6 +87,7 @@
 @media(max-width:700px){
  .gm-modes.nw{grid-template-columns:1fr 1fr}
  .gm-top{flex-wrap:nowrap;gap:8px;margin-bottom:8px}.gm-top h2{font-size:17px;line-height:1.15;flex:1;min-width:0}.gm-sub{display:none}.gm-back{padding:10px;white-space:nowrap}
+ .vd-play .gm-top{flex-wrap:wrap}.vd-play .gm-top h2{flex:1 1 55%}
  .gm-tag{font-size:12.5px;margin-bottom:3px}
  .tg-q{padding:10px 12px;font-size:18px}.tg-rope{margin:8px 0 14px;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.tg-line{flex:1 0 100%;order:3;margin-top:8px}.tg-t{font-size:15px}.tg-sides{grid-template-columns:1fr 1fr;gap:8px}.tg-side{padding:6px;gap:7px;border-radius:14px}.tg-side button{padding:9px 8px;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
  .tf-btns{gap:10px}.tf-btns button{flex:1;min-width:0;padding:16px 8px;font-size:20px}.tf-card{padding:16px}
