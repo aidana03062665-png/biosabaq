@@ -62,3 +62,14 @@
 | z_sco.glb | Scorpion | anthonyvanoo | CC BY 4.0 |
 | z_fox.glb | Fox | alexanders823 | CC BY 4.0 |
 | z_muss.glb | Mussel Shell (polished) | RISDNaturelab | CC BY 4.0 |
+| f_ammon.glb | Ammonite Euaspidoceras paucituberkulatum Arkell | WirtualneMuzeaMalopolski | CC0 |
+| f_trex.glb | Vertebrate: Tyrannosaurus rex skull (MOTE) | DigitalAtlasOfAncientLife | CC0 |
+| f_austr.glb | Australopithecus afarensis (Lucy;crâne et mand.) | BiologieComportementULiege | CC BY 4.0 |
+| f_erect.glb | Homo erectus Skull | osuart | CC BY 4.0 |
+| f_neand.glb | Homo neanderthalensis (réplica) | MUVHN | CC BY 4.0 |
+| f_sapi.glb | Human Skull (Homo sapiens) | caiarqueometriaucm | CC BY 4.0 |
+| f_arch.glb | Archaeopteryx fossil cast | uod_museums | CC0 |
+| f_fernf.glb | Fern: Crenulopteris acadica (PRI 42681) | DigitalAtlasOfAncientLife | CC0 |
+| f_mamm.glb | Mammoth | Bernardo.Delgado | CC BY 4.0 |
+| f_strom.glb | Stromatolite: Collenia versiformis (Cornell U.) | DigitalAtlasOfAncientLife | CC0 |
+| f_trilo.glb | Trilobite: Elrathia kingii (PRI 76837) | DigitalAtlasOfAncientLife | CC0 |
