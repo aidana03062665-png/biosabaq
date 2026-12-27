@@ -70,3 +70,17 @@ if __name__ == '__main__':
     M = {}
     one(M, 'p2', '3wu2', chains='ABCDEFHIJKLMOTUVXYZ', down='O', tris=4200); one(M, 'b6', '1vf5', down='CP', tris=2800); one(M, 'p1', '1jb0', up='CDE', tris=4200)
     one(M, 'as', '6fkf', up='ABCDEF', tm='SNOPQRMTGHLKJI', center='SNOPQRMTGHLKJI', parts=[('_r', 'geSNOPQRMTGHLKJI', 2800), ('_ab', 'ABCDEF', 3200), ('_s', 'dpba', 1500)]); glb('g/p_photo.glb', M)
+    # g/p_gen.glb: гистон октамері (ДНҚ оралған жолымен), Taq-полимераза, порин (OmpC үштігі), антидене, РНҚ-полимераза II
+    M = {}
+    def simple(key, i, chs, tris, R=None, o=None):
+        C = load(i); C = {k: v for k, v in C.items() if k in chs and len(v) > 12}; A = np.array([r[2:] for l in C.values() for r in l]); m = A.mean(0) if o is None else o
+        if R is None:
+            w, V = np.linalg.eigh(np.cov((A - m).T)); k = 0 if abs(w[0] - w[1]) > abs(w[2] - w[1]) else 2  # y – ерекше ось
+            y = V[:, k]; x = V[:, 1]; R = np.array([x, y, np.cross(x, y)])
+        M[key] = surf(C, list(C), R, R @ m, tris); return R, m
+    R, m = simple('hist', '1aoi', 'ABCDEFGH', 2200)
+    d = MMCIF2Dict(gzip.open(f'{D}/1aoi.cif.gz', 'rt')); a = '_atom_site.'; P = {}
+    for at, ch, x, y, z in zip(d[a + 'label_atom_id'], d[a + 'auth_asym_id'], d[a + 'Cartn_x'], d[a + 'Cartn_y'], d[a + 'Cartn_z']):
+        if at == 'P' and ch in 'IJ': P.setdefault(ch, []).append([round(float(q), 1) for q in R @ (np.array([float(x), float(y), float(z)]) - m)])
+    simple('taq', '1taq', 'A', 2200); simple('por', '2j1n', 'ABC', 2600); simple('igg', '1igt', 'ABCD', 3000); simple('rnap', '2e2i', 'ABCEFHIJKL', 2600); glb('g/p_gen.glb', M)
+    open('gen7d.js', 'w').write('/* tools/surf.py жасайды: нуклеосомадағы ДНҚ-ның фосфат жолы (PDB 1AOI, CC0) */\nwindow.NUCP=' + json.dumps(P, separators=(',', ':')) + ';\n'); print({k: len(v) for k, v in P.items()})
