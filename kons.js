@@ -42,10 +42,10 @@ window.KNR=(function(){
  function table(tb,L,blank){if(!tb)return'';return `<div class="kn-tw"><table class="kn-tb"><thead><tr>${tb.h.map(h=>`<th>${E(h[L])}</th>`).join('')}</tr></thead><tbody>${tb.r.map(r=>`<tr>${r.map((c,j)=>`<td>${blank&&j>0?'&nbsp;':E(c[L])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
  function pics(d,L){const ms=[[d.m,d.s||'',null]].concat(d.m2||[]).filter((z,i,a)=>z[0]&&a.findIndex(y=>y[0]===z[0]&&(y[1]||'')===(z[1]||''))===i).slice(0,4);
   return `<div class="kn-pics">${ms.map(z=>{const nm=z[2]?z[2][L]:((window.REAL&&REAL.has(z[0]))?REAL.name(z[0]):((window.MODELS||{})[z[0]]||{n:['','']}).n)[L];return `<button class="kn-pic" data-m2="${z[0]}" data-s2="${z[1]||''}"><img src="thumbs/${z[0]}${z[1]?'_'+z[1]:''}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>${E(nm)}</span><i>3D ▸</i></button>`}).join('')}</div>`}
- function html(code,d,L,old){const k=N(KN[code]);if(!k)return'';const T=(a,b)=>L?b:a;
+ function html(code,d,L,old){const k=N(KN[code]);if(!k)return'';const T=(a,b)=>L?b:a,g=+code.split('.')[0],full=window.KFR&&g>6&&KFR.has(code)?KFR.html(code,d,L,RK):'';
   return `<div class="kn">
-  <div class="kn-tabs"><button class="on" data-kt="v">🧩 ${T('Конспект','Конспект')}</button><button data-kt="n">📓 ${T('Дәптерге','В тетрадь')}</button><button data-kt="p">🖨 ${T('Жұмыс парағы','Рабочий лист')}</button>${old?`<button data-kt="o">📖 ${T('Оқулық бойынша','По учебнику')}</button>`:''}</div>
-  <div class="kn-v" data-kp="v">
+  <div class="kn-tabs">${full?`<button class="on" data-kt="f">📘 ${T('Толық конспект','Полный конспект')}</button>`:''}<button class="${full?'':'on'}" data-kt="v">🧩 ${full?T('Қысқаша','Кратко'):T('Конспект','Конспект')}</button><button data-kt="n">📓 ${T('Дәптерге','В тетрадь')}</button><button data-kt="p">🖨 ${T('Жұмыс парағы','Рабочий лист')}</button>${old?`<button data-kt="o">📖 ${T('Оқулық бойынша','По учебнику')}</button>`:''}</div>
+  ${full?`<div class="kn-v" data-kp="f">${full}</div>`:''}<div class="kn-v" data-kp="v"${full?' hidden':''}>
    <div class="kn-sec"><h4>📌 ${T('Негізгі ұғымдар','Основные понятия')}</h4>${(k.def||[]).map((z,i)=>`<div class="kn-def" style="--c:${C[i%C.length]}"><b>${E(z[0][L])}</b><span>${E(z[1][L])}</span></div>`).join('')}</div>
    ${k.sch?`<div class="kn-sec"><h4>🗺 ${T('Схема','Схема')}</h4>${svg(k.sch,L)}</div>`:''}
    <div class="kn-sec"><h4>🖼 ${T('Суреттер – басып, 3D-де қара','Рисунки – нажми и смотри в 3D')}</h4>${pics(d,L)}</div>
@@ -75,8 +75,10 @@ window.KNR=(function(){
  function print(code,d,L,ans){if(!TEACH.print(sheet(code,d,L,ans),CSS,code))alert(L?'Печать доступна на компьютере: откройте сайт BioSabaq':'Басып шығару компьютерде: BioSabaq сайтын ашыңыз')}
  function text(code,d,L){const k=N(KN[code]);return d.t[L]+'\n'+(k.nb||[]).map((z,i)=>(i+1)+'. '+z[L]).join('\n')+(k.q&&k.q.length?'\n\n'+(L?'Вопросы':'Сұрақтар')+':\n'+k.q.map((z,i)=>(i+1)+') '+z[L]).join('\n'):'')}
  function bind(root,code,d,L,openModel){root.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-kt]').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('[data-kp]').forEach(p=>p.hidden=p.dataset.kp!==b.dataset.kt)});
+  if(window.KFR&&root.querySelector('.kf'))KFR.bind(root,code,d,L,RK);
   root.querySelectorAll('[data-kpr]').forEach(b=>b.onclick=()=>print(code,d,L,b.dataset.kpr==='1'));
   const cp=root.querySelector('[data-kcopy]');if(cp)cp.onclick=()=>{COPY(text(code,d,L)).then(ok=>{cp.textContent=ok?'✓':'✗'})};
   root.querySelectorAll('.kn-pic').forEach(b=>b.onclick=()=>openModel&&openModel(b.dataset.m2,b.dataset.s2))}
+ const RK={norm:c=>N(KN[c]),svg,table,pics,C};
  return {html,bind,sheet,svg,has:c=>!!KN[c]};
 })();
