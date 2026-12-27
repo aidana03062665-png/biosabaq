@@ -13,3 +13,4 @@
 | striated.webp | Қаңқа бұлшықеті | Wikimedia Commons, File:Muscle Tissue Skeletal Muscle Fibers (41241952644).jpg, Berkshire Community College Bioscience Image Library | CC0 |
 | cardiac.webp | Жүрек бұлшықеті | Wikimedia Commons, File:Muscle Tissue Cardiac Muscle (42013028532).jpg, Berkshire Community College Bioscience Image Library | CC0 |
 | bone.webp | Тығыз сүйек шлифі | Wikimedia Commons, File:Connective Tissue Compact Bone (39978304590).jpg, Berkshire Community College Bioscience Image Library | CC0 |
+| smooth.webp | Бірыңғай салалы бұлшықет | Wikimedia Commons, File:Muscle Tissue Smooth (40087100490).jpg, Berkshire Community College Bioscience Image Library | CC0 |
