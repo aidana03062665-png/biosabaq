@@ -47,3 +47,18 @@
 | b_phage2.glb | Bacteriophage | pladius | CC BY 4.0 |
 | b_eye.glb | Realistic Human Eye | Dessen | CC BY 4.0 |
 | t_sun, t_mercury, t_venus, t_earth, t_night, t_clouds, t_moon, t_mars, t_jupiter, t_saturn, t_ring, t_uranus, t_neptune (.webp) | Planet textures, 2k (кішірейтілген) | Solar System Scope / INOVE (solarsystemscope.com/textures, Wikimedia Commons) | CC BY 4.0 |
+| z_crayf.glb | ニホンザリガニ ♀ Crayfish, Cambaroides japonicus | ffishAsia-and-floraZia | CC BY 4.0 |
+| z_crab.glb | ヒライソガニ Rocky shore crab, Gaetice depressus | ffishAsia-and-floraZia | CC BY 4.0 |
+| z_viper.glb | ニホンマムシ Japanese Pit Viper, Gloydius blomhoffii | ffishAsia-and-floraZia | CC BY 4.0 |
+| z_newt.glb | オキナワシリケンイモリ ♀ Okinawa Sword-tailed Newt | ffishAsia-and-floraZia | CC BY 4.0 |
+| z_dragf.glb | オニヤンマ ♀ Golden-ringed dragonfly A. sieboldii | ffishAsia-and-floraZia | CC BY 4.0 |
+| z_snail.glb | Snail | Kyboky | CC BY 4.0 |
+| z_star.glb | Starfish | kodai100 | CC BY 4.0 |
+| z_octo.glb | Octopus | Yapoco | CC BY 4.0 |
+| z_spong.glb | Porifera: basket sponge (PRI) | DigitalAtlasOfAncientLife | CC0 |
+| z_centi.glb | Centipede | meganpiunti | CC BY 4.0 |
+| z_owl.glb | Common Barn Owl | cmp_innovation_studio | CC BY 4.0 |
+| z_urch.glb | Red Sea Urchin Small | ADamAReese | CC BY 4.0 |
+| z_sco.glb | Scorpion | anthonyvanoo | CC BY 4.0 |
+| z_fox.glb | Fox | alexanders823 | CC BY 4.0 |
+| z_muss.glb | Mussel Shell (polished) | RISDNaturelab | CC BY 4.0 |
