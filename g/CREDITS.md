@@ -73,3 +73,4 @@
 | f_mamm.glb | Mammoth | Bernardo.Delgado | CC BY 4.0 |
 | f_strom.glb | Stromatolite: Collenia versiformis (Cornell U.) | DigitalAtlasOfAncientLife | CC0 |
 | f_trilo.glb | Trilobite: Elrathia kingii (PRI 76837) | DigitalAtlasOfAncientLife | CC0 |
+| z_strawb.glb | Forest Strawberry - Macro scan | nikska | CC BY 4.0 |
