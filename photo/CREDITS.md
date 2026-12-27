@@ -14,3 +14,7 @@
 | cardiac.webp | Жүрек бұлшықеті | Wikimedia Commons, File:Muscle Tissue Cardiac Muscle (42013028532).jpg, Berkshire Community College Bioscience Image Library | CC0 |
 | bone.webp | Тығыз сүйек шлифі | Wikimedia Commons, File:Connective Tissue Compact Bone (39978304590).jpg, Berkshire Community College Bioscience Image Library | CC0 |
 | smooth.webp | Бірыңғай салалы бұлшықет | Wikimedia Commons, File:Muscle Tissue Smooth (40087100490).jpg, Berkshire Community College Bioscience Image Library | CC0 |
+| cheek.webp | Ұрт эпителийінің жасушасы | Wikimedia Commons, File:Human cheek cells from science class.jpg, Kyreb | CC0 |
+| epid.webp | Традесканция жапырағының өңі | Wikimedia Commons, File:Stomata of Tradescantia spathacea leaves.jpg, Trương Minh Khải | CC BY 4.0, қиылған, кішірейтілген |
+| bacillus.webp | Пішен таяқшасы, Грам бояуы | Wikimedia Commons, File:Bacillus subtilis Gram.jpg, Y tambe | CC BY-SA 3.0, қиылған, үлкейтілген |
+| blood_f.webp | Бақа қаны | Wikimedia Commons, File:Comparative Analysis of Frog Blood and Human Blood.jpg, Chrystyna Martyniuk, Yana Kovalova және т.б. | CC BY-SA 4.0, қиылған (жоғарғы бөлігі) |
