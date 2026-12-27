@@ -35,23 +35,21 @@ SIM.tubes=(el,p,api)=>{const C=cv(el,800,430),x=C.x;const n=p.samples.length;con
  c.querySelector('[data-z]').onclick=()=>{tb.forEach(t=>{t.cur=t.to=t.c;t.k=1;t.heat=false;t.res=t.ppt=t.lay=null;t.bub=t.foam=0;t.lastR=null});say(T(['Пробиркалар тазартылды','Пробирки очищены']))};
  function apply(t,rg){const r=p.rule(t.s,rg.id,{heat:t.heat})||{};t.lastR=rg;t.from=t.cur;t.to=r.c||t.cur;t.k=0;t.ppt=r.ppt||null;t.lay=r.lay||null;t.bub=r.bub||0;t.foam=r.foam||0;const tx=T(r.t||['өзгеріс жоқ','без изменений']);api.set(t.i,1+p.reagents.indexOf(rg),tx);say(`<b>${esc(T(t.s.n))} + ${esc(T(rg.n))}:</b> ${esc(tx)}`+(r.hint?` <i>${esc(T(r.hint))}</i>`:''))}
  C.c.addEventListener('pointerdown',e=>{const [px,py]=C.pt(e);tb.forEach(t=>{if(Math.abs(px-t.x)<sp/2&&py>60&&py<400)sel=t.i})});
- loop(el,(tm,dt)=>{x.clearRect(0,0,800,430);const g=x.createLinearGradient(0,0,0,430);g.addColorStop(0,'#eaf6ff');g.addColorStop(1,'#cfe6f5');x.fillStyle=g;x.fillRect(0,0,800,430);
-  x.fillStyle='#8d6e63';rr(x,40,300,720,18,6);x.fill();x.fillStyle='#6d4c41';rr(x,40,190,720,12,5);x.fill();
+ loop(el,(tm,dt)=>{const A=window.VART;x.clearRect(0,0,800,430);A.rack(x,800,430);
   tb.forEach(t=>{const X=t.x,top=110,bot=330,w=34;if(t.k<1){t.k=Math.min(1,t.k+dt*1.2);t.cur=mix(t.from&&t.from[0]==='#'?t.from:'#dbeafe',t.to,t.k)}
-   if(t.heat){t.hot=Math.min(1,t.hot+dt*.6);x.fillStyle='rgba(255,120,0,.25)';rr(x,X-w,bot-90,w*2,100,10);x.fill()}
+   if(t.heat){t.hot=Math.min(1,t.hot+dt*.6);const q=x.createRadialGradient(X,bot-30,6,X,bot-30,64);q.addColorStop(0,`rgba(255,140,40,${.55*t.hot})`);q.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=q;x.fillRect(X-64,bot-94,128,128)}
    const ly=top+(bot-top)*(1-.5);x.save();x.beginPath();x.moveTo(X-w/2,top);x.lineTo(X-w/2,bot-w/2);x.arc(X,bot-w/2,w/2,Math.PI,0,true);x.lineTo(X+w/2,top);x.clip();
-   x.fillStyle=typeof t.cur==='string'&&t.cur[0]!=='#'?t.cur:t.cur;x.fillRect(X-w,ly,w*2,bot);
+   A.fluid(x,X,ly,bot,w,t.cur);
    if(t.lay==='oil'){x.fillStyle='rgba(255,213,79,.95)';x.fillRect(X-w,ly,w*2,22)}if(t.lay==='emul'){const rnd=R(t.i+7);x.fillStyle='rgba(255,236,160,.95)';for(let k=0;k<60;k++){x.beginPath();x.arc(X-w/2+rnd()*w,ly+rnd()*(bot-ly-8),1.5+rnd()*2.5,0,7);x.fill()}}
    if(t.lay==='cloud'){x.fillStyle='rgba(255,255,255,.65)';x.fillRect(X-w,ly,w*2,bot)}
    if(t.ppt){x.fillStyle=t.ppt;x.fillRect(X-w,bot-26,w*2,30)}
    if(t.bub||t.heat&&t.hot>.5){for(let k=0;k<6;k++){const f=(tm*.6+k/6)%1;x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(X-8+((k*37)%16),bot-10-f*(bot-ly-10),2+(k%3),0,7);x.fill()}}
    if(t.foam){x.fillStyle='rgba(255,255,255,.95)';for(let k=0;k<7;k++){x.beginPath();x.arc(X-14+k*5,ly-2+Math.sin(tm*3+k)*1.5,4,0,7);x.fill()}}
    x.restore();
-   x.strokeStyle=sel===t.i?'#0ea5a4':'rgba(60,80,100,.6)';x.lineWidth=sel===t.i?4:2;x.beginPath();x.moveTo(X-w/2,top-6);x.lineTo(X-w/2,bot-w/2);x.arc(X,bot-w/2,w/2,Math.PI,0,true);x.lineTo(X+w/2,top-6);x.stroke();
-   x.fillStyle='rgba(255,255,255,.35)';x.fillRect(X-w/2+4,top,5,bot-top-20);
-   if(t.heat){x.fillStyle='#ff6d00';font(x,18);x.textAlign='center';x.fillText('🔥',X,bot+42)}
-   x.fillStyle='#0b2b33';font(x,13);x.textAlign='center';wrap(x,T(t.s.n),X,350+(t.heat?18:0),sp-8,15)});
-  if(drop){drop.k+=dt*1.8;const X=drop.t.x,yb=lerp(20,90,cl(drop.k*2,0,1));x.fillStyle=drop.rg.c;rr(x,X-14,yb-50,28,46,6);x.fill();x.strokeStyle='#334';x.lineWidth=1.5;x.stroke();x.fillStyle='#455a64';rr(x,X-6,yb-62,12,14,3);x.fill();
+   A.tubeGlass(x,X,top,bot,w,sel===t.i);
+   if(t.heat){x.fillStyle='#ff6d00';font(x,18);x.textAlign='center';x.fillText('🔥',X+w/2+10,bot-4)}
+   x.fillStyle='#0b2b33';font(x,13);x.textAlign='center';wrap(x,T(t.s.n),X,366,sp-8,15)});A.plank(x,36,186,728,16);
+  if(drop){drop.k+=dt*1.8;const X=drop.t.x,yb=lerp(20,90,cl(drop.k*2,0,1));A.dropper(x,X,yb+8,drop.rg.c);
    if(drop.k>.5){const f=(drop.k-.5)*2;x.fillStyle=drop.rg.c;x.beginPath();x.arc(X,lerp(yb,200,f),5,0,7);x.fill()}if(drop.k>=1){apply(drop.t,drop.rg);drop=null}}
   font(x,13,600);x.fillStyle='#37474f';x.textAlign='left';x.fillText('👆 '+T(['Пробирканы таңдап, реактив қосыңыз','Выберите пробирку и добавьте реактив']),16,22)});
  say(T(p.tip||['Пробирканы таңдаңыз (жарқырайды), сосын төменнен реактивті басыңыз.','Выберите пробирку (подсветится), затем нажмите реактив снизу.']))};
@@ -323,7 +321,7 @@ SIM.pedigree=(el,p,api)=>{const C=cv(el,800,440),x=C.x;const say=msg(el);const M
  say(T(['Шежірені талдап, тұқым қуалау типін анықтаңыз. Кімдер ауырады? Белгі ұрпақ аттай ма?','Проанализируйте родословную и определите тип наследования. Кто болеет? Пропускает ли признак поколение?']))};
 
 /* ===================== БЕТ ===================== */
-const KIND={med:['Медициналық симуляция','Медицинская симуляция'],lab:['Зертханалық жұмыс','Лабораторная работа'],mod:['Модельдеу','Моделирование']};
+const KIND={ext:['Қосымша тәжірибе','Дополнительный опыт'],med:['Медициналық симуляция','Медицинская симуляция'],lab:['Зертханалық жұмыс','Лабораторная работа'],mod:['Модельдеу','Моделирование']};
 function page(host,L,lg,o){LG=lg;o=o||{};const sims=L.sims||[L.sim];let si=0;const TB={cols:[],rows:[]};
  host.innerHTML=`<div class="vl-head"><p class="note"><a href="#vlab">${T(['Виртуалды зертхана','Виртуальная лаборатория'])}</a> · ${L.g} ${T(['сынып','класс'])}</p>
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="og-code">${T(KIND[L.kind])} №${L.no}</span>${(L.goals||[]).map(g=>`<a class="og-code vl-gl" href="#og-${g}">${g}</a>`).join('')}${o.date?`<span class="chip">📅 ${esc(o.date)}</span>`:''}</div><h1 class="og-h">${esc(T(L.n))}</h1></div>
