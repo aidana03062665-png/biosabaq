@@ -175,23 +175,8 @@ function vHome(){const S=bsStats();
  const STEPS=[['🔬',LG?'Строение':'Құрылысы',LG?'Рассматриваем орган в 3D':'Мүшені 3D-де қараймыз','#lab'],['⚙️',LG?'Функция':'Қызметі',LG?'Пошаговая анимация процесса':'Үдерістің қадамдық анимациясы','#lab'],['🩺',LG?'Патология':'Патология',LG?'Сравниваем здоровый и больной орган':'Сау және ауру мүшені салыстырамыз','#lab'],['🧪',LG?'Опыт':'Тәжірибе',LG?'Виртуальная лаборатория':'Виртуалды зертхана','#vlab'],['🏆',LG?'Оценивание':'Бағалау',LG?'Игры, тесты, рефлексия':'Ойын, тест, рефлексия','#quiz']];
  const TOOLS=[[LG?'На уроке':'Сабақта',[['goals','#goals',t('ogN'),LG?'Готовый урок по каждой цели':'Әр мақсатқа дайын сабақ'],['lab','#lab',t('lab'),LG?'Модели и анимации':'Модельдер мен анимациялар'],['vlab','#vlab',t('vlab'),S.labs+(LG?' работ по КТП':' жұмыс, КТЖ бойынша')],['quiz','#quiz',LG?'Игры и викторины':'Ойындар',LG?'8 видов игр на доске':'Тақтада 8 түрлі ойын'],['video','#video',LG?'Видеоуроки':'Бейнесабақтар',LG?'3D-фильмы с субтитрами':'Субтитрлі 3D фильмдер'],['refl','#refl',LG?'Рефлексия':'Рефлексия',RF.length+(LG?' вариантов':' нұсқа')]]],
   [LG?'Учителю':'Мұғалімге',[['ksp','#ksp',t('ksp'),LG?'По приказу №130, Word':'№130 бұйрық, Word'],['tests','#tests',t('tests'),LG?'Печать в 2 столбца':'2 бағанда басып шығару'],['lessons','#lessons',t('lessons'),LG?'5–11 классы по темам':'5–11 сынып, тақырыптар'],['cls','#cls',t('cls'),LG?'Ученики, посещаемость':'Оқушылар, қатысу']]]];
- app.innerHTML=`<section class="bs-hero"><div class="wrap">
- <div class="bs-left"><span class="bs-badge">${LG?'Авторская платформа учителя биологии':'Биология мұғалімінің авторлық платформасы'}</span>
- <h1>Bio<span>Sabaq</span></h1><p class="bs-motto">${LG?'Одна цель обучения. Одна платформа. Новые возможности.':'Бір оқу мақсаты. Бір платформа. Жаңа мүмкіндіктер.'}</p>
- <div class="bs-pills"><span>📴 ${LG?'Работает без интернета':'Интернетсіз жұмыс істейді'}</span><span>0 ₸ ${LG?'бесплатно':'тегін'}</span><span>🇰🇿 ҚАЗ / РУС</span><span>🖥 ${LG?'Режим доски':'Тақта режимі'}</span></div>
- <div class="bs-start"><div class="bs-sh"><b>1</b>${LG?'Выберите класс и четверть':'Сынып пен тоқсанды таңдаңыз'}<b>2</b>${LG?'цель обучения':'оқу мақсаты'}<b>3</b>${LG?'показывайте на доске':'тақтада көрсетіңіз'}</div>
- ${Q.map(x=>`<div class="bs-g"><a href="#goals" data-og="${x.g}" data-oq="0"><strong>${x.g}</strong><small>${t('grade')}<br>${x.n} ${LG?'целей':'мақсат'}</small></a>${x.q.map((n,i)=>`<a href="#goals" data-og="${x.g}" data-oq="${i+1}"><b>${QN[i]}</b><small>${LG?'четв.':'тоқсан'}<br>${n}</small></a>`).join('')}</div>`).join('')}</div>
- <div class="row" style="margin-top:14px"><button class="bs-search" id="hs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${LG?'Найти тему, орган, болезнь…':'Тақырып, мүше, ауру іздеу…'}</button><a class="bs-about" href="#about">▶ ${LG?'О проекте (презентация)':'Жоба туралы (таныстырылым)'}</a><a class="bs-about" style="background:#fff;color:#0b3f46" href="#install">📲 ${LG?'Установить':'Орнату'}</a></div></div>
- <div class="hstage"><div id="st"></div></div></div></section>
- <section class="band"><div class="wrap"><h2 class="bs-h2">${LG?'Урок биологии в 5 этапов':'Биология сабағының 5 кезеңі'}</h2>
- <div class="bs-five">${STEPS.map((s,i)=>`<a href="${s[3]}"><i>${s[0]}</i><em>${i+1}</em><b>${esc(s[1])}</b><small>${esc(s[2])}</small></a>`).join('')}</div>
- <div class="bs-tools">${TOOLS.map(([h,it])=>`<div><h3>${h}</h3><div class="bs-tl">${it.map(([i,hr,tt,d])=>`<a href="${hr}"><i>${svg(IC[i]?i:'lab')}</i><b>${esc(tt)}</b><small>${esc(d)}</small></a>`).join('')}</div></div>`).join('')}</div>
- <h2 class="bs-h2" style="margin-top:30px">${LG?'3D-сцены: норма и патология':'3D сахналар: қалыпты және патология'}</h2><div class="scenes">${FEAT.map(f=>sceneCard(f[0],f[1],f[2][LG],f[3][LG])).join('')}</div>
- <div class="bs-num">${[[S.goals,LG?'целей обучения (7–9)':'оқу мақсаты (7–9)'],[S.m3,LG?'3D-моделей':'3D модель'],[S.labs,LG?'виртуальных работ':'виртуалды жұмыс'],[S.tb,LG?'тестовых вопросов':'тест сұрағы']].map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
- <p class="bs-author">© ${LG?'Сисекенова Айдана Мырзагалиевна, учитель биологии, СШ №1 г. Хромтау':'Сисекенова Айдана Мырзағалиқызы, биология пәні мұғалімі, №1 Хромтау орта мектебі'}</p></div></section>`;
- if(matchMedia('(min-width:821px)').matches)cur=stage($('#st'),'journey');
+ SKIN.home(app,{LG,Q,STEPS,TOOLS,S,FEAT,sceneCard,svg:k=>svg(IC[k]?k:'lab'),esc,QN,t,grade:OGg,pick:(g,q)=>{OGg=g;OGq=q;OGs=''}});
  $('#hs').onclick=openSearch;
- $$('[data-og]').forEach(a=>a.onclick=()=>{OGg=+a.dataset.og;OGq=+a.dataset.oq;OGs=''});
  $$('[data-sk]').forEach(b=>b.onclick=e=>{labKey=b.dataset.sk;labSt=b.dataset.ss;if(b.tagName==='BUTTON')location.hash='lab'})}
 /* ---------- Жоба туралы: қорғауға арналған таныстырылым (v4: платформа стилі, нақты суреттер) ---------- */
 let ABi=0;
@@ -845,7 +830,7 @@ function vVlab(id){const L=(window.VLABS||[]).find(l=>l.id===id);if(!L||!window.
 
 function route(){$$('.srch,.presw').forEach(o=>o.remove());document.body.classList.remove('noscroll');if(cur&&cur.dispose){cur.dispose();cur=null}const h=(location.hash||'#home').slice(1);let a=h;
  if(h.startsWith('t-')){a='lessons';vTopic(h.slice(2))}else if(h.startsWith('og-')){a='goals';vGoal(h.slice(3))}else if(h==='goals')vGoals();else if(h==='vlab'){a='vlab';vVlabs()}else if(h.startsWith('vl-')){a='vlab';vVlab(h.slice(3))}else if(h==='lessons')vLessons();else if(h==='lab')vLab();else if(h==='ksp')vKsp();else if(h==='cls')vCls();else if(h==='genet')vGen();else if(h==='sys')vSys();else if(h==='quiz')window.vGames(app);else if(h==='quiz0'){a='quiz';vQuiz()}else if(h==='tests')vTests();else if(h==='ai')vAi();else if(h==='about'){a='about';vAbout()}else if(h==='install'){a='install';vInstall()}else if(h==='video'){a='video';window.vVideo(app)}else if(h.startsWith('fv-')){a='video';window.vFilm(app,h.slice(3))}else if(h==='refl'){a='refl';vRefl()}else{a='home';vHome()}
- chrome(a);if(h!==curView)window.scrollTo(0,0);curView=h}
+ chrome(a);SKIN.page(a);if(h!==curView)window.scrollTo(0,0);curView=h}
 $('#sbtn').onclick=openSearch;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
 $('#lkz').onclick=()=>{LG=0;try{localStorage.setItem('bios_lang','0')}catch(e){}route()};$('#lru').onclick=()=>{LG=1;try{localStorage.setItem('bios_lang','1')}catch(e){}route()};
 addEventListener('hashchange',route);
