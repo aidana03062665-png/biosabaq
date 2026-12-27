@@ -103,3 +103,4 @@
 
 - `p_resp.glb`, `p_photo.glb` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 5LDW, 1BGY, 1OCC, 5ARA, 1HRC, 3WU2, 1VF5, 1JB0, 6FKF. `poly3d.js`: 4HHB, 1MBN, 1IGT, 5PEP, 4INS, 1BKV, 1UBQ.
 - `p_gen.glb`, `gen7d.js` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 1AOI (nucleosome), 1TAQ, 2J1N (OmpC porin), 1IGT, 2E2I (RNA polymerase II).
+- `mat6.js` Kazakhstan outline – Natural Earth via the npm package `world-atlas` 2.0.2 (map data: public domain; package: ISC).
