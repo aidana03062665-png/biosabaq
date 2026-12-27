@@ -137,4 +137,5 @@ async function muscle(g){seed(27);const w=new T.Group();g.add(w);let RG;try{RG=a
 const M=(k,b,o)=>Object.assign(MODELS[k],{build:b},o||{});
 M('seed',seedB,{view:[.02,.06,1],stLabel:I("Тұқым","Семя"),stNorm:I("Құрылысы","Строение")});M('stem',stem);M('muscle',muscle);
 M('bacteria',bact,{view:[.12,.2,1],stLabel:I("Бактерия","Бактерия"),stNorm:I("Құрылысы","Строение"),states:(MODELS.bacteria.states||[]).concat([S('anti',I("Антибиотик және төзімділік","Антибиотик и устойчивость"),I("Антибиотик бактерияны қалай жояды және неге кейде әсер етпей қалады.","Как антибиотик уничтожает бактерии и почему иногда перестаёт действовать."),1)])});
+window.BEAN={bean,coatC,cotC};
 })();
