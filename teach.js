@@ -6,10 +6,10 @@ window.TEACH=(function(){
  const QN=['I','II','III','IV'],les=g=>(window.KTPL||{})[g]||[],G=g=>((window.OG||{})[g]||{}).goals||{};
  const raws={};const secs=g=>raws[g]||(raws[g]=[...new Set(les(g).map(r=>r[2]))]);
  /* бөлім атауы: [kz,ru] */
- function sec(g,raw){const i=secs(g).indexOf(raw);return (SECN[g]||[])[i]||[String(raw||''),String(raw||'')]}
+ function sec(g,raw){const i=secs(g).indexOf(raw);const r=les(g).find(x=>x[2]===raw);return (SECN[g]||[])[i]||[String(raw||''),String(r&&r[7]||raw||'')]}
  const clean=s=>String(s||'').replace(/\s*ББ?ЖБ\s*№?\s*\d*/g,'').replace(/\s*\n\s*/g,' ').replace(/\s{2,}/g,' ').trim();
  /* сабақ тақырыбы: [kz,ru] */
- function topic(g,r){const ru=((window.KTPR||{})[g]||{})[r[0]];return [clean(r[3]),ru||clean(r[3])]}
+ function topic(g,r){const ru=((window.KTPR||{})[g]||{})[r[0]];return [clean(r[3]),ru||clean(r[6]||r[3])]}
  function date(r){const m=String(r[5]||'').match(/^(\d\d)\.(\d\d)$/);if(!m)return'';return `${+m[2]>=8?2026:2027}-${m[2]}-${m[1]}`}
  const isSum=r=>!r[4].length;
  function nextLesson(g,today){const L=les(g);return L.find(r=>date(r)>=today)||L[0]}
