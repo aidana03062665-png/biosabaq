@@ -1,4 +1,4 @@
-/* Ойындар мен викториналар: 8 режим, 5–11 сыныптың оқу мақсаттары бойынша (OG, KTPL, TB). Жаңа 6 викторина – quizx.js (GM.add арқылы).
+/* Ойындар мен викториналар: 8 режим, 5–11 сыныптың оқу мақсаттары бойынша (OG, KTPL, TB). Жаңа 6 викторина – quizx.js, «Сынып чемпионаты» – champ.js (GM.add арқылы).
    Таймер тек every/later/raf арқылы: ойыннан шыққанда stopAll() бәрін тоқтатады, ескі ойын артта жұмыс істеп қалмайды */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -22,9 +22,9 @@ function pool(){const G=((window.OG||{})[GS.g]||{}).goals||{},l=LG()?1:0,out=[],
  const gs=GS.c?[GS.c]:goals().map(x=>x.c),sec={};B().ogList(GS.g).forEach(x=>sec[x.c]=x.sec||'');
  const bad=q=>/^\S{1,3}\s*[–—-]\s/.test(q); /* «К – бұл:» сияқты үзінді ойында түсініксіз */
  gs.forEach(c=>{const x=G[c];if(!x)return;const qs=(x.q||[]).slice();if(x.tb&&window.TB&&TB[x.tb])qs.push(...TB[x.tb]);
-  qs.forEach(r=>{if(!r||!r[2+l]||r[2+l].length<2)return;const q=String(r[l]||r[0]),o=r[2+l].map(String);if(seen.has(q)||bad(q))return;seen.add(q);out.push({q,o,c,sec:sec[c]})})});
+  qs.forEach(r=>{if(!r||!r[2+l]||r[2+l].length<2)return;const q=String(r[l]||r[0]),o=r[2+l].map(String);if(seen.has(q)||bad(q))return;seen.add(q);out.push({q,o,c,sec:sec[c],r})})});
  if(GS.c&&out.length<12){const me=B().ogList(GS.g).find(x=>x.c===GS.c);const near=B().ogList(GS.g).filter(x=>me&&x.q===me.q&&x.c!==GS.c);
-  for(const n of near){if(out.length>=16)break;const x=G[n.c];if(!x)continue;(x.q||[]).concat(x.tb&&window.TB&&TB[x.tb]?TB[x.tb]:[]).forEach(r=>{if(!r||!r[2+l]||out.length>=16)return;const q=String(r[l]||r[0]);if(seen.has(q)||bad(q))return;seen.add(q);out.push({q,o:r[2+l].map(String),c:n.c,sec:sec[n.c]})})}}
+  for(const n of near){if(out.length>=16)break;const x=G[n.c];if(!x)continue;(x.q||[]).concat(x.tb&&window.TB&&TB[x.tb]?TB[x.tb]:[]).forEach(r=>{if(!r||!r[2+l]||out.length>=16)return;const q=String(r[l]||r[0]);if(seen.has(q)||bad(q))return;seen.add(q);out.push({q,o:r[2+l].map(String),c:n.c,sec:sec[n.c],r})})}}
  return out}
 function model(){const G=((window.OG||{})[GS.g]||{}).goals||{};const gs=GS.c?[GS.c]:goals().map(x=>x.c);const ms=[];gs.forEach(c=>{const x=G[c];if(x&&x.m&&!ms.find(m=>m[0]===x.m))ms.push([x.m,x.s||'',x.t?x.t[LG()?1:0]:c])});return ms}
 const mix=q=>{const idx=shuf([0,1,2,3].slice(0,q.o.length));return {q:q.q,sec:q.sec,o:idx.map(i=>q.o[i]),a:idx.indexOf(0),ans:q.o[0]}};
@@ -45,12 +45,14 @@ function hub(app){const l=LG()?1:0,QN=B().QN||['I','II','III','IV'];const gl=goa
  <div class="gm-seg">${[0,1,2,3,4].map(q=>`<button data-q="${q}" class="${q===GS.q?'on':''}">${q?QN[q-1]+' '+T('тоқсан','четв.'):T('Барлығы','Все')}</button>`).join('')}</div>
  <select id="gmc"><option value="">${T('Барлық оқу мақсаттары','Все цели обучения')} (${gl.length})</option>${gl.map(x=>`<option value="${x.c}" ${x.c===GS.c?'selected':''}>${x.c} — ${esc(x.d?x.d.t[l]:x.c)}</option>`).join('')}</select>
  <span class="gm-cnt">${P.length} ${T('сұрақ','вопросов')}</span></div>
+ ${window.CHAMP?CHAMP.card():''}
  <div class="gm-pick gm-set"><div class="gm-seg"><button data-solo="0" class="${GS.solo?'':'on'}">👥 ${T('Екі топ','Две команды')}</button><button data-solo="1" class="${GS.solo?'on':''}">👤 ${T('Жеке','Один игрок')}</button></div><input id="tn0" value="${esc(TN(0))}" maxlength="18" aria-label="team 1" class="t0"><b>vs</b><input id="tn1" value="${esc(TN(1))}" maxlength="18" aria-label="team 2" class="t1"><span style="margin-inline-start:auto">${T('Сұрақ саны','Число вопросов')}:</span><div class="gm-seg">${[5,10,15,20].map(n=>`<button data-n="${n}" class="${n===GS.n?'on':''}">${n}</button>`).join('')}</div></div>
- <div class="gm-note" id="gmn" hidden></div>${[[true,T('Жаңа викториналар','Новые викторины')],[false,T('Сабақ сұрақтары бойынша ойындар','Игры по вопросам уроков')]].map(([nw,h])=>{const M=MODES.filter(m=>!!m[5]===nw&&!(GS.solo&&(m[0]==='tug'||m[0]==='cards'))&&(!m[5]||m[5](GS.g)));return M.length?`<h2 class="gm-h">${h}</h2><div class="gm-modes ${nw?'nw':''}">${M.map(m=>`<button data-m="${m[0]}" style="--c:${m[4]}"><i>${m[1]}</i><b>${esc(m[2][l])}</b><small>${esc(m[3][l])}</small></button>`).join('')}</div>`:''}).join('')}
+ <div class="gm-note" id="gmn" hidden></div>${[[true,T('Жаңа викториналар','Новые викторины')],[false,T('Сабақ сұрақтары бойынша ойындар','Игры по вопросам уроков')]].map(([nw,h])=>{const M=MODES.filter(m=>m[0]!=='champ'&&!!m[5]===nw&&!(GS.solo&&(m[0]==='tug'||m[0]==='cards'))&&(!m[5]||m[5](GS.g)));return M.length?`<h2 class="gm-h">${h}</h2><div class="gm-modes ${nw?'nw':''}">${M.map(m=>`<button data-m="${m[0]}" style="--c:${m[4]}"><i>${m[1]}</i><b>${esc(m[2][l])}</b><small>${esc(m[3][l])}</small></button>`).join('')}</div>`:''}).join('')}
  <p class="note" style="margin-top:14px"><a href="#quiz0">${T('Бұрынғы викторина (5–11 сынып тақырыптары бойынша) →','Прежняя викторина (по темам 5–11 классов) →')}</a></p></div></section>`;
  $$('[data-g]',app).forEach(b=>b.onclick=()=>{GS.g=+b.dataset.g;GS.c='';save();hub(app)});
  $$('[data-q]',app).forEach(b=>b.onclick=()=>{GS.q=+b.dataset.q;GS.c='';save();hub(app)});
  $('#gmc',app).onchange=e=>{GS.c=e.target.value;save();hub(app)};
+ if(window.CHAMP)CHAMP.bind(app,()=>play(app,'champ',P));
  $$('[data-solo]',app).forEach(b=>b.onclick=()=>{GS.solo=b.dataset.solo==='1';save();hub(app)});$$('[data-n]',app).forEach(b=>b.onclick=()=>{GS.n=+b.dataset.n;save();hub(app)});[0,1].forEach(i=>$('#tn'+i,app).onchange=e=>{const v=e.target.value.trim();teamsN[i]=v===T((i+1)+'-топ',(i+1)+'-я команда')?'':v;save();e.target.value=TN(i)});
  $$('[data-m]',app).forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m!=='find'&&!MODES.find(x=>x[0]===m)[5]&&P.length<4){const n=$('#gmn',app);n.hidden=false;n.textContent=T('Бұл таңдауда сұрақ аз. Тоқсанды немесе «Барлығы» таңдаңыз.','Мало вопросов. Выберите четверть или «Все».');n.scrollIntoView({block:'center'});return}play(app,m,P)})}
 function frame(app,m,title){const l=LG()?1:0,M=MODES.find(x=>x[0]===m);
@@ -58,7 +60,7 @@ function frame(app,m,title){const l=LG()?1:0,M=MODES.find(x=>x[0]===m);
  $('.gm-back',app).onclick=()=>{stopAll();hub(app)};const pl=$('.gm-play',app),fs=$('.gm-fs',app),rq=pl.requestFullscreen||pl.webkitRequestFullscreen;if(!rq)fs.hidden=true;fs.onclick=()=>{try{const p=fsEl()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):rq.call(pl);if(p&&p.catch)p.catch(()=>{})}catch(e){}};window.scrollTo(0,0);return $('#gma',app)}
 const stopAll=()=>{RUN++;timers.forEach(f=>f());timers=[];$$('.gm-conf').forEach(x=>x.remove());if(curV){try{curV.dispose()}catch(e){}curV=null}};let curV=null;
 const X={};
-function play(app,m,P){stopAll();const gl=goals(),title=GS.c?GS.c:`${GS.g} ${T('сынып','класс')}${GS.q?' · '+(B().QN||[])[GS.q-1]+' '+T('тоқсан','четв.'):''}`;const A=frame(app,m,title);const Q=shuf(P);(({tug,cards,tf,match,wheel,mill,ana,find})[m]||X[m])(A,(m==='match'||m==='ana')?Q:Q.slice(0,GS.n))}
+function play(app,m,P){stopAll();const gl=goals(),title=GS.c?GS.c:`${GS.g} ${T('сынып','класс')}${GS.q?' · '+(B().QN||[])[GS.q-1]+' '+T('тоқсан','четв.'):''}`;const A=frame(app,m,title);const Q=shuf(P);(({tug,cards,tf,match,wheel,mill,ana,find})[m]||X[m])(A,(m==='match'||m==='ana')?Q:Q.slice(0,GS.n),Q)}
 /* 1. Екі топ жарысы */
 function tug(A,P){let k=0,pos=0,sc=[0,0];const N=5;
  const draw=()=>{if(Math.abs(pos)>=N||k>=P.length){const w=pos<0?0:pos>0?1:(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1);if(w>=0)later(confetti,100);A.innerHTML=`<div class="gm-win">🏆<h2>${w<0?T('Тең түсті!','Ничья!'):esc(TN(w))+' '+T('жеңді!','– победа!')}</h2><p>${esc(TN(0))}: ${sc[0]} · ${esc(TN(1))}: ${sc[1]}</p><button class="gm-btn" id="again">↺ ${T('Қайта ойнау','Играть снова')}</button></div>`;$('#again',A).onclick=()=>tug(A,shuf(P));return}
