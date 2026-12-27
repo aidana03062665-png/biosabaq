@@ -82,5 +82,6 @@
 | z_sturg.glb | Model 66A - Atlantic Sturgeon | DigitalLife3D | CC BY 4.0 |
 | z_saiga.glb | SAIGA SKULL | geoscan_uav | CC BY 4.0 |
 | z_tulip.glb | Orange Tulip | arkify | CC BY 4.0 |
+| z_cone.glb | Pine Cone from Turkey | nikska | CC BY 4.0 |
 | f_tric.glb | Triceratops | geoffreymarchal | CC BY 4.0 (тұғыры алынған, түсі өзгертілген) |
 | f_smil.glb | Smilodon Saber-toothed tiger | Ars.archeo | CC BY 4.0 |
