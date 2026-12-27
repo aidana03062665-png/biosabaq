@@ -1,4 +1,4 @@
-/* Ойындар мен викториналар: 8 режим, 7/8/9 сыныптың оқу мақсаттары бойынша (OG, KTPL, TB) */
+/* Ойындар мен викториналар: 8 режим, 5–11 сыныптың оқу мақсаттары бойынша (OG, KTPL, TB) */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const B=()=>window.BS,LG=()=>B().lg(),esc=s=>B().esc(s),T=(k,r)=>LG()?r:k;
@@ -33,9 +33,9 @@ const MODES=[
 let teamsN=['1-топ','2-топ'];try{const o=JSON.parse(localStorage.getItem('bios_games')||'{}');if(Array.isArray(o.t)&&o.t.length===2)teamsN=o.t}catch(e){}
 function hub(app){const l=LG()?1:0,QN=B().QN||['I','II','III','IV'];const gl=goals();if(GS.c&&!gl.find(x=>x.c===GS.c))GS.c='';const P=pool();
  app.innerHTML=`<section class="band"><div class="wrap"><div class="gm-head"><div><h1>🎮 ${T('Ойындар мен викториналар','Игры и викторины')}</h1><p>${T('Сабақтың кез келген кезеңінде — тақтада, топпен. Оқушыларға телефон керек емес.','На любом этапе урока — на доске, командами. Телефоны ученикам не нужны.')}</p></div></div>
- <div class="gm-pick"><div class="gm-seg">${[7,8,9].map(g=>`<button data-g="${g}" class="${g===GS.g?'on':''}">${g} ${T('сынып','класс')}</button>`).join('')}</div>
+ <div class="gm-pick"><div class="gm-seg">${B().GRADES.map(g=>`<button data-g="${g}" class="${g===GS.g?'on':''}">${g} ${T('сынып','класс')}</button>`).join('')}</div>
  <div class="gm-seg">${[0,1,2,3,4].map(q=>`<button data-q="${q}" class="${q===GS.q?'on':''}">${q?QN[q-1]+' '+T('тоқсан','четв.'):T('Барлығы','Все')}</button>`).join('')}</div>
- <select id="gmc"><option value="">${T('Барлық оқу мақсаттары','Все цели обучения')} (${gl.length})</option>${gl.map(x=>`<option value="${x.c}" ${x.c===GS.c?'selected':''}>${x.c} — ${esc((x.t||[])[l]||x.c)}</option>`).join('')}</select>
+ <select id="gmc"><option value="">${T('Барлық оқу мақсаттары','Все цели обучения')} (${gl.length})</option>${gl.map(x=>`<option value="${x.c}" ${x.c===GS.c?'selected':''}>${x.c} — ${esc(x.d?x.d.t[l]:x.c)}</option>`).join('')}</select>
  <span class="gm-cnt">${P.length} ${T('сұрақ','вопросов')}</span></div>
  <div class="gm-pick gm-set"><span>👥</span><input id="tn0" value="${esc(teamsN[0])}" maxlength="18" aria-label="team 1" class="t0"><b>vs</b><input id="tn1" value="${esc(teamsN[1])}" maxlength="18" aria-label="team 2" class="t1"><span style="margin-inline-start:auto">${T('Сұрақ саны','Число вопросов')}:</span><div class="gm-seg">${[5,10,15,20].map(n=>`<button data-n="${n}" class="${n===GS.n?'on':''}">${n}</button>`).join('')}</div></div>
  <div class="gm-modes">${MODES.map(m=>`<button data-m="${m[0]}" style="--c:${m[4]}"><i>${m[1]}</i><b>${esc(m[2][l])}</b><small>${esc(m[3][l])}</small></button>`).join('')}</div>
