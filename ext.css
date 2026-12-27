@@ -553,6 +553,17 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .vl-big{font-size:19px!important;padding:16px 26px!important;min-height:62px;touch-action:none;user-select:none;-webkit-user-select:none}
 .vl-sl input[type=number]{color:#26332b;background:#fff}
 @media(max-width:600px){.lead .lbl span{font-size:12px;padding:4px 9px}}
+/* ---------- Телефон, планшет: енгізу өрістері iPhone-да үлкейіп кетпеуі үшін ≥16px; ҚМЖ кестесі телефонда бағанмен ---------- */
+@media(max-width:1100px){#app input,#app select,#app textarea,.srch input{font-size:16px}}
+#app .form>*{min-width:0}#app .form :is(input,select){max-width:100%;min-width:0}
+.cols2{padding-left:0}.cols2 li{margin-left:26px}
+#sh table{border-collapse:collapse;width:100%}#sh :is(td,th){border:1px solid #97a59b;padding:6px 8px;text-align:left;vertical-align:top}#sh td:first-child{white-space:nowrap}
+@media(max-width:700px){.ksp,.ksp tbody,.ksp tr,.ksp td,.ksp th{display:block;width:auto;min-width:0}.ksp tr{border-bottom:1px solid var(--line)}.ksp td,.ksp th{border:0;padding:8px 12px;overflow-wrap:anywhere}.ksp td.k{padding-bottom:0;font-weight:800}}
+@media(max-width:360px){.og-bar input{flex-basis:100%;min-width:0}.rf-grid b{overflow-wrap:anywhere;font-size:14px}.rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.tfab{min-width:46px;height:46px;padding:0 11px;right:10px;opacity:.88}}
+@media(max-width:480px){#app .form>*{grid-column:auto!important}}
+.og-hero :is(h1,p),.og-sec h3,.og-card .tx,.note{overflow-wrap:break-word}
+@media(max-width:360px){.og-hero h1{font-size:22px}}
 
 /* Басты бет: сынып таңдау қатары */
 .bs-gs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}

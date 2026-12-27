@@ -155,3 +155,6 @@ body.board .quart a{min-height:66px;font-size:19px;padding-inline:26px}body.boar
 @media(min-width:600px) and (max-width:820px){.hm-hero{padding-inline:4vw}.lenses{grid-template-columns:repeat(7,1fr);gap:8px}.lens{--s:min(11.4vw,92px)}.quart{grid-template-columns:repeat(4,1fr)}.quart a.all{grid-column:1/-1}.path{grid-template-columns:1fr 1fr}.hm-b a.im{grid-column:span 6}}
 /* Телефон: ойындар беті */
 @media(max-width:600px){.gm-seg{overflow-x:auto;scrollbar-width:none;max-width:100%}.gm-seg button{white-space:nowrap;flex:1 0 auto;min-height:44px}.gm-modes{gap:10px}.gm-modes button{padding:14px;min-width:0}.gm-modes b{font-size:16px;overflow-wrap:anywhere}}
+/* Ескі тақта браузерлері (clamp, aspect-ratio жоқ) */
+@supports not (width:clamp(1px,2px,3px)){.lens{--s:92px}.hm-t h1{font-size:52px}.hm-t p{font-size:18px}.hm-sec{padding:44px 4vw}.hm-sec h2{font-size:30px}.hm-hero{padding:30px 4vw}.hm-pick{margin-top:24px}.lenses>*{margin-right:14px}}
+@supports not (aspect-ratio:1){.path .pic{width:120px;height:120px}.dp-l{width:340px;height:340px}}
