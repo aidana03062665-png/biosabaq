@@ -301,7 +301,7 @@ const slim=gl=>{if(!gl||!(MOB||window.__LITE))return gl;const S=new Set();gl.sce
  S.forEach(t=>{const im=t.image;if(!im||!im.width)return;let c=done.get(im);if(!c){const k=cap/Math.max(im.width,im.height);if(k>=1)return;c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);done.set(im,c)}t.image=c;t.needsUpdate=true});
  done.forEach((c,im)=>{if(im.close)try{im.close()}catch(e){}});return gl};
 /* GLB жүктеу: 20 с қозғалыс болмаса – қайта көреді (жеңіл нұсқасымен), мәңгі айналып тұрмайды */
-const LITEV=['h_ecorche','h_skeleton','b_pcell','b_hcell','lungs','frog','lizard','locust','h_heart4ch','b_teeth','n_virus'].map(k=>'g/'+k+'.glb');
+const LITEV=['h_ecorche','h_skeleton','lungs','frog','lizard','locust','h_heart4ch','b_teeth','n_virus'].map(k=>'g/'+k+'.glb');
 window.GLBLOAD=url=>{const lt=LITEV.includes(url)?url.replace('.glb','_lite.glb'):url;
  const one=u=>new Promise((ok,no)=>{if(!T.GLTFLoader)return no();let tm;const arm=()=>{clearTimeout(tm);tm=setTimeout(no,20000)};arm();new T.GLTFLoader().load(u,g=>{clearTimeout(tm);ok(g)},arm,()=>{clearTimeout(tm);no()})});
  return one(window.__LITE||MOB?lt:url).catch(()=>one(lt)).then(slim).catch(()=>{window.V3D.fail=1;return null})};
