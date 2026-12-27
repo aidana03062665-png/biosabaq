@@ -46,3 +46,4 @@
 | b_molar.glb | Mandibular First Molar | Dundee Dental Education Centre | CC BY 4.0 |
 | b_phage2.glb | Bacteriophage | pladius | CC BY 4.0 |
 | b_eye.glb | Realistic Human Eye | Dessen | CC BY 4.0 |
+| t_sun, t_mercury, t_venus, t_earth, t_night, t_clouds, t_moon, t_mars, t_jupiter, t_saturn, t_ring, t_uranus, t_neptune (.webp) | Planet textures, 2k (кішірейтілген) | Solar System Scope / INOVE (solarsystemscope.com/textures, Wikimedia Commons) | CC BY 4.0 |

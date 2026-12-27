@@ -9,6 +9,7 @@ const lump=(g,k,f)=>{const p=g.attributes.position,n=g.attributes.normal;for(let
 /* жуандығы өзгеретін түтік */
 const taper=(pts,r,n,k)=>{const cu=new T.CatmullRomCurve3(pts);n=n||30;k=k||12;const F=cu.computeFrenetFrames(n,false),ps=[],ix=[],q=V();for(let i=0;i<=n;i++){cu.getPoint(i/n,q);const R=r(i/n);for(let j=0;j<=k;j++){const a=j/k*6.2832,c=Math.cos(a)*R,s=Math.sin(a)*R;ps.push(q.x+F.normals[i].x*c+F.binormals[i].x*s,q.y+F.normals[i].y*c+F.binormals[i].y*s,q.z+F.normals[i].z*c+F.binormals[i].z*s)}}for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;ix.push(a,a+1,b,b,a+1,b+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(ix);g.computeVertexNormals();return g};
 
+Object.assign(BIO,{lump,taper,inst});
 /* ================= ТҰҚЫМ ================= */
 /* үрмебұршақ пішіні; half: 0 бүтін, 1 – алды тегіс жарты (тұқым жарнағы) */
 const bean=(s,half)=>{const g=new T.SphereGeometry(1,72,52),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);let z=p.getZ(i);const w=1-.1*x;if(half&&z>0)z=.05*Math.min(1,(1-x*x-y*y)*5);p.setXYZ(i,x*1.28*s,(y*.74*w-.34*x*x+.12)*s,z*.52*w*s)}g.computeVertexNormals();return g};
