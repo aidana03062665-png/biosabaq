@@ -12,7 +12,7 @@
  /* Алдын ала жазылған табиғи дауыс (Piper, voice/<key>.m4a, тізімі window.NARR) */
  const pre=t=>{const k=key(t);const n=window.NARR&&NARR[k];return n?(n===2?'voice/l/':'voice/')+k+'.m4a':null};
  async function src(t){const b=await get(t);if(b)return URL.createObjectURL(b);return pre(t)}
- async function playWait(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);return new Promise(res=>{a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))})}
+ async function playWait(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);return new Promise(res=>{let last=-1,n=0;const w=setInterval(()=>{if(a.currentTime===last){if(++n>=8)fin(a.currentTime>0)}else{last=a.currentTime;n=0}},1000);const fin=v=>{clearInterval(w);res(v)};a.onended=()=>fin(true);a.onerror=()=>fin(false);a.play().catch(()=>fin(false))})}
  async function play(t){const s=await src(t);if(!s)return false;stop();const a=au=new Audio(s);try{await a.play();return true}catch(e){if(au===a)au=null;return false}}
  let rec=null,recT=null,chunks=[];
  async function start(t,btn){if(rec){finish();return}
