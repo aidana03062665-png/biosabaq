@@ -28,5 +28,5 @@ const R=[[/жүрек|қан айналым|қан тамыр/i,A('rheart','','�
  [/көз|көру/i,A('reye','','Көз','Глаз')],[/тіс/i,A('rteeth','molar','Тістің құрылысы','Строение зуба')],
  [/қан(ның)? құрам|эритроцит|қан жасуш/i,A('rblood','','Эритроциттер','Эритроциты')],[/вирус|бактериофаг/i,A('rphage','','Бактериофаг','Бактериофаг')],
  [/өсімдік жасуша/i,A('rcell','plant','Өсімдік жасушасы','Растительная клетка')],[/жасуша(ның)? (құрылыс|органоид)|органоид|жануар жасуша/i,A('rcell','','Жануар жасушасы','Животная клетка')]];
-[7,8,9].forEach(g=>{const G=OG[g]&&OG[g].goals;if(!G)return;for(const c in G){const x=G[c],t=(x.t&&x.t[0])||'';const add=R.filter(r=>r[0].test(t)).map(r=>r[1]);if(add.length)x.m2=add.concat((x.m2||[]).filter(a=>!add.some(b=>b[0]===a[0]&&b[1]===a[1])))}});
+[5,6,7,8,9,10,11].forEach(g=>{const G=OG[g]&&OG[g].goals;if(!G)return;for(const c in G){const x=G[c],t=(x.t&&x.t[0])||'';const add=R.filter(r=>r[0].test(t)).map(r=>r[1]);if(add.length)x.m2=add.concat((x.m2||[]).filter(a=>!add.some(b=>b[0]===a[0]&&b[1]===a[1])))}});
 })();
