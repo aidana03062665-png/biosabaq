@@ -26,7 +26,7 @@ window.TEACH=(function(){
   for(let k=0;out.length<200&&P.some(p=>p[k]);k++)P.forEach(p=>{const q=p[k];if(q&&!seen.has(q[0])){seen.add(q[0]);out.push(q)}});return bank[id]=out}
  const tests=g=>les(g).length?[...secs(g).map((_,i)=>`s-${g}-${i}`),...[1,2,3,4].map(q=>`z-${g}-${q}`)].filter(id=>qs(id).length>=5):[];
  const defs=c=>(((window.KN||{})[c]||{}).def||[]).map(z=>typeof z[0]==='string'?[[z[0],z[1]],[z[2],z[3]]]:z);
- const labs=(g,cs)=>(window.VLABS||[]).filter(l=>l.g===g&&(l.goals||[]).some(c=>cs.includes(c)));
+ const labs=(g,cs)=>(window.VLABS||[]).filter(l=>(l.goals||[]).some(c=>cs.includes(c)));
 
  /* ---------- ҚМЖ (№130) – КТЖ сабағы бойынша ---------- */
  function ksp(f,o,L,H){const T=(a,b)=>L?b:a,{g,les:r}=f,cs=r[4].filter(c=>G(g)[c]),D=cs.map(c=>G(g)[c]),base={school:o.school,teacher:o.teacher,date:o.date,klass:o.klass,present:o.present,absent:o.absent,sec:f.s.n[L],topic:f.tp.t[L],type:H.types[o.type][L]};
