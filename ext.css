@@ -667,3 +667,8 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 /* Өте тар телефон (iPhone SE т.б.): ұзын сөз беттен шықпайды, логотип іздеу түймесінің астына кірмейді */
 h1,h2,h3{overflow-wrap:break-word}
 @media(max-width:360px){.og-h{font-size:19px}.top .logo{min-width:0;gap:6px}.top .logo span{font-size:16px}}
+/* Толық конспект (kfull.js) */
+.kf>*,.kf-s,.kf .kn-sec{margin-bottom:12px}.kf-s{background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:14px 16px}
+.kf-s h4{margin:0 0 8px;font-size:17px;line-height:1.35;color:#4c6b58}.kf-s h4 i{font-style:normal;display:inline-block;min-width:26px;height:26px;line-height:26px;margin-right:8px;text-align:center;border-radius:13px;background:#4c6b58;color:#fff;font-size:14px}
+.kf-s p{margin:0 0 9px;line-height:1.62;font-size:16px;max-width:75ch}.kf-s ul{margin:0;padding-left:20px}.kf-s li{margin:6px 0;line-height:1.55;font-size:15.5px;max-width:75ch}
+.kf-bk{border:1px solid var(--line,#d6dde3);border-radius:16px;padding:12px 14px;background:#ecf0eb;color:#24332b;display:flex;flex-direction:column;gap:8px}.kf-bk small{opacity:.8;line-height:1.4}.kf-bl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kf-bl a{text-decoration:none}.kf-bl .btn{min-height:42px;display:inline-flex;align-items:center}.kf-alt{color:#3d5a49;padding:8px 4px;text-decoration:underline!important}
