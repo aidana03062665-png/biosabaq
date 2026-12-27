@@ -15,6 +15,8 @@ const plane=(w,ms,n,p)=>{const P=new T.Plane(n.clone(),0),q=V();ms.forEach(m=>{m
 const smooth=(pts,r,c,o,par)=>add(par,new T.TubeGeometry(new T.CatmullRomCurve3(pts),Math.max(24,pts.length*8),r,12,false),PM(c,Object.assign({r:.35},o||{})));
 const v2=(s,z)=>s.split(' ').reduce((a,x,i,A)=>(i%2||a.push(V(+x,+A[i+1],z||0)),a),[]);
 
+window.ZR={L,I,out,at,meshes,ghost,swim,plane,smooth,v2};
+
 /* ================= БАЛЫҚ ================= */
 const fish0=MODELS.fish.build,bird0=MODELS.bird.build;
 async function fish(g,st){seed(5);const w=new T.Group();g.add(w);const gl=await HGLB(w,'g/koi.glb',{size:1});if(!gl)return fish0(g,st);const ms=meshes(gl);ms.forEach(m=>{m.material.metalness=0;m.material.metalnessMap=null;m.material.roughness=.45});const U=swim(ms,w);

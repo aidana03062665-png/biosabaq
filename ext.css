@@ -113,6 +113,7 @@ body.board .og-steps button{min-height:56px;font-size:17px}
 .lbls.lead .lbl::after{width:var(--ll,22px);height:1.5px;background:#ffffffd0}
 .lbls.lead .lbl span{background:#26362ed9;border-color:#ffffff40;font-size:14px}
 .stage.bgl .lbls.lead .lbl::after{background:#26332bcc}
+.lbls.lead .lbl::after{transform-origin:0 50%;transform:rotate(var(--sk,0rad)) scaleX(var(--sl,1));transition:transform .2s}.lbls.lead .lbl.L::after{transform-origin:100% 50%}.lbls.lead .lbl span{position:relative;z-index:1;transform:translateY(var(--dy,0px));transition:transform .2s}
 .lbls.lead .lbl span{max-width:340px}
 .lbls.lead .lbl span{white-space:normal;line-height:1.2;overflow:visible;text-overflow:clip}
 /* ---- Mozaik стиліндегі толық экран 3D ойнатқыш ---- */

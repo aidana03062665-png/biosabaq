@@ -1,0 +1,6 @@
+// Шынайы (асинхронды) модельдердің бөліктері: атауы + қызметі → parts.js (викторина, сабақ беті, іздеу үшін). Сервер 8765 портта: node tools/parts.js
+const {chromium}=require('playwright'),fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext({viewport:{width:320,height:240},serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>console.log(String(e)));
+await p.addInitScript(()=>localStorage.setItem('bs_lite','1'));await p.goto('http://localhost:8765/index.html#about');await p.waitForFunction(()=>window.MODELS&&window.ZR&&MODELS.ear);
+const r=await p.evaluate(async()=>{const o={};for(const k in MODELS){if(window.REAL&&REAL.has(k))continue;try{const g=new THREE.Group(),q=MODELS[k].build(g,'');if(!q||!q.then)continue;const x=await q;o[k]=x.labels.filter(l=>!l.dis&&!l.ex).map(l=>l.info?[l.t,l.info]:[l.t])}catch(e){console.log(k,e)}}return o});
+fs.writeFileSync('parts.js','/* tools/parts.js жасайды – қолмен өзгертпе */\nwindow.PARTS='+JSON.stringify(r)+';\n');console.log(Object.entries(r).map(([k,v])=>k+':'+v.length).join(' '));await b.close()})()
