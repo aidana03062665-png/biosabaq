@@ -33,4 +33,23 @@ window.GTXT=function(g,src){
  /* дәптерге: анықтамалар + есте сақта */
  for(const c in O.goals){const n=KN[c];if(n&&!n.nb)n.nb=n.def.map(d=>[d[0][0]+' – '+d[1][0],d[0][1]+' – '+d[1][1]]).concat(n.mem)}
 };
+/* Оқулық бойынша конспект (kb5*.js, kb6*.js). Мәтін өз сөзімізбен, кітаптан көшірілмейді. Жолдар:
+   @ код | § | бөлім | бет      - сөйлем kz | ru      P өзің жаса kz | ru      ? сұрақ kz | ru | жауап kz | ru
+   Q – GTXT-тегідей, мақсаттың тестіне қосылады */
+window.KBOOK=window.KBOOK||{};window.KBN=window.KBN||{};
+window.GBOOK=function(g,name,src){if(name)KBN[g]=name;const G=((window.OG||{})[g]||{goals:{}}).goals;let b=null,c='';
+ src.split('\n').forEach(ln=>{ln=ln.trim();if(!ln)return;const f=ln[0],a=P(ln.slice(1).trim());
+  if(f==='@'){c=a[0];b=KBOOK[c]={g,s:a[1],v:a[2],p:a[3],t:[],q:[]}}
+  else if(f==='-')b.t.push(a);else if(f==='P')b.pr=a;
+  else if(f==='?')b.q.push({q:[a[0],a[1]],a:[a[2],a[3]]});
+  else if(f==='Q'&&G[c])G[c].q.push([a[0],a[1],list(a[2]),list(a[3])])})};
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+window.KBH={has:c=>!!KBOOK[c],
+ qs:(c,L)=>{const b=KBOOK[c];return b?b.q.map((z,i)=>`<div class="og-task"><span class="lv">§${E(b.s)}</span>${E(z.q[L])}<button class="tmb" data-min="2" data-lbl="§${E(b.s)}">⏱ 2′</button><button class="tmb sh" data-ans>👁 ${L?'Ответ':'Жауап'}</button><div class="ans">${E(z.a[L])}</div></div>`).join(''):''},
+ html:(c,L)=>{const b=KBOOK[c];if(!b)return'';return `<p class="note ks-src">📖 ${E(KBN[b.g][L])}. ${L?'Часть':'Бөлім'} ${b.v}, §${E(b.s)}, ${L?'с.':''} ${b.p}${L?'':'-бет'}. ${L?'Пересказ своими словами.':'Өз сөзімізбен қысқаша.'}</p>
+  <div class="ks"><h4 class="ks-t">${L?'Главное из параграфа':'Параграфтың негізгісі'}</h4><div class="ks-b"><ul>${b.t.map(z=>`<li>${E(z[L])}</li>`).join('')}</ul></div></div>
+  ${b.pr?`<div class="ks"><h4 class="ks-t">🧪 ${L?'Сделай сам':'Өзің жаса'}</h4><p>${E(b.pr[L])}</p></div>`:''}
+  <h4 class="ks-t">❓ ${L?'Вопрос к параграфу':'Параграф сұрағы'}</h4>${KBH.qs(c,L)}
+  <div class="row" style="margin-top:10px"><button class="btn o s" id="kscp">📋 ${L?'Копировать':'Көшіру'}</button><button class="btn o s" id="kspr">🖨 ${L?'Печать':'Басып шығару'}</button></div>`},
+ text:(c,L)=>{const b=KBOOK[c];return b?`§${b.s}\n`+b.t.map(z=>'• '+z[L]).join('\n')+(b.pr?`\n\n${L?'Сделай сам':'Өзің жаса'}: ${b.pr[L]}`:'')+'\n\n'+b.q.map(z=>z.q[L]+'\n→ '+z.a[L]).join('\n'):''}};
 })();
