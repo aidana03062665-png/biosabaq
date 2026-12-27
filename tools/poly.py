@@ -84,7 +84,7 @@ def dump(m, R=None, mid=None, keep=None):
 GLCA = 'OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O'; GLCB = 'OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O'
 OUT['glc'] = dump(mol(GLCA)); OUT['fru'] = dump(mol('OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O'))
 suc = mol('OC[C@H]1O[C@H](O[C@]2(CO)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O'); OUT['suc'] = dump(suc)
-OUT['aa'] = dump(mol('C[C@H](N)C(=O)O')); OUT['nuc'] = dump(mol('Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]1O', 11))
+OUT['aa'] = dump(mol('C[C@H](N)C(=O)O')); OUT['nuc'] = dump(mol('C1[C@@H]([C@H](O[C@H]1N2C=NC3=C(N=CN=C32)N)COP(=O)(O)O)O', 11))  # ДНҚ нуклеотиді (дезоксиаденозинмонофосфат)
 
 # екі бөлікке бөлу: байланыс жасалғанға дейінгі екі молекула (бөлінген су атомдарымен)
 def split(m, a, b, oh):  # a–b байланысы үзіледі; oh='a' болса, a-ға OH, b-ға H қосылады
@@ -105,6 +105,15 @@ mal = mol('OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@@H](O)O[C@@H]2CO)[C@H](O)[C
 hy = AllChem.ReactionFromSmarts('[C;R:1]([O;R:5])-[O;!R:2]-[C;R:3][C;R:4]>>[C:1]([O:5])O.[O:2]-[C:3][C:4]')
 got = {Chem.MolToSmiles(Chem.MolFromSmiles(Chem.MolToSmiles(x))) for r in hy.RunReactants((Chem.RemoveHs(mal),)) for x in r}; assert got <= {Chem.CanonSmiles(GLCA), Chem.CanonSmiles(GLCB)}, got
 ps = mal.GetSubstructMatch(Chem.MolFromSmarts('[C;R]([O;R])-[O;!R]-[C;R]')); pair('mal', mal, ps[0], ps[2])
+
+# атф: Pγ–O байланысы үзіледі; ең созылған конформер таңдалады
+best = None
+for sd in range(40):
+    m = mol('Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O', sd); X = m.GetConformer().GetPositions(); w = np.ptp(X @ np.linalg.svd(X - X.mean(0), full_matrices=False)[2][0])
+    if best is None or w > best[0]: best = (w, m)
+ps = best[1].GetSubstructMatch(Chem.MolFromSmarts('[PX4]([OH])([OH])(=O)O[PX4]')); pair('atp', best[1], ps[0], ps[4]); print('atp', round(best[0], 1))
+# энергия алмасуы мен фотосинтез молекулалары
+OUT['met'] = {k: dump(mol(v, 3)) for k, v in dict(pyr='CC(=O)C(=O)O', lac='C[C@H](O)C(=O)O', eth='CCO', co2='O=C=O', ace='CC(=O)S', cit='OC(=O)CC(O)(CC(=O)O)C(=O)O', akg='OC(=O)CCC(=O)C(=O)O', suc='OC(=O)CCC(=O)O', mal='OC(=O)C[C@H](O)C(=O)O', oaa='OC(=O)CC(=O)C(=O)O', rubp='O=C(COP(=O)(O)O)[C@H](O)[C@H](O)COP(=O)(O)O', pga='OC(=O)[C@H](O)COP(=O)(O)O', g3p='O=C[C@H](O)COP(=O)(O)O').items()}
 
 # ---------- крахмал спиралі мен целлюлоза: қалдықтың орнын геометриядан табу ----------
 def helix(smi, ang, rise, r0):
