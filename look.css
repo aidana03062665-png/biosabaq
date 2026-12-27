@@ -158,3 +158,4 @@ body.board .quart a{min-height:66px;font-size:19px;padding-inline:26px}body.boar
 /* Ескі тақта браузерлері (clamp, aspect-ratio жоқ) */
 @supports not (width:clamp(1px,2px,3px)){.lens{--s:92px}.hm-t h1{font-size:52px}.hm-t p{font-size:18px}.hm-sec{padding:44px 4vw}.hm-sec h2{font-size:30px}.hm-hero{padding:30px 4vw}.hm-pick{margin-top:24px}.lenses>*{margin-right:14px}}
 @supports not (aspect-ratio:1){.path .pic{width:120px;height:120px}.dp-l{width:340px;height:340px}}
+.chrow{display:contents}.dcard.nv{background:var(--card);border-color:var(--line);border-left-color:var(--v)}.sst{border-color:var(--line)}

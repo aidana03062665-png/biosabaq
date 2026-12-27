@@ -99,7 +99,7 @@ body.board .tmb{min-height:46px;font-size:16px;padding:6px 16px}
 body.board .og-task{font-size:20px}body.board .og-crit li{font-size:19px}body.board .rf-list{font-size:20px}body.board .og-hw{font-size:20px}
 body.board .og-steps button{min-height:56px;font-size:17px}
 /* Сенсорлы экран: 3D терезеде бет айналмасын */
-.stage canvas{touch-action:none}
+.stage canvas,.stage .lbl{touch-action:none}
 @media (pointer:coarse){.btn,.chip,.tabs button{min-height:48px}}
 .tbox input[type=checkbox]{min-height:0!important;width:22px;height:22px;accent-color:#7d9c89}
 .tbox .topt{justify-content:flex-start}
@@ -664,3 +664,6 @@ body.board .rf-cnt button{min-height:220px;font-size:20px}body.board .rf-cnt em,
 .nleg .dis b{background:var(--acc)}
 .nleg .on{background:var(--gold2,#e3c98a);color:#26332b;border-color:transparent}
 @media(max-width:600px){.stage{height:clamp(300px,calc(var(--vh,1vh) * 50),440px)}.pmain .stage,.ab-lv .stage{height:auto}.tools{flex-wrap:nowrap;gap:6px}.tools .ib{min-width:38px;height:38px;padding:0 9px!important}.tools .ib.tr{flex:none}.tools [data-a=lt],.tools [data-a=bg],.tools [data-a=rs]{display:none}.logo{font-size:18px;gap:6px}.logo svg{width:30px;height:30px}}
+/* Өте тар телефон (iPhone SE т.б.): ұзын сөз беттен шықпайды, логотип іздеу түймесінің астына кірмейді */
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:360px){.og-h{font-size:19px}.top .logo{min-width:0;gap:6px}.top .logo span{font-size:16px}}
