@@ -441,7 +441,7 @@ window.Viewer=function(host,lang){
  async function tour(onEnd){if(S.tour)return;const T0={stop:false,a:S.ctl.target.clone(),c:S.cam.position.clone(),rot:S.ctl.autoRotate};S.tour=T0;S.ctl.autoRotate=false;S.play=false;
   const d0=S.cam.position.distanceTo(S.ctl.target);const segs=tourTexts(),K0=S.key+'|'+S.st;
   try{for(const sg of segs){if(T0.stop)break;
-   if(sg.lb){const lb=sg.lb;if(lb.on){S.prog=lb.on[0]+.55;S.play=false;if(S.anim)try{S.anim(S.prog,0)}catch(e){}}if(S.sel!==lb&&lb.el)lb.el.click();await fly(wpos(lb),d0*.62,1100)}
+   if(sg.lb){const lb=sg.lb;if(lb.on||lb.sh){S.prog=(lb.sh?(lb.sh.length>1?lb.sh[1]:lb.sh[0]):lb.on[0])+.55;S.play=false;if(S.anim)try{S.anim(S.prog,0)}catch(e){}}if(S.sel!==lb&&lb.el)lb.el.click();await fly(wpos(lb),d0*.62,1100)}
    else if(sg.step!=null){if(S.sel&&S.sel.el)S.sel.el.click();await fly(T0.a,d0,900);S.prog=sg.step;S.play=true}
    else{info.hidden=false;info.innerHTML='<b></b><p></p>';info.querySelector('b').textContent=(S.name||['',''])[S.lang];info.querySelector('p').textContent=sg.t[S.lang].replace(/^[^.]*\.\s*/,'')}
    if(T0.stop)break;await say(sg.t);if(T0.stop)break;await new Promise(r=>setTimeout(r,350))}}catch(e){console.warn(e)}
@@ -459,7 +459,7 @@ window.Viewer=function(host,lang){
     for(const part of f.split('>')){const p=part.trim();
      if(p[0]==='@'){const [k,s]=p.slice(1).split('|');if(k!==S.key||(s||'')!==S.st){if(S.sel&&S.sel.el)S.sel.el.click();T0.sw=1;try{opt.go?await opt.go(k,s||''):await set(k,s||'')}catch(e){console.warn(e)}T0.sw=0;if(T0.stop)break;S.ctl.autoRotate=false;await new Promise(r=>setTimeout(r,400));home={a:S.ctl.target.clone(),c:S.cam.position.clone()};d0=S.cam.position.distanceTo(S.ctl.target)}}
      else if(p[0]==='#'){if(S.sel&&S.sel.el)S.sel.el.click();await fly(home.a,d0,700);S.prog=+p.slice(1);S.play=!!S.anim}
-     else if(p){const lb=findLb(p);if(lb){if(lb.on){S.prog=lb.on[0]+.55;S.play=false;if(S.anim)try{S.anim(S.prog,0)}catch(e){}}if(S.sel!==lb&&lb.el)lb.el.click();await fly(wpos(lb),d0*.6,1000)}}
+     else if(p){const lb=findLb(p);if(lb){if(lb.on||lb.sh){S.prog=(lb.sh?(lb.sh.length>1?lb.sh[1]:lb.sh[0]):lb.on[0])+.55;S.play=false;if(S.anim)try{S.anim(S.prog,0)}catch(e){}}if(S.sel!==lb&&lb.el)lb.el.click();await fly(wpos(lb),d0*.6,1000)}}
      else{if(S.sel&&S.sel.el)S.sel.el.click();info.hidden=true;await fly(home.a,d0,900)}}
     if(T0.stop)break;info.hidden=true;await say([kz,ru]);if(T0.stop)break;await new Promise(r=>setTimeout(r,300))}}catch(e){console.warn(e)}
   try{if(window.VOICE)VOICE.stop();speechSynthesis.cancel()}catch(e){}sub.remove();try{S.cam.clearViewOffset()}catch(e){}if(S.sel&&S.sel.el)S.sel.el.click();info.hidden=true;S.ctl.autoRotate=T0.rot;S.dirty=4;S.tour=null;if(onEnd)onEnd()}
