@@ -12,18 +12,18 @@ const I=(a,b)=>[a,b];const cl=x=>Math.max(0,Math.min(1,x));
 /* ---- PATH.les: материалға ошақтар (центр, радиус), түсі, күші, ісінуі ---- */
 const NM=10;
 function les(mesh,root){root.updateMatrixWorld(true);const inv=new T.Matrix4().copy(root.matrixWorld).invert();mesh.updateMatrixWorld(true);
- const U={uW:{value:new T.Matrix4().multiplyMatrices(inv,mesh.matrixWorld)},uM:{value:Array.from({length:NM},()=>new T.Vector4(0,0,0,0))},uC:{value:C(0xb01818)},uA:{value:0},uG:{value:new T.Vector3(1,1,1)},uF:{value:22},uI:{value:new T.Vector4(0,0,0,0)},uJ:{value:0},uV:{value:new T.Matrix4()},uT:{value:1}};
+ const U={uW:{value:new T.Matrix4().multiplyMatrices(inv,mesh.matrixWorld)},uM:{value:Array.from({length:NM},()=>new T.Vector4(0,0,0,0))},uC:{value:C(0xb01818)},uA:{value:0},uG:{value:new T.Vector3(1,1,1)},uF:{value:22},uI:{value:new T.Vector4(0,0,0,0)},uJ:{value:0},uV:{value:new T.Matrix4()},uT:{value:1},uK:{value:0}};
  const m=mesh.material;U.uV.value.copy(U.uW.value).invert();
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.vertexShader='uniform mat4 uW,uV;uniform vec4 uI;uniform float uJ;varying vec3 vLp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLp=(uW*vec4(position,1.)).xyz;if(uJ!=0.){vec3 dq=vLp-uI.xyz;transformed+=(uV*vec4(dq*uJ*(1.-smoothstep(uI.w*.3,uI.w,length(dq))),0.)).xyz;}');
-  s.fragmentShader=`uniform vec4 uM[${NM}];uniform vec3 uC,uG;uniform float uA,uF,uT;varying vec3 vLp;
+  s.fragmentShader=`uniform vec4 uM[${NM}];uniform vec3 uC,uG;uniform float uA,uF,uT,uK;varying vec3 vLp;
 float lh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float ln(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
- {float l0=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(l0)*vec3(1.12,.98,.90),diffuseColor.rgb,uT);}diffuseColor.rgb*=uG;if(uA>0.){float mk=0.;for(int i=0;i<${NM};i++){if(uM[i].w>0.){float d=distance(vLp,uM[i].xyz)+(ln(vLp*uF)-.5)*uM[i].w*.9;mk=max(mk,1.-smoothstep(uM[i].w*.55,uM[i].w,d));}}
+ {float l0=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(l0)*vec3(1.12,.98,.90),diffuseColor.rgb,uT);if(uK>0.){float w1=ln(vLp*26.+3.*ln(vLp*9.)),w2=ln(vLp*64.),w3=ln(vLp*11.);float nt=1.-smoothstep(.015,.10,abs(w1-.5));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.36,.27,.24),vec3(.22,.19,.18),w3)*(.55+1.5*l0),.88*uK);diffuseColor.rgb*=1.-uK*.80*max(nt*.75,smoothstep(.56,.72,w2)*(.4+.6*w3));}}diffuseColor.rgb*=uG;if(uA>0.){float mk=0.;for(int i=0;i<${NM};i++){if(uM[i].w>0.){float d=distance(vLp,uM[i].xyz)+(ln(vLp*uF)-.5)*uM[i].w*.9;mk=max(mk,1.-smoothstep(uM[i].w*.55,uM[i].w,d));}}
  float lm=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb,uC*(.55+.9*lm),mk*uA);}`)};
  m.customProgramCacheKey=()=>'les';m.needsUpdate=true;
- return {set(a,k,pts){U.uA.value=a;if(pts)pts.forEach((p,i)=>{if(i<NM)U.uM.value[i].set(p[0],p[1],p[2],p[3]*(k==null?1:k))})},col(h){U.uC.value.set(h)},gain(r,g,b){U.uG.value.set(r,g==null?r:g,b==null?r:b)},grain(f){U.uF.value=f},tone(f){U.uT.value=f},inflate(a,x,y,z,r){U.uJ.value=a;U.uI.value.set(x,y,z,r)}}}
+ return {set(a,k,pts){U.uA.value=a;if(pts)pts.forEach((p,i)=>{if(i<NM)U.uM.value[i].set(p[0],p[1],p[2],p[3]*(k==null?1:k))})},col(h){U.uC.value.set(h)},gain(r,g,b){U.uG.value.set(r,g==null?r:g,b==null?r:b)},grain(f){U.uF.value=f},tone(f){U.uT.value=f},soot(f){U.uK.value=f},inflate(a,x,y,z,r){U.uJ.value=a;U.uI.value.set(x,y,z,r)}}}
 
 /* ---- PATH.fl: қисық бойымен ағатын бөлшектер, бәрі бір InstancedMesh ---- */
 const rbcGeo=r=>{const p=[];const n=10,h=q=>.30*Math.sqrt(Math.max(0,1-q))*(.35+1.5*q-.9*q*q);for(let i=0;i<=n;i++){const t=i/n;p.push(new T.Vector2(Math.max(1e-4,t*r),h(t*t)*r))}for(let i=n-1;i>=0;i--){const t=i/n;p.push(new T.Vector2(Math.max(1e-4,t*r),-h(t*t)*r))}const g=new T.LatheGeometry(p,16);g.computeVertexNormals();return g};

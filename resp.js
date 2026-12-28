@@ -107,7 +107,7 @@ ORG.push({n:I('Құс (көгершін)','Птица (голубь)'),o:I('Өк
    a:(t,on)=>{const b=1+.15*Math.sin(t*2.4);sacs.forEach(s=>{s.scale.y=(s.userData.y=s.userData.y||s.scale.y)*b});wing.rotation.x=.25*Math.sin(t*2.4);air.set(t*.25,on,1)}}}});
 // 9 адам
 ORG.push({n:I('Адам (сүтқоректілер)','Человек (млекопитающие)'),o:I('Альвеолалы өкпе + көкет','Альвеолярные лёгкие + диафрагма'),
- d:I('Өкпеде ~700 млн альвеола – газ алмасу беті ~80–100 м². Тыныс алуды көкет пен қабырға аралық бұлшықеттер қамтамасыз етеді','В лёгких ~700 млн альвеол – поверхность газообмена ~80–100 м². Дыхание обеспечивают диафрагма и межрёберные мышцы'),
+ d:I('Өкпеде ~300–500 млн альвеола – газ алмасу беті ~80–100 м². Тыныс алуды көкет пен қабырға аралық бұлшықеттер қамтамасыз етеді','В лёгких ~300–500 млн альвеол – поверхность газообмена ~80–100 м². Дыхание обеспечивают диафрагма и межрёберные мышцы'),
  async b(g){const r=await REAL.load('lungs',{});if(r.G.pa)r.G.pa.visible=false;if(r.G.diaph)r.G.diaph.visible=false;['segR','segL'].forEach(k=>{if(r.G[k]){r.G[k].visible=true;const M=r.G[k].material;M.transparent=true;M.opacity=.6;M.depthWrite=false}});[['trachea',0xf1f5f9],['br',0xf1f5f9],['segR',0xf4a3b4],['segL',0xf4a3b4],['diaph',0xc46a5a]].forEach(([k,c])=>{if(r.G[k])r.G[k].material.color.set(c)});['segR','segL'].forEach(k=>{const m=r.G[k];if(m){m.material.transparent=true;m.material.opacity=.55;m.material.depthWrite=false}});r.group.traverse(x=>{x.userData.noViv=1});const bb=new T.Box3().setFromObject(r.group),c=bb.getCenter(V()),s=1.6/bb.getSize(V()).y;
   const w=new T.Group();w.add(r.group);r.group.position.sub(c);w.scale.setScalar(s);w.position.set(-.35,.05,0);g.add(w);
   const dia=new T.Mesh(new T.SphereGeometry(.55,32,12,0,Math.PI*2,0,Math.PI/2.4),op(0xc46a5a,.8,{ds:1}));dia.scale.set(1,.3,.75);dia.position.set(-.35,-.66,0);g.add(dia);
@@ -201,7 +201,7 @@ async function plant(g){NH.seed(61);const {C,rnd,noise,add}=NH,{limb,soil,G,quie
  const steps=[I('Жапырақ: газ алмасу лептесіктер арқылы жүреді. Тыныс алу күні-түні жүреді','Лист: газообмен идёт через устьица. Дыхание идёт днём и ночью'),I('Сабақ: ауа жасымықшалар арқылы қабықтың тірі жасушаларына жетеді','Стебель: воздух через чечевички доходит до живых клеток коры'),I('Тамыр: топырақ ауасынан оттегіні сіңіреді, көмірқышқыл газын бөледі','Корень: поглощает кислород из почвенного воздуха, выделяет углекислый газ')];
  return {lead:1,noViv:1,still:1,lit:.62,view:[.08,.08,1],focus:{p:V(0,0,0),d:innerWidth<700?9.4:7.6},steps,labels:labs,anim:(p,t)=>{const r=show(S,p);if(R.anim)R.anim(-1,t);f0.forEach(f=>f.set(t,1,.12));f1.forEach(f=>f.set(t,1,.10));f2.forEach(f=>f.set(t,1,.10));return r}}}
 
-const SP=3.6;
+window.RESP_ORG=ORG;const SP=3.6;
 async function resp(g,st){st=st||'';if(st==='plant')return plant(g);
  const idx=st==='inv'?[0,1,2,3]:st==='vert'?[4,5,6,7,8]:[0,1,2,3,4,5,6,7,8];
  const strip=new T.Group();g.add(strip);const items=[],labs=[];
@@ -217,7 +217,7 @@ async function resp(g,st){st=st||'';if(st==='plant')return plant(g);
  anim(0);
  return {lead:1,noViv:1,still:1,view:[.12,.18,1],focus:{p:V(0,.12,0),d:5.0},steps,anim,labels:labs}}
 Object.assign(window.MODELS,{resp:{n:['Тыныс алу мүшелерінің эволюциясы','Эволюция органов дыхания'],view:[.15,.2,1],
- about:['Бір 3D сахнада: амебадан адамға дейін тыныс алу мүшелерінің күрделенуі (салыстырмалы зоология). Нақты жануарлардың 3D сканерлері; әр қадамның ортасында «рентген» – ішкі мүше көрінеді. Модельдер: ffish.asia, Дарвин мұражайы, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)','В одной 3D-сцене: усложнение органов дыхания от амёбы до человека (сравнительная зоология). 3D-сканы реальных животных; в середине шага «рентген» показывает внутренний орган. Модели: ffish.asia, Дарвиновский музей, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)'],
+ about:['Амебадан адамға дейін тыныс алу мүшелерінің күрделенуі (салыстырмалы зоология). Нақты жануарлардың 3D сканерлері; дене ашылып, тыныс алу мүшесі орнында көрсетілген, қасында оның беті үлкейтілген. Модельдер: ffish.asia, Дарвин мұражайы, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)','Усложнение органов дыхания от амёбы до человека (сравнительная зоология). 3D-сканы реальных животных; тело вскрыто, орган дыхания показан на своём месте, рядом увеличена его поверхность. Модели: ffish.asia, Дарвиновский музей, emm, SDPM, V. Raghuraman (CC BY 4.0 / CC0)'],
  states:[{id:'inv',n:['Омыртқасыздар','Беспозвоночные'],d:['Амеба, гидра, жауын құрты, бунақденелі','Амёба, гидра, дождевой червь, насекомое'],v:1},
   {id:'vert',n:['Омыртқалылар','Позвоночные'],d:['Балық, бақа, кесіртке, құс, адам','Рыба, лягушка, ящерица, птица, человек'],v:1},
   {id:'plant',n:['Өсімдіктердің тыныс алуы','Дыхание растений'],d:['Лептесік, жасымықша, тамыр','Устьица, чечевички, корень'],v:1}],build:resp}});
