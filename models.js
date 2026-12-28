@@ -346,17 +346,19 @@ window.Viewer=function(host,lang){
    S.g.traverse(o=>{if(!o.isMesh||!o.visible)return;[].concat(o.material||[]).forEach(mt=>{if(!mt||keep.has(mt)||seen.has(mt))return;seen.add(mt);dim.push([mt,{op:mt.opacity,tr:mt.transparent,dw:mt.depthWrite}]);mt.transparent=true;mt.opacity=Math.min(mt.opacity,.28);mt.depthWrite=false;mt.needsUpdate=true})});S.dim=dim}
   const spr=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending}));spr.renderOrder=999;S.sc.add(spr);S.hlm={lb,spr}}
  function hlTick(t){if(!S.hlm)return;const {lb,spr}=S.hlm;if(lb.p.isObject3D)lb.p.getWorldPosition(spr.position);else{spr.position.copy(lb.p);S.g.localToWorld(spr.position)}const d=S.cam.position.distanceTo(spr.position);spr.scale.setScalar(d*.075*(1+.22*Math.sin(t*5)));S.dirty=Math.max(S.dirty,1)}
+ /* ескі сызбадағы ауру күйлері шынайы модельге бағытталады (сабақ, іздеу сілтемелері сол күйі қалады) */
+ const ALT={'kidney|stone':'kwork','kidney|pyelo':'kwork','heart|mi':'rheart','heart|ath':'rheart','brain|isch':'rbrain','brain|hem':'rbrain','lungs|pneu':'rlungs','lungs|smk':'rlungs','digestive|ulc':'rdigest','digestive|app':'rdigest','eye|myo':'reye','eye|hyp':'reye','eye|cat':'reye'};
  async function set(key,st){window.V3D.run(true);if(S.tour&&!S.tour.sw)stopTour();const tok=S.tok=(S.tok||0)+1;hlOff();if(S.g){pin(S.r);S.sc.remove(S.g);freeTree(S.g)}S.err=0;window.V3D.fail=0;const of=host.querySelector('.s-fail');if(of)of.remove();
-  lay.innerHTML='';info.hidden=true;cap._k='';S.sel=null;S.L=null;S.up=null;S.anim=null;S.steps=null;S.key=key;S.st=st||'';seed=7;const g=new T.Group();S.g=g;let res=null;
-  if(window.REAL&&REAL.has(key)){ld.hidden=false;try{res=await REAL.build(key,st,g)}catch(e){res=null;while(g.children.length)g.remove(g.children[0])}if(tok===S.tok)ld.hidden=true}
+  lay.innerHTML='';info.hidden=true;cap._k='';S.sel=null;S.L=null;S.up=null;S.anim=null;S.steps=null;S.key=key;S.st=st||'';seed=7;const g=new T.Group();S.g=g;let res=null;const ak=ALT[key+'|'+(st||'')],bk=ak&&MODELS[ak]?ak:key;
+  if(bk===key&&window.REAL&&REAL.has(key)){ld.hidden=false;try{res=await REAL.build(key,st,g)}catch(e){res=null;while(g.children.length)g.remove(g.children[0])}if(tok===S.tok)ld.hidden=true}
   if(tok!==S.tok){freeTree(g);return}
-  if(!res){const md=MODELS[key]||MODELS.cell_animal;res=md.build(g,st);if(res&&res.then){ld.hidden=false;try{res=await res}catch(e){console.warn(e);res={labels:[]}}if(tok!==S.tok){freeTree(g);return}ld.hidden=true}res.name=res.name||md.n;res.view=res.view||md.view}
+  if(!res){const md=MODELS[bk]||MODELS.cell_animal;res=md.build(g,st);if(res&&res.then){ld.hidden=false;try{res=await res}catch(e){console.warn(e);res={labels:[]}}if(tok!==S.tok){freeTree(g);return}ld.hidden=true}res.name=res.name||md.n;res.view=res.view||md.view}
   if(!res.lit&&window.R3D!=='real')res.lit=.66;if(res.lead==null&&LEADK.has(key))res.lead=1;
   S.anim=res.anim||null;S.steps=res.steps||null;S.prog=0;S.play=!!S.anim;
   S.sc.add(g);S.up=res.update;{const k=res.lit?(LITE?Math.min(1,res.lit*1.3):res.lit):1;LT.forEach(([l,i])=>l.intensity=i*k)}
   const isR=window.R3D==='real';S.r.toneMapping=isR?T.ACESFilmicToneMapping:T.NoToneMapping;
   if(isR){try{HR.apply(g)}catch(e){console.warn(e)}}
-  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(key))NAT(g,NATM.has(key),NATS.has(key));if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
+  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(bk))NAT(g,NATM.has(bk),NATS.has(bk));if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
   const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()).length();
   g.position.sub(c);g.traverse(o=>{if(o.material&&o.material.clippingPlanes&&o.userData.clipX!=null)o.material.clippingPlanes[0].constant=o.userData.clipX+g.position.x});
   const bx=bb.getSize(new T.Vector3());const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();S.moved=false;S.fw=res.fw;S.fwi=0;

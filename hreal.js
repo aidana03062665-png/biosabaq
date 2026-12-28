@@ -69,7 +69,7 @@ async function rdigest(g){const w=await glb(g,'g/h_digest.glb',{size:1});
  const labs=lab(w,[[I('Өңеш','Пищевод'),0,.3],[I('Бауыр','Печень'),-.06,.02],[I('Асқазан','Желудок'),.07,-.04],[I('Аш ішек','Тонкая кишка'),0,-.24],[I('Тоқ ішек','Толстая кишка'),.14,-.14],[I('Тік ішек','Прямая кишка'),0,-.42]]);
  return {lead:1,lit:.68,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,-.05,0),d:1.9},labels:labs}}
 
-async function rlungs(g){const w=await glb(g,'g/lungs.glb',{size:1});
+async function rlungs(g){const w=await glb(g,'g/lungs.glb',{size:1});w.traverse(o=>{if(o.isMesh)PATH.les(o,w).tone(.55)});
  const labs=lab(w,[[I('Кеңірдек','Трахея'),0,.34],[I('Бронхтар','Бронхи'),0,.12],[I('Оң өкпе (3 бөлік)','Правое лёгкое (3 доли)'),-.3,-.1],[I('Сол өкпе (2 бөлік)','Левое лёгкое (2 доли)'),.26,-.1]]);
  const t0=performance.now();
  return {lead:1,lit:.68,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2.1},labels:labs,anim:()=>{const t=(performance.now()-t0)/1000;if(w)w.scale.setScalar((w.userData.s0=w.userData.s0||w.scale.x)*(1+.025*Math.sin(t*1.4)))}}}
