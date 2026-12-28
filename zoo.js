@@ -8,7 +8,12 @@ const cyl=(g,a,b,r1,r2,c,o,seg)=>{const d=b.clone().sub(a);const m=add(g,new T.C
 const tube=(g,pts,r,c,o,seg,rs)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),seg||64,r,rs||10,false),PM(c,o));
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
-function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),fx=x-X,fy=y-Y,fz=z-Z,u=t=>t*t*(3-2*t);let r=0;for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)r+=hash(X+i,Y+j,Z+k)*(i?u(fx):1-u(fx))*(j?u(fy):1-u(fy))*(k?u(fz):1-u(fz));return r}
+/* тор ұяшығының 8 мәні кестеде сақталады: текстура салғанда көрші нүктелер бір ұяшыққа түседі, синусты қайта есептемейді */
+const NK=new Int32Array(8192*3).fill(0x7fffffff),NV=new Float64Array(8192*8);
+function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let a=x-X,b=y-Y,c=z-Z;a=a*a*(3-2*a);b=b*b*(3-2*b);c=c*c*(3-2*c);
+ const h=(Math.imul(X,73856093)^Math.imul(Y,19349663)^Math.imul(Z,83492791))&8191,k=h*3,v=h*8;
+ if(NK[k]!==X||NK[k+1]!==Y||NK[k+2]!==Z){NK[k]=X;NK[k+1]=Y;NK[k+2]=Z;for(let i=0;i<8;i++)NV[v+i]=hash(X+(i>>2),Y+(i>>1&1),Z+(i&1))}
+ const c1=1-c,b1=1-b;return ((NV[v]*c1+NV[v+1]*c)*b1+(NV[v+2]*c1+NV[v+3]*c)*b)*(1-a)+((NV[v+4]*c1+NV[v+5]*c)*b1+(NV[v+6]*c1+NV[v+7]*c)*b)*a}
 const R={s:7};const rnd=()=>(R.s=(R.s*16807)%2147483647)/2147483647;const seed=n=>{R.s=n};
 const L=(kz,ru,p,h,info,from,to)=>({t:[kz,ru],p,h:h?[].concat(h):[],info:info||null,from,to,ex:from!=null?1:0});
 const mix=(a,b,t)=>C(a).lerp(C(b),Math.max(0,Math.min(1,t)));
