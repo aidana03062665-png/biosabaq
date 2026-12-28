@@ -4,7 +4,7 @@ const {T,V,PM,sph,cyl,tube}=NH;
 const L=(kz,ru,p,h,info,side,on)=>({t:[kz,ru],p,h:h?[].concat(h):[],info:info||null,side,on});
 const I=(kz,ru)=>[kz,ru];
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-const O2=0x38bdf8,CO2=0x9ca3af,AIR=0xe0f2fe;
+const O2=0x8fb8cc,CO2=0x9ca3af,AIR=0xe0f2fe;
 const op=(c,o,ex)=>PM(c,Object.assign({op:o,r:.4},ex||{}));
 const ell=(g,c,p,s,o)=>{const m=sph(g,1,c,p,null,o);m.scale.set(s[0],s[1],s[2]);return m};
 function gas(g,from,to,n,c,r,bend){const pts=[from,from.clone().lerp(to,.5).add(bend||V(0,0,0)),to];return NH2.flow(g,pts,n||5,c,r||.035)}
@@ -34,7 +34,7 @@ ORG.push({n:I('Гидра (ішекқуыстылар)','Гидра (кишеч�
 ORG.push({n:I('Жауын құрты (буылтық құрттар)','Дождевой червь (кольчатые черви)'),o:I('Ылғалды тері + қылтамырлар','Влажная кожа + капилляры'),
  d:I('Оттегі шырышпен ылғалданған тері арқылы терінің астындағы қылтамырларға өтеді; қан оны бүкіл денеге таратады','Кислород проходит через увлажнённую слизью кожу в подкожные капилляры; кровь разносит его по телу'),
  b(g){const cu=new T.CatmullRomCurve3([V(-1.35,.05,-.1),V(-.9,.12,.12),V(-.4,0,.15),V(.1,-.05,-.05),V(.6,.05,-.15),V(1.05,.0,.05),V(1.35,-.06,.15)]);
-  const TS=360,RS=28,geo=new T.TubeGeometry(cu,TS,.12,RS,false),P=geo.attributes.position,N=geo.attributes.normal,col=new Float32Array(P.count*3);
+  const TS=360,RS=28,geo=new (T.TubeGeometry.raw||T.TubeGeometry)(cu,TS,.12,RS,false),P=geo.attributes.position,N=geo.attributes.normal,col=new Float32Array(P.count*3);
   for(let i=0;i<=TS;i++){const u=i/TS,c=cu.getPoint(u),taper=Math.min(1,u/.06,(1-u)/.12)*.85+.15,ring=1-.1*Math.pow(Math.abs(Math.sin(u*Math.PI*105)),6),cl=u>.22&&u<.32?1.16:1,k=taper*ring*cl*(u<.5?1.05:.92);
    for(let j=0;j<=RS;j++){const v=i*(RS+1)+j;const p=V(P.getX(v),P.getY(v),P.getZ(v)).sub(c).multiplyScalar(k).add(c);P.setXYZ(v,p.x,p.y,p.z);
     const up=N.getY(v),base=cl>1?[.86,.55,.5]:[.72,.38,.36],dk=.78+.22*ring+(up>.55?-.12:0)+(Math.random()-.5)*.04;col.set([base[0]*dk,base[1]*dk*(up>.55?.85:1),base[2]*dk],v*3)}}
@@ -121,7 +121,7 @@ ORG.push({n:I('Адам (сүтқоректілер)','Человек (млек�
 
 /* ---------- шынайы модельдер (g/*.glb, Objaverse/Sketchfab, CC-BY/CC0 – g/CREDITS.md) ---------- */
 function real(q,url,len,dx,dy){return new Promise(res=>{GLBLOAD(url).then(gl=>{if(!gl){res(null);return}const s=gl.scene,w=new T.Group();w.add(s);const mats=[];
- s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material.vertexTangents=false;m.userData.noViv=1;m.userData.noHR=1;mats.push(m.material)}});
+ s.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();m.material=m.material.clone();['map','emissiveMap'].forEach(k=>{const tx=m.material[k];if(tx){tx.encoding=T.LinearEncoding;tx.needsUpdate=true}});if(m.geometry.attributes.tangent)m.geometry.deleteAttribute('tangent');m.material.vertexTangents=false;m.userData.noViv=1;m.userData.noHR=1;if(/lungs/.test(url)){m.material.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.4,.4,.2));diffuseColor.rgb=mix(vec3(l)*vec3(1.25,.98,.92),diffuseColor.rgb,.42)*1.05;}')};m.material.customProgramCacheKey=()=>'lungnat'}if(/dove/.test(url))m.material.color.setRGB(.72,.72,.70);mats.push(m.material)}});
  const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=len/Math.max(sz.x,sz.y,sz.z);w.scale.setScalar(k);w.position.copy(c).multiplyScalar(-k).add(V(dx||0,dy||0,0));q.add(w);
  w.userData.fade=o=>mats.forEach(M=>{const tr=o<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=o;M.depthWrite=o>.6});res(w)}).catch(()=>res(null))})}
 const show=(arr,o)=>arr.forEach(m=>{m.visible=o>.02;if(m.material){m.material.transparent=true;m.material.opacity=o}});
@@ -176,43 +176,41 @@ ORG[8].b=async function(g){const w=await real(g,'g/lungs.glb',2.2,-.45,0);
   a:(t,on)=>{const b=Math.sin(t*1.6);if(w)w.scale.setScalar((w.userData.s0=w.userData.s0||w.scale.x)*(1+.03*b));dia.position.y=-1.0-.05*b;alv.forEach(m=>m.scale.setScalar(1+.12*b));fl.forEach(f=>f.set(t*.3,on,1))}}};
 
 /* ---------- өсімдік ---------- */
-function plant(g){const labs=[],fl=[];
- // жапырақ көлденең кесіндісі + лептесік
- const lf=new T.Group();lf.position.set(-2.2,0,0);g.add(lf);
- const up=new T.Mesh(new T.BoxGeometry(2,.12,1),PM(0x6fae5c,{op:.85}));up.position.y=.5;lf.add(up);const lo=new T.Mesh(new T.BoxGeometry(2,.12,1),PM(0x7fb86c,{op:.75}));lo.position.y=-.5;lf.add(lo);
- for(let i=0;i<7;i++){const c=new T.Mesh(new T.CylinderGeometry(.09,.09,.45,12),PM(0x3d8b3a));c.position.set(-.8+i*.27,.25,0);lf.add(c)}
- for(let i=0;i<9;i++)sph(lf,.13,0x9bd389,V(-.85+i*.21,-.15+(i%2)*.12,(i%3-1)*.2),null,{op:.9});
- const gc1=ell(lf,0x2f7d32,V(-.09,-.58,0),[.08,.05,.22]),gc2=ell(lf,0x2f7d32,V(.09,-.58,0),[.08,.05,.22]);lo.scale.x=1;
- fl.push(gas(lf,V(0,-1.4,0),V(0,-.3,0),4,0x9ca3af,.035),gas(lf,V(.15,-.3,0),V(.6,-1.4,.2),4,O2,.035));
- labs.push(L('Лептесік (устьице)','Устьице',V(0,-.6,.15),[gc1,gc2],I('Екі устьице жасушасының арасындағы саңылау: газ алмасу және су буын шығару.','Щель между двумя замыкающими клетками: газообмен и испарение воды.'),-1),
-  L('Жасушааралық кеңістік','Межклетники',V(-.4,-.1,.3),[],I('Ауа жасушалардың арасымен барлық жасушаға жетеді.','По межклетникам воздух доходит до всех клеток.'),-1));
- // сабақ + жасымықша
- const st=new T.Group();st.position.set(.4,0,0);g.add(st);const stem=cyl(st,V(0,-1.2,0),V(0,1.2,0),.32,.28,0x8b6b4a);
- const len=[];for(let i=0;i<5;i++){const a=i*1.1,y=-.8+i*.4;len.push(ell(st,0xd6c3a5,V(Math.cos(a)*.31,y,Math.sin(a)*.31+.02),[.06,.03,.05]))}
- fl.push(gas(st,V(0,-.4,.9),V(0,-.4,.33),3,O2,.03));
- labs.push(L('Жасымықша (чечевичка)','Чечевичка',len[2].position.clone().add(st.position),len,I('Сабақ қабығындағы ұсақ саңылаулар: қабық астындағы тірі жасушалар тыныс алады.','Мелкие отверстия в коре стебля: через них дышат живые клетки под корой.'),1));
- // тамыр
- const rt=new T.Group();rt.position.set(2.4,0,0);g.add(rt);const root=tube(rt,[V(0,1.1,0),V(.05,.3,0),V(-.05,-.5,0),V(0,-1.2,0)],.11,0xe8d7b0,{},24);
- for(let i=0;i<16;i++){const y=-.2-i*.055,a=i*2.1;cyl(rt,V(0,y,0),V(Math.cos(a)*.35,y-.05,Math.sin(a)*.35),.012,.006,0xf5ecd2)}
- for(let i=0;i<14;i++)sph(rt,.06,0xbfa178,V(Math.cos(i)*.9,-.3-((i*.37)%1.1),Math.sin(i*1.7)*.5),null,{op:.6});
- fl.push(gas(rt,V(.9,-.6,.2),V(.08,-.6,0),3,O2,.03));
- labs.push(L('Тамыр түктері','Корневые волоски',V(2.7,-.6,.2),[root],I('Тамыр топырақтағы ауадан оттегіні сіңіреді. Топырақты қопсыту – тамырдың тыныс алуына жағдай жасау.','Корень поглощает кислород из почвенного воздуха. Рыхление почвы улучшает дыхание корней.'),1));
- NH2.txt(lf,I('Жапырақ','Лист'),V(0,1.25,0),.26,{bg:'#0b2a3aee',bc:'#7cc46a',c:'#fff'});NH2.txt(st,I('Сабақ','Стебель'),V(0,1.55,0),.26,{bg:'#0b2a3aee',bc:'#8b6b4a',c:'#fff'});NH2.txt(rt,I('Тамыр','Корень'),V(0,1.45,0),.26,{bg:'#0b2a3aee',bc:'#e8d7b0',c:'#fff'});
- const steps=[I('Жапырақ: газ алмасу лептесіктер арқылы жүреді','Лист: газообмен идёт через устьица'),I('Сабақ: жасымықшалар арқылы','Стебель: через чечевички'),I('Тамыр: топырақ ауасынан оттегіні сіңіреді','Корень: поглощает кислород из почвенного воздуха')];
- const parts=[lf,st,rt];
- return {lead:1,noViv:1,still:1,view:[0,.15,1],focus:{p:V(0,.15,0),d:7.5},steps,labels:labs,anim:p=>{const t=performance.now()/1000,k=Math.min(2,Math.floor(p));
-  gc1.position.x=-.09-.035*(.5+.5*Math.sin(t*1.5));gc2.position.x=.09+.035*(.5+.5*Math.sin(t*1.5));parts.forEach((q,i)=>q.scale.setScalar(i===k?1.08:.92));fl.forEach((f,i)=>f.set(t*.35,true,1))}}}
+/* 3 қадам: жапырақ қимасы (leaf3.js), жасымықша қимасы, топырақтағы тамыр – әрқайсысы бүкіл сахнада */
+async function plant(g){NH.seed(61);const {C,rnd,noise,add}=NH,{limb,soil,G,quiet,at,stg,show}=BOT3,{inst,lump,se}=BIO,{fl,ball}=PATH;const w=G(g),S=stg(w,3),labs=[],H=(a,b)=>C(a).lerp(C(b),rnd());
+ const X=(k,z,r,p,h,info,sd)=>labs.push(Object.assign(L(z,r,p,h,info,sd),at(k)));
+ /* жапырақ */const lf=G(S[0]);const R=await MODELS.leaf.build(lf,'');const cn=(R.focus&&R.focus.p||V()).clone(),kk=4.9/((R.focus&&R.focus.d)||7.5);lf.scale.setScalar(kk*1.3);lf.position.copy(cn).multiplyScalar(-kk*1.3);
+ R.labels.filter(e=>/Лептесік|Устьиц|Жасушааралық|Эпидермис|Борпылдақ|Бағаналы/i.test(e.t.join())).slice(0,5).forEach(e=>{const a=new T.Object3D();if(e.p.isObject3D)e.p.add(a);else{a.position.copy(e.p);lf.add(a)}labs.push(Object.assign({},e,{p:a},at(0)))});
+ const sp=R.labels.filter(e=>/Устьиц/.test(e.t.join()))[0],sq=sp?(sp.p.isObject3D?sp.p.position:sp.p):V(-1.6,-.98,1),f0=[fl(lf,[V(sq.x-.5,-2.5,sq.z+.2),V(sq.x-.1,-1.5,sq.z+.1),V(sq.x,-.95,sq.z),V(sq.x+.3,-.4,sq.z+.05),V(sq.x+1.0,-.2,sq.z+.05)],12,ball(.05),O2,{ei:.3,jit:.05}),fl(lf,[V(sq.x-.7,-.3,sq.z+.05),V(sq.x-.05,-.6,sq.z),V(sq.x+.05,-1.1,sq.z),V(sq.x+.4,-1.7,sq.z+.1),V(sq.x+.9,-2.5,sq.z+.2)],10,ball(.046),CO2,{ei:.3,jit:.05})];
+ /* сабақ: жасымықша */const b=S[1],cork=[],cx=[],cam=[],loose=[],wood=[];const top=x=>.62+.42*Math.exp(-x*x*1.5)+.06*(noise(x*4,1,2)-.5);
+ const cell=(A,x,y,z,sx,sy,c)=>A.push([V(x,y,z),[sx,sy,.16],[0,0,(rnd()-.5)*.12],c]);
+ for(let x=-3.3;x<=3.31;x+=.27)for(let k=0;k<6;k++){const y=top(x)-.09-k*.135;if(Math.abs(x)<.62+.05*k&&k<6)continue;cell(cork,x+(k%2)*.13,y,0,.135,.066)}
+ for(let i=0;i<150;i++){const u=rnd(),y=-.35+u*1.42,x=(rnd()*2-1)*(.72-.18*u);if(y>top(x)+.04)continue;if(loose.some(e=>Math.hypot(e[0].x-x,e[0].y-y)<.19))continue;loose.push([V(x,y,(rnd()-.5)*.25),.095+.02*rnd()])}
+ for(let x=-3.3;x<=3.31;x+=.30)for(let k=0;k<2;k++)cell(cam,x,-.33-.10*k-(Math.abs(x)<.8?.12*(1-Math.abs(x)/.8):0),0,.145,.045);
+ for(let k=0;k<4;k++)for(let x=-3.3;x<=3.31;x+=.36){const r=.15+.04*rnd();cx.push([V(x+(k%2)*.18+(rnd()-.5)*.06,-.66-k*.30,(rnd()-.5)*.12),[r,r*.92,r]])}
+ for(let x=-3.3;x<=3.31;x+=.2)for(let k=0;k<3;k++)wood.push([V(x+(k%2)*.1,-1.86-k*.2,0),[.095,.095,.3]]);
+ const mk=(A,c,o)=>inst(b,se(.62,16,12),PM(c,Object.assign({r:.6,cc:.15},o||{})),A);const ck=mk(cork,0x5c4433),lo=quiet(inst(b,ball(1),PM(0x8a6f52,{r:.6,cc:.15}),loose)),cm=mk(cam,0x6f7d4c),pr=mk(cx,0x66803f,{op:.92}),wd=mk(wood,0x7a6446);
+ quiet(add(b,new T.BoxGeometry(6.9,3.0,.1),PM(0x2c241a,{r:.95}),V(0,-.95,-.16)));{const n=[];cx.forEach(e=>n.push([e[0].clone().add(V(.05,.02,.17)),.035]));inst(b,ball(1),PM(0x43324f,{r:.5}),n)}
+ const ga=(q,A,n,c,r)=>fl(q,A,n,ball(r),c,{ei:.3,jit:.05});const f1=[ga(b,[V(-.5,2.3,.4),V(-.25,1.4,.3),V(-.15,.5,.25),V(-.4,-.3,.25),V(-1.3,-.75,.25)],12,O2,.045),ga(b,[V(-.3,2.3,.4),V(.0,1.3,.3),V(.05,.4,.25),V(.3,-.4,.25),V(1.3,-.95,.25)],12,O2,.045),ga(b,[V(1.0,-1.2,.25),V(.35,-.5,.25),V(.25,.4,.3),V(.35,1.4,.3),V(.9,2.3,.4)],10,CO2,.042)];
+ /* тамыр */const q=S[2],SL=soil(q,[-3.4,3.4,-1.3,-.35],{y:1.25,bot:-2.3,st:46});const rc=v=>C(0x8f7e5c).lerp(C(0xb3a27c),noise(v.x*6,v.y*3,v.z*6)).multiplyScalar(.85+.3*noise(v.x*22,v.y*10,v.z*22));const rt=limb(q,[V(.05,2.2,-.05),V(0,1.2,0),V(.08,.2,.05),V(-.04,-.8,.08),V(.02,-1.95,.10)],u=>.21-.12*u,rc,{n:70});const hr=[];for(let i=0;i<54;i++){const y=.55-rnd()*2.0,s=i%2?1:-1,l=.35+.45*rnd(),x0=.03;hr.push(limb(q,[V(x0,y,.1),V(x0+s*l*.55,y+(rnd()-.5)*.12,.14+.1*rnd()),V(x0+s*l,y-.05+(rnd()-.5)*.22,.12+.12*rnd())],u=>.017*(1-.4*u),0xb9ab88,{n:10}))}
+ [[.9,1],[.6,-1],[.75,-1]].forEach((e,i)=>limb(q,[V(.03,e[0]-i*.1,.02),V(e[1]*.7,e[0]-.35-i*.2,.0),V(e[1]*1.6,e[0]-.75-i*.45,-.05)],u=>.075*(1-.75*u),rc,{n:30}));
+ const po=[];for(let i=0;i<70;i++){const x=(rnd()*2-1)*3.1,y=.95-rnd()*2.9;if(Math.abs(x)<.35)continue;po.push([V(x,y,-.33),[.07+.09*rnd(),.05+.05*rnd(),.03],[0,0,rnd()*3]])}inst(q,lump(new T.SphereGeometry(1,14,10),.3,3),PM(0x15100b,{r:1}),po);
+ const f2=[ga(q,[V(-2.6,2.3,.1),V(-2.2,1.0,-.1),V(-1.5,.1,-.15),V(-.6,-.35,.1),V(-.05,-.4,.15)],12,O2,.045),ga(q,[V(2.4,2.3,.1),V(2.1,.9,-.1),V(1.4,-.3,-.15),V(.6,-.85,.1),V(.05,-.9,.15)],12,O2,.045),ga(q,[V(.05,-.1,.2),V(.8,.2,.1),V(1.2,1.2,.0),V(1.5,2.3,.1)],9,CO2,.042)];
+ X(1,'Жасымықша (чечевичка)','Чечевичка',V(.15,.72,.3),[lo],I('Қабықтағы борпылдақ жасушалар толтырған саңылау: ауа олардың арасымен өтеді.','Отверстие в коре, заполненное рыхлыми клетками: воздух проходит между ними.'),1);X(1,'Тоз (өлі жасушалар)','Пробка (мёртвые клетки)',V(-2.3,.45,.2),[ck],I('Су мен ауа өткізбейді.','Не пропускает воду и воздух.'),-1);X(1,'Қабықтың тірі жасушалары','Живые клетки коры',V(2.1,-.95,.2),[pr],I('Тыныс алу үшін оттегіні тұтынады.','Потребляют кислород для дыхания.'),1);X(1,'Тоз камбийі','Пробковый камбий',V(-2.1,-.38,.2),[cm],null,-1);X(1,'Сүрек','Древесина',V(1.6,-2.05,.3),[wd],null,1);
+ X(2,'Тамыр түктері','Корневые волоски',V(.62,-.25,.2),hr,I('Тамыр топырақтағы ауадан оттегіні сіңіреді. Топырақты қопсыту – тамырдың тыныс алуына жағдай жасау.','Корень поглощает кислород из почвенного воздуха. Рыхление почвы улучшает дыхание корней.'),1);X(2,'Топырақтағы ауа қуыстары','Воздушные поры почвы',V(-1.9,-.6,-.2),[],I('Су басқан топырақта ауа қалмайды, тамыр тұншығады.','В залитой водой почве воздуха нет, и корни задыхаются.'),-1);X(2,'Тамыр','Корень',V(.1,.75,.25),[rt],null,1);
+ const steps=[I('Жапырақ: газ алмасу лептесіктер арқылы жүреді. Тыныс алу күні-түні жүреді','Лист: газообмен идёт через устьица. Дыхание идёт днём и ночью'),I('Сабақ: ауа жасымықшалар арқылы қабықтың тірі жасушаларына жетеді','Стебель: воздух через чечевички доходит до живых клеток коры'),I('Тамыр: топырақ ауасынан оттегіні сіңіреді, көмірқышқыл газын бөледі','Корень: поглощает кислород из почвенного воздуха, выделяет углекислый газ')];
+ return {lead:1,noViv:1,still:1,lit:.62,view:[.08,.08,1],focus:{p:V(0,0,0),d:innerWidth<700?9.4:7.6},steps,labels:labs,anim:(p,t)=>{const r=show(S,p);if(R.anim)R.anim(-1,t);f0.forEach(f=>f.set(t,1,.12));f1.forEach(f=>f.set(t,1,.10));f2.forEach(f=>f.set(t,1,.10));return r}}}
 
 const SP=3.6;
 async function resp(g,st){st=st||'';if(st==='plant')return plant(g);
  const idx=st==='inv'?[0,1,2,3]:st==='vert'?[4,5,6,7,8]:[0,1,2,3,4,5,6,7,8];
  const strip=new T.Group();g.add(strip);const items=[],labs=[];
  for(let n=0;n<idx.length;n++){const O=ORG[idx[n]],q=new T.Group();q.position.x=n*SP;strip.add(q);const res=await O.b(q);items.push({q,res,O});
-  const ttl=NH2.txt(q,O.n,V(0,1.4,0),.24,{bg:'#0b2a3aee',bc:'#38bdf8',c:'#fff'});const sub=NH2.txt(q,O.o,V(0,1.12,0),.19,{bg:'#0e7490dd',c:'#fff'});
-  const num=NH2.txt(q,String(idx[n]+1),V(0,-1.45,0),.34,{bg:'#38bdf8',c:'#06283d'});
+  const ttl=NH2.txt(q,O.n,V(0,1.4,0),.24,{bg:'#26382fee',bc:'#8fb09a',c:'#fff'});const sub=NH2.txt(q,O.o,V(0,1.12,0),.19,{bg:'#3f5a4cdd',c:'#fff'});
+  const num=NH2.txt(q,String(idx[n]+1),V(0,-1.45,0),.34,{bg:'#9db5a6',c:'#1d2c24'});
   res.l.forEach((l,j)=>{const a=new T.Object3D();a.position.copy(l[1]);q.add(a);labs.push(L(l[0][0],l[0][1],a,l[2]?[].concat(l[2]).filter(x=>x&&x.isObject3D):[],null,j%2?1:-1,[n-.03,n+.74]))})}
  /* эволюция сызығы */
- const line=cyl(strip,V(-.5,-1.45,0),V((idx.length-1)*SP+.5,-1.45,0),.02,.02,0x38bdf8,{op:.6});
+ const line=cyl(strip,V(-.5,-1.45,0),V((idx.length-1)*SP+.5,-1.45,0),.02,.02,0x9db5a6,{op:.5});
  const steps=items.map(it=>I(it.O.n[0]+' – '+it.O.o[0].toLowerCase()+'. '+it.O.d[0],it.O.n[1]+' – '+it.O.o[1].toLowerCase()+'. '+it.O.d[1]));
  const anim=p=>{const t=performance.now()/1000;const k=Math.min(items.length-1,Math.max(0,p-.0));const f=k-Math.floor(k);const pos=Math.floor(k)+sm(.75,1,f);strip.position.x=-pos*SP;
   items.forEach((it,i)=>{const d=Math.abs(i-pos),on=d<.6;it.q.scale.setScalar(1-.35*Math.min(1,d));it.q.visible=d<1.6;it.res.a(t,on,i===Math.floor(k)?f:0)})};
