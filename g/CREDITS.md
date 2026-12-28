@@ -108,3 +108,4 @@
 - `p_mem.glb`, `p_gexp.glb`: мембрана нәруыздары, рибосома, РНҚ- және ДНҚ-полимераза, геликаза – Protein Data Bank (CC0): 7E1Z, 7E20, 6RV2, 7SLA, 4NEF, 7DW9, 6Y0G, 5IYB, 6XTX, 6TNY; беті `tools/surf3.py`
 - `p_dig.glb`: ас қорыту ферменттері, инсулин рецепторы, GLUT4 – Protein Data Bank (CC0): 1SMD, 1PSN, 1TRN, 1LPB, 6SOF, 1IRK, 7WSM; беті `tools/surf2.py` арқылы есептелген
 - `p_vir.glb`: АПФ2 рецепторы, ДНҚ-лигаза I, EcoRI рестриктазасы, коронавирустың РНҚ-полимеразасы – Protein Data Bank (CC0): 6M17, 1X9N, 1ERI, 6YYT; беті `tools/surf4.py`
+- `p_cas.glb`: Cas9 нәруызы бағыттаушы РНҚ-мен (PDB 5F9R), `tools/surf5.py`.
