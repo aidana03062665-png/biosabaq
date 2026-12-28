@@ -5,7 +5,7 @@
 const {T,V,C,PM,add,sm,rnd,seed,noise}=NH;const {L,I,out,meshes}=ZR;const {limb,at,G,quiet,stg,show}=BOT3;const {fl,ball}=PATH;
 const NR=()=>innerWidth<700,TAU=Math.PI*2,cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>C(a).lerp(C(b),k),UP=V(0,1,0);
 const X=(i,kz,ru,p,sd,inf,h,o)=>Object.assign(L(kz,ru,p,(h||[]).filter(Boolean),inf||null,sd),at(i),o||{});
-const tx=(S,s,p,h)=>NH2.txt(S,s,p,(h||.22)*(NR()?1.45:1),{bg:'#0007'});
+const tx=(S,s,p,h)=>NH2.txt(S,s,p,(h||.22)*(NR()?2:1),{bg:'#0007'});
 const setT=(S,p,h)=>{let cur='',m=null;return (kz,ru)=>{const k=kz+ru;if(k===cur)return;cur=k;if(m){S.remove(m);if(m.material&&m.material.map)m.material.map.dispose()}m=tx(S,I(kz,ru),p,h)}};
 const seg=(m,a,b,r)=>{const d=b.clone().sub(a),l=d.length()||1e-4;m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(UP,d.multiplyScalar(1/l));m.scale.set(r||1,l,r||1)};
 /* қауырсын текстурасы: c1 түбі, c2 ұшы, band – көлденең жолақ [басы, аяғы, түсі] */
