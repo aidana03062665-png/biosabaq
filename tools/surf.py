@@ -9,7 +9,7 @@ from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 import fast_simplification as fs
-D = sys.argv[1]; HY = set('ALA VAL LEU ILE MET PHE TRP GLY CYS TYR SER THR'.split())
+D = sys.argv[1] if len(sys.argv) > 1 else "."; HY = set('ALA VAL LEU ILE MET PHE TRP GLY CYS TYR SER THR'.split())
 def load(i):
     d = MMCIF2Dict(gzip.open(f'{D}/{i}.cif.gz', 'rt')); C = {}; seen = set(); a = '_atom_site.'
     for at, ch, res, seq, x, y, z in zip(d[a + 'label_atom_id'], d[a + 'auth_asym_id'], d[a + 'label_comp_id'], d[a + 'auth_seq_id'], d[a + 'Cartn_x'], d[a + 'Cartn_y'], d[a + 'Cartn_z']):

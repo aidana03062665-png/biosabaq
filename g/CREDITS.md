@@ -105,3 +105,4 @@
 - `p_gen.glb`, `gen7d.js` – computed with `tools/surf.py` from Protein Data Bank entries (CC0): 1AOI (nucleosome), 1TAQ, 2J1N (OmpC porin), 1IGT, 2E2I (RNA polymerase II).
 - `mat6.js` Kazakhstan outline – Natural Earth via the npm package `world-atlas` 2.0.2 (map data: public domain; package: ISC).
 - `em_mito.webp`, `em_golgi.webp`, `em_er.webp` – transmission electron micrographs (mammalian lung mitochondria, human leukocyte Golgi apparatus, lung Clara cell), Louisa Howard, Chuck Daghlian, Dartmouth College Electron Microscope Facility, public domain; cropped.
+- `p_dig.glb`: ас қорыту ферменттері, инсулин рецепторы, GLUT4 – Protein Data Bank (CC0): 1SMD, 1PSN, 1TRN, 1LPB, 6SOF, 1IRK, 7WSM; беті `tools/surf2.py` арқылы есептелген
