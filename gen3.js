@@ -33,11 +33,11 @@ const ROD=(w,l,r,c,band,x)=>{const n=quiet(add(w,taper([V(x*.15,l,0),V(x*.75,l*.
 const chrX=(par,k,c,band)=>{const q=G(par);q.scale.setScalar(k);const L1=[-1,1].map(s=>ROD(q,.5,.13,c,0,s*.3));if(band!=null)[-1,1].forEach(s=>quiet(add(q,new T.TorusGeometry(.125,.035,8,20),PM(band,{r:.35,cc:.5}),V(s*.17,-.42,0),null,[Math.PI/2,s*.25,0])));q.rotation.z=.12;return q};
 const chrY=(par,k)=>{const q=G(par);q.scale.setScalar(k);[-1,1].forEach(s=>{quiet(add(q,taper([V(s*.08,.22,0),V(s*.09,.1,0),V(0,0,0),V(s*.14,-.18,0),V(s*.12,-.42,0)],u=>.11*Math.min(1,Math.pow(Math.sin(Math.PI*Math.min(1,.06+u*.9)),.4)),30,12),PM(0x5f7f9c,{r:.45,cc:.4})))});q.rotation.z=-.1;return q};
 /* жасуша (гамета не зигота) */
-const bag=(par,r,c,o)=>{const m=quiet(add(par,lump(new T.SphereGeometry(r,40,30),r*.05,2/r),cell(c,o||.3)));m.renderOrder=6;return m};
+const bag=(par,r,c,o)=>{const m=quiet(add(par,lump(new T.SphereGeometry(r,40,30),r*.05,2/r),cell(c,o||.3)));CELLMAT.cell(m);return m};
 const alC=ch=>({A:0xd9b04a,a:0x86a05a,B:0x9a6b48,b:0xc9b79a})[ch];
 /* гамета: жартылай мөлдір жасуша, ішінде аллелі бар хромосома */
 function gam(par,s,r,kind,el){const q=G(par);
- if(kind==='sex'||kind==='hem'){const y=s[0]==='Y';if(el==='sperm'){const m=quiet(add(q,sph,cell(0xb9c4c9,.45),V(0,0,0),[r*.72,r*.95,r*.6]));m.renderOrder=6;const ps=V(0,-r*.9,0);const tl=quiet(add(q,taper([ps,V(r*.2,-r*1.5,0),V(-r*.2,-r*2.1,0),V(r*.12,-r*2.7,0)],u=>r*.12*(1-.85*u),30,8),PM(0xb9c4c9,{r:.4})));q.userData.tail=tl}else bag(q,r,0xd8b9a8,.35);
+ if(kind==='sex'||kind==='hem'){const y=s[0]==='Y';if(el==='sperm'){const m=quiet(add(q,sph,cell(0xb9c4c9,.45),V(0,0,0),[r*.72,r*.95,r*.6]));CELLMAT.cell(m);const ps=V(0,-r*.9,0);const tl=quiet(add(q,taper([ps,V(r*.2,-r*1.5,0),V(-r*.2,-r*2.1,0),V(r*.12,-r*2.7,0)],u=>r*.12*(1-.85*u),30,8),PM(0xb9c4c9,{r:.4})));q.userData.tail=tl}else bag(q,r,0xd8b9a8,.35);
   const h=y?chrY(q,r*.85):chrX(q,r*.85,s.includes('^h')?0xa87f8a:0xb06a7c,s.includes('^h')?0x7d1f28:s.includes('^H')?0xe0cfa0:null);h.position.y=r*.1;return q}
  bag(q,r,kind==='abo'?0xc9a79c:0xb9c2a4,.32);const al=kind==='abo'?[s]:s.split('');al.forEach((ch,i)=>{const x=(i-(al.length-1)/2)*r*.62,h=G(q,x,0,0);const c0=kind==='abo'?(ch.includes('A')?0xc8993f:ch.includes('B')?0x55799a:0x9a948c):alC(ch);quiet(add(h,taper([V(.03*r,r*.52,0),V(-.06*r,r*.2,0),V(0,-.1*r,0),V(.08*r,-r*.55,0)],u=>r*.12,20,10),PM(0x8d86a0,{r:.45,cc:.3})));quiet(add(h,new T.CylinderGeometry(r*.145,r*.145,r*.24,18),PM(c0,{r:.35,cc:.5}),V(-.05*r,r*.18,0)))});return q}
 /* эритроцит: бетінде A (сары) және B (көк) антигендері */
