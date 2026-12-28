@@ -12,18 +12,18 @@ const I=(a,b)=>[a,b];const cl=x=>Math.max(0,Math.min(1,x));
 /* ---- PATH.les: материалға ошақтар (центр, радиус), түсі, күші, ісінуі ---- */
 const NM=10;
 function les(mesh,root){root.updateMatrixWorld(true);const inv=new T.Matrix4().copy(root.matrixWorld).invert();mesh.updateMatrixWorld(true);
- const U={uW:{value:new T.Matrix4().multiplyMatrices(inv,mesh.matrixWorld)},uM:{value:Array.from({length:NM},()=>new T.Vector4(0,0,0,0))},uC:{value:C(0xb01818)},uA:{value:0},uG:{value:new T.Vector3(1,1,1)},uF:{value:22},uI:{value:new T.Vector4(0,0,0,0)},uJ:{value:0},uV:{value:new T.Matrix4()}};
+ const U={uW:{value:new T.Matrix4().multiplyMatrices(inv,mesh.matrixWorld)},uM:{value:Array.from({length:NM},()=>new T.Vector4(0,0,0,0))},uC:{value:C(0xb01818)},uA:{value:0},uG:{value:new T.Vector3(1,1,1)},uF:{value:22},uI:{value:new T.Vector4(0,0,0,0)},uJ:{value:0},uV:{value:new T.Matrix4()},uT:{value:1}};
  const m=mesh.material;U.uV.value.copy(U.uW.value).invert();
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.vertexShader='uniform mat4 uW,uV;uniform vec4 uI;uniform float uJ;varying vec3 vLp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLp=(uW*vec4(position,1.)).xyz;if(uJ!=0.){vec3 dq=vLp-uI.xyz;transformed+=(uV*vec4(dq*uJ*(1.-smoothstep(uI.w*.3,uI.w,length(dq))),0.)).xyz;}');
-  s.fragmentShader=`uniform vec4 uM[${NM}];uniform vec3 uC,uG;uniform float uA,uF;varying vec3 vLp;
+  s.fragmentShader=`uniform vec4 uM[${NM}];uniform vec3 uC,uG;uniform float uA,uF,uT;varying vec3 vLp;
 float lh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float ln(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
- diffuseColor.rgb*=uG;if(uA>0.){float mk=0.;for(int i=0;i<${NM};i++){if(uM[i].w>0.){float d=distance(vLp,uM[i].xyz)+(ln(vLp*uF)-.5)*uM[i].w*.9;mk=max(mk,1.-smoothstep(uM[i].w*.55,uM[i].w,d));}}
+ {float l0=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(l0)*vec3(1.12,.98,.90),diffuseColor.rgb,uT);}diffuseColor.rgb*=uG;if(uA>0.){float mk=0.;for(int i=0;i<${NM};i++){if(uM[i].w>0.){float d=distance(vLp,uM[i].xyz)+(ln(vLp*uF)-.5)*uM[i].w*.9;mk=max(mk,1.-smoothstep(uM[i].w*.55,uM[i].w,d));}}
  float lm=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb,uC*(.55+.9*lm),mk*uA);}`)};
  m.customProgramCacheKey=()=>'les';m.needsUpdate=true;
- return {set(a,k,pts){U.uA.value=a;if(pts)pts.forEach((p,i)=>{if(i<NM)U.uM.value[i].set(p[0],p[1],p[2],p[3]*(k==null?1:k))})},col(h){U.uC.value.set(h)},gain(r,g,b){U.uG.value.set(r,g==null?r:g,b==null?r:b)},grain(f){U.uF.value=f},inflate(a,x,y,z,r){U.uJ.value=a;U.uI.value.set(x,y,z,r)}}}
+ return {set(a,k,pts){U.uA.value=a;if(pts)pts.forEach((p,i)=>{if(i<NM)U.uM.value[i].set(p[0],p[1],p[2],p[3]*(k==null?1:k))})},col(h){U.uC.value.set(h)},gain(r,g,b){U.uG.value.set(r,g==null?r:g,b==null?r:b)},grain(f){U.uF.value=f},tone(f){U.uT.value=f},inflate(a,x,y,z,r){U.uJ.value=a;U.uI.value.set(x,y,z,r)}}}
 
 /* ---- PATH.fl: қисық бойымен ағатын бөлшектер, бәрі бір InstancedMesh ---- */
 const rbcGeo=r=>{const p=[];const n=10,h=q=>.30*Math.sqrt(Math.max(0,1-q))*(.35+1.5*q-.9*q*q);for(let i=0;i<=n;i++){const t=i/n;p.push(new T.Vector2(Math.max(1e-4,t*r),h(t*t)*r))}for(let i=n-1;i>=0;i--){const t=i/n;p.push(new T.Vector2(Math.max(1e-4,t*r),-h(t*t)*r))}const g=new T.LatheGeometry(p,16);g.computeVertexNormals();return g};
@@ -73,9 +73,9 @@ async function kwork(g,st){seed(31);
  const w=new T.Group();g.add(w);const gl=await HGLB(w,'g/h_kidney.glb',{size:1});if(!gl)return {labels:[],lead:1};
  const M={};gl.traverse(o=>{if(o.isMesh){const n=o.name;M[/RED/.test(n)?'a':/BLUE/.test(n)?'v':/pyramid/.test(n)?'py':/Cortex/.test(n)?'cx':/Capsule/.test(n)?'cp':'ur']=o}});
  M.a.material.color.set(0xa81818);M.v.material.color.set(0x2f4c9c);[M.a,M.v].forEach(m=>{m.material.roughness=.42;m.material.metalness=0});['cx','py','cp','ur'].forEach(k=>{M[k].material.metalness=0;M[k].material.roughness=.55;M[k].material.color.setScalar(.8)});
- const X={};for(const k in M)X[k]=les(M[k],w);
+ const X={};for(const k in M){X[k]=les(M[k],w);X[k].tone(k==='a'||k==='v'?.62:.56)}/* tone – суреттің тым қанық түсін ұлпа реңкіне келтіреді */
  const RB=rbcGeo(.0088);
- const FA=['A1','A2','A3','A4','A5'].map(k=>fl(w,pv(KP[k]),26,RB,0xe2523c,{ei:.45})),FV=['V1','V2','V3','V4'].map(k=>fl(w,pv(KP[k]),26,RB,0x5d78c4,{ei:.3})),US=['U2','U1','U3','U4','U5'].map((k,i)=>{let q=pv(KP[k]);if(i){const j=q.findIndex(v=>v.x>.055&&v.y<.021);q=q.slice(0,j+1)}q.forEach((v,j)=>{v.z+=i?.006:.004+.012*sm(4,5,j)});return stream(w,q,i?.0125:.0215,{seg:i?46:90,n:i?1.6:3.2,rad:i?u=>.55+.6*u:u=>.42+.55*sm(.15,.5,u)-.1*sm(.6,1,u)})});
+ const FA=['A1','A2','A3','A4','A5'].map(k=>fl(w,pv(KP[k]),26,RB,0xb85a4a,{ei:.25})),FV=['V1','V2','V3','V4'].map(k=>fl(w,pv(KP[k]),26,RB,0x7284ac,{ei:.2})),US=['U2','U1','U3','U4','U5'].map((k,i)=>{let q=pv(KP[k]);if(i){const j=q.findIndex(v=>v.x>.055&&v.y<.021);q=q.slice(0,j+1)}q.forEach((v,j)=>{v.z+=i?.006:.004+.012*sm(4,5,j)});return stream(w,q,i?.0125:.0215,{seg:i?46:90,n:i?1.6:3.2,rad:i?u=>.55+.6*u:u=>.42+.55*sm(.15,.5,u)-.1*sm(.6,1,u)})});
  // зәр: k – мөлшері; o.max – негізгі ағын қай жерге дейін жетеді; o.k – түбекшеде жиналуы
  const uri=(t,k,o)=>{o=o||{};US.forEach((s,i)=>s.set(t+i*.37,k,i?{sp:.32,w:.55*(1-(o.full||0)),k:o.k||1,col:o.col}:{sp:.45,w:.72*(1-(o.full||0)),max:o.max,k:o.k||1,col:o.col}))};
  const at=(k,i)=>{const p=pv(KP[k]);return NH.anchor(w,p[i<0?p.length+i:i])};
@@ -203,7 +203,7 @@ function gfilter(g,st){seed(12);const W=4.4,DZ=1.5;const bad=st==='glom',dia=st=
   L("Альбумин (ақуыз)","Альбумин (белок)",V(1.9,.85,.4),[al.im],null,1),L("Алғашқы зәр","Первичная моча",V(-1.75,-1.0,.3),[],null,-1),L("Капилляр ішіндегі қан","Кровь в капилляре",V(1.7,1.5,0),[],null,1)];
  if(bad)lb.push(D("Мембранадағы жыртық","Разрыв мембраны",V(.4,.15,.3),[bm],1,null,1));if(dia)lb.push(D("Артық глюкоза","Избыток глюкозы",V(.3,1.3,.5),[glu.im],0,null,1));
  // түс кілті
- const key=[[0x5cc8ff,["су","вода"]],[0x3ddc6f,["глюкоза","глюкоза"]],[0xffe04a,["мочевина","мочевина"]]];if(window.NH2)key.forEach(([c,n],i)=>{sph(g,.055,c,V(1.35,-.95-i*.26,.5),null,{em:c,ei:.4});NH2.txt(g,n,V(1.82,-.95-i*.26,.5),.16,{c:'#fff'})});
+ const key=[[0x8fb8cc,["су","вода"]],[0x7fae86,["глюкоза","глюкоза"]],[0xd8bc62,["мочевина","мочевина"]]];if(window.NH2)key.forEach(([c,n],i)=>{sph(g,.055,c,V(1.10,-.86-i*.32,.5),null,{em:c,ei:.15});NH2.txt(g,n,V(1.72,-.86-i*.32,.5),.27,{c:'#fff',bg:'#26382fcc'})});
  return {lead:1,noViv:1,still:1,lit:.55,view:[.14,.42,1],focus:{p:V(0,-.05,0),d:6.1},steps,anim,labels:lb}}
 
 /* ================= 3. bladder – қуық және зәр шығару рефлексі ================= */
@@ -215,7 +215,7 @@ async function bladder(g,st){seed(8);const cy=st==='cyst';const B=new T.Group();
  const out=mk(0xb5584e),inn=mk(cy?0xd9675c:0xe9a493,{r:.28,cc:.9});
  const rimG=new T.BufferGeometry();rimG.setAttribute('position',new T.BufferAttribute(new Float32Array((NU+1)*4*3),3));{const id=[];for(let s=0;s<2;s++)for(let i=0;i<NU;i++){const a=(s*(NU+1)+i)*2;id.push(a,a+1,a+2,a+1,a+3,a+2)}rimG.setIndex(id)}const rim=new T.Mesh(rimG,PM(0xc96a5c,{ds:1,r:.5}));B.add(rim);
  const urG=new T.BufferGeometry();urG.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));urG.setIndex(out.geometry.index.clone());const urn=new T.Mesh(urG,new T.MeshPhysicalMaterial({color:0xd9a033,transparent:true,opacity:.6,roughness:.3,clearcoat:.3,clearcoatRoughness:.3,envMapIntensity:.4,side:T.DoubleSide,depthWrite:false}));urn.renderOrder=5;B.add(urn);urn.material.side=T.FrontSide;const urn2=new T.Mesh(urG,urn.material.clone());urn2.material.side=T.BackSide;urn2.renderOrder=4;B.add(urn2);
- const top=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshPhysicalMaterial({color:0xe6bd62,transparent:true,opacity:.75,roughness:.12,clearcoat:.6,envMapIntensity:.5,side:T.DoubleSide,depthWrite:false}));top.rotation.x=-Math.PI/2;top.renderOrder=4.5;B.add(top);
+ const top=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshPhysicalMaterial({color:0xe6bd62,transparent:true,opacity:.75,roughness:.12,clearcoat:.6,envMapIntensity:.5,side:T.DoubleSide,depthWrite:false}));top.rotation.x=-Math.PI/2;top.renderOrder=4.5;B.add(top);[urn,urn2,top].forEach(m=>m.userData.noNat=1);
  let last=-1;const shape=(f,lvl,sq)=>{const key=Math.round(f*200)*1000+Math.round(lvl*200)+(sq?Math.round(sq*50)*1e6:0);if(key===last)return;last=key;
   const po=out.geometry.attributes.position,pi=inn.geometry.attributes.position,pr=rimG.attributes.position,pu=urG.attributes.position;const yb=prof(1,f,1)[1],yt=prof(0,f,1)[1],yl=yb+(yt-yb)*lvl;let rl=.05,uL=0;for(let i=0;i<=200;i++)if(prof(i/200,f,1)[1]<=yl){uL=i/200;break}rl=prof(uL,f,1)[0];
   for(let i=0;i<=NU;i++){const u=i/NU,o=prof(u,f,0),n=prof(u,f,1);const uu=uL+(1-uL)*u,qn=prof(uu,f,1),uq=[Math.max(.02,qn[0]-.035),Math.min(yl,qn[1]+.01)];const fold=(1-f)*.05*Math.sin(u*Math.PI);for(let j=0;j<=NV;j++){const a=A0+(A1-A0)*j/NV-0,k=i*(NV+1)+j,ca=Math.cos(a),sa=-Math.sin(a);const w=1+.012*Math.sin(a*9+u*20)+(sq||0)*.02*Math.sin(u*26);po.setXYZ(k,o[0]*ca*w,o[1],o[0]*sa*w);const q=n[0]*(1)-fold*(.5+.5*Math.sin(a*11+Math.sin(u*14)*2));pi.setXYZ(k,Math.max(.03,q)*ca,n[1],Math.max(.03,q)*sa);
@@ -233,14 +233,15 @@ async function bladder(g,st){seed(8);const cy=st==='cyst';const B=new T.Group();
  const s1=ring(yN+.0,.15,.05,0xb0483f),s2=ring(yN-.62,.16,.055,0x9c2222);
  const plug=[sph(oth,.06,0xd98a78,V(0,yN,0)),sph(oth,.06,0xb84a40,V(0,yN-.62,0))];
  // жұлын + ми
- const NX=2.05,cord=tube(g,[V(NX,1.55,-.1),V(NX+.05,.7,-.12),V(NX,-.2,-.1),V(NX-.05,-1.0,-.1)],.12,0xf0dcb4,{r:.5},40,16);const gm=add(g,new T.SphereGeometry(.17,28,20),PM(0xd9a7a0,{em:0xffb000,ei:0,r:.5}),V(NX-.02,-.35,-.05),[1,1.3,1]);
- for(let i=0;i<6;i++){add(g,new T.CylinderGeometry(.27,.29,.3,28),PM(0xdccfae,{r:.75,cc:.1}),V(NX+.02,1.35-i*.46,-.5),[1,1,.8]);add(g,new T.CylinderGeometry(.27,.27,.13,28),PM(0x9fb9c4,{r:.5}),V(NX+.02,1.12-i*.46,-.5),[1,1,.8]);for(const s of [-1,1])tube(g,[V(NX+s*.12,1.35-i*.46,-.4),V(NX+s*.3,1.3-i*.46,-.3),V(NX+s*.42,1.22-i*.46,-.34)],.05,0xdccfae,{r:.75,cc:.1},10,8)}
+ const NX=2.05,cord=tube(g,[V(NX,1.55,-.1),V(NX+.05,.7,-.12),V(NX,-.2,-.1),V(NX-.05,-1.0,-.1)],.12,0xf0dcb4,{r:.5},40,16);const gm=add(g,new T.SphereGeometry(.17,28,20),PM(0xd9a7a0,{em:0xb08030,ei:0,r:.5}),V(NX-.02,-.35,-.05),[1,1.3,1]);
+ /* нақты бел омыртқалары (at_skel), артынан қарағанда: жұлын алдында ашық тұр */
+ try{const sk=await REAL.load('at_skel',{only:['spine'],col:{spine:0xb5a88c}}),m=sk.G.spine,ge=m.geometry,P=ge.attributes.position,I0=ge.index.array,k=[];for(let i=0;i<I0.length;i+=3){const y=(P.getY(I0[i])+P.getY(I0[i+1])+P.getY(I0[i+2]))/3;if(y>1.0&&y<1.31)k.push(I0[i],I0[i+1],I0[i+2])}const bb=new T.Box3(),q=V();k.forEach(i=>bb.expandByPoint(q.fromBufferAttribute(P,i)));ge.setIndex(k);const c=bb.getCenter(V()),z=bb.getSize(V());const G=new T.Group();G.add(sk.group);sk.group.position.copy(c).multiplyScalar(-1);G.scale.setScalar(2.85/z.y);G.rotation.y=Math.PI;G.position.set(NX+.02,.22,-.22-z.z*.5*2.85/z.y);g.add(G);m.material.roughness=.8}catch(e){}
  const br=await HGLB(g,'g/h_brain.glb',{size:1.05,rot:[0,Math.PI*.65,0],at:V(NX,2.1,-.05)});const bm=[];if(br)br.traverse(o=>{if(o.isMesh)bm.push(o)});
  const aff=[V(-.75+.8,.95,.1),V(.75,.75,.15),V(1.5,.1,.0),V(NX-.1,-.3,0)],up=[V(NX,-.3,.1),V(NX+.05,.7,.02),V(NX,1.7,.05)],dn=[V(NX-.06,1.7,.12),V(NX-.02,.7,.05),V(NX-.05,-.35,.08)],eff=[V(NX-.1,-.42,0),V(1.4,-.3,.05),V(.6,.15,.12),V(-.05,.55,.05)],pud=[V(NX-.1,-.5,0),V(1.3,-.85,.05),V(.2,-1.0,.05),V(-.55,yN-.62,.05)];
- const nv=(p,c)=>tube(g,p,.022,c,{r:.4},50,8);const nA=nv(aff,0x4aa3ff),nE=nv(eff,0xf2a53a),nP=nv(pud,0xc77dff);
- const sp=ball(.045),fA=fl(g,aff,8,sp,0x7fd0ff,{ei:1}),fUp=fl(g,up,7,sp,0x7fd0ff,{ei:1}),fD=fl(g,dn,7,sp,0xffc45a,{ei:1}),fE=fl(g,eff,8,sp,0xffc45a,{ei:1}),fPd=fl(g,pud,8,sp,0xe0a8ff,{ei:1});
+ const nv=(p,c)=>tube(g,p,.022,c,{r:.4},50,8);const nA=nv(aff,0x5f86a0),nE=nv(eff,0xb08a4a),nP=nv(pud,0x8a6f9a);
+ const sp=ball(.045),fA=fl(g,aff,8,sp,0xb4d4e0,{ei:1}),fUp=fl(g,up,7,sp,0xb4d4e0,{ei:1}),fD=fl(g,dn,7,sp,0xe0c088,{ei:1}),fE=fl(g,eff,8,sp,0xe0c088,{ei:1}),fPd=fl(g,pud,8,sp,0xc8b0d4,{ei:1});
  const dU=[1,-1].map(s=>stream(B,ue(s),.072,{n:3,op:.8})),jet=stream(B,[V(0,yN+.12,0),V(0,yN-.5,0),V(0,yN-1.15,0),V(0,yN-1.75,.05)],.05,{n:4,seg:70,rad:u=>1-.35*u});
- const bac=cloud(B,60,new T.CylinderGeometry(.014,.014,.075,7),0x3ddc6f,{ei:.5});bac.im.visible=false;const bq=Array.from({length:60},()=>[rnd(),rnd(),rnd(),rnd()]);
+ const bac=cloud(B,60,new T.CylinderGeometry(.014,.014,.075,7),0x6a8a5a,{ei:.1});bac.im.visible=false;const bq=Array.from({length:60},()=>[rnd(),rnd(),rnd(),rnd()]);
  const spots=[];if(cy)for(let i=0;i<16;i++){const m=rough(.07+.03*rnd(),0xa8150f,i,.5);m.material.roughness=.4;B.add(m);spots.push([m,.18+.6*rnd(),Math.PI*(.1+.8*rnd())])}
  const glowM=(ms,on,t,h)=>ms.forEach(m=>{if(!m.material.emissive)return;m.material.emissive.setHex(on?h:0);m.material.emissiveIntensity=on?.25+.18*Math.sin(t*5):0});
  const open=(G,pl,k,r)=>{G.scale.set(1+.35*k,1,1+.35*k);pl.scale.setScalar(Math.max(.01,1-k))};
