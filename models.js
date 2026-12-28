@@ -277,6 +277,11 @@ const VIVID=(()=>{const h={};return g=>g.traverse(o=>{if(!o.material||o.userData
  if(m.color&&(m.vertexColors||m.map))m.color.multiplyScalar(.9);else if(m.color){m.color.getHSL(h);if(h.s>.15){m.color.setHSL(h.h,Math.min(.62,h.s*.66),Math.min(.66,Math.max(.24,h.l*.92)))}}
  if(m.transparent&&m.opacity<1&&!m.isPointsMaterial&&!m.isLineBasicMaterial&&!m.isSpriteMaterial)m.opacity=Math.min(.75,m.opacity*1.1+.03);
  if(m.isMeshPhysicalMaterial){m.clearcoat=Math.min(m.clearcoat||0,.45);m.clearcoatRoughness=Math.max(m.clearcoatRoughness||0,.3)}m.needsUpdate=true})})})();
+/* NAT: BodyParts3D мүшелері мен оларға сүйенген сызбаларға табиғи ұлпа реңкі – қанықтығы азаяды, бетіне майда дақ-реңк қосылады (шейдер, геометрия өзгермейді, ауру бояулары сақталады) */
+const NATK=new Set('kidney heart brain lungs digestive skeleton exloc exproc circ resp'.split(' '));
+const NAT=g=>g.traverse(o=>{const m=o.material;if(!o.isMesh||!m||Array.isArray(m)||!m.isMeshStandardMaterial||m.map||m.userData.nat||o.userData.noNat||m.hasOwnProperty('onBeforeCompile'))return;m.userData.nat=1;const ge=o.geometry;if(!ge.boundingSphere)ge.computeBoundingSphere();const f={value:9/Math.max(1e-3,ge.boundingSphere.radius)};
+ m.onBeforeCompile=q=>{q.uniforms.uNat=f;q.vertexShader='varying vec3 vNat;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvNat=position;');
+  q.fragmentShader='varying vec3 vNat;uniform float uNat;\nfloat nh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}\nfloat nn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(nh(i),nh(i+vec3(1,0,0)),f.x),mix(nh(i+vec3(0,1,0)),nh(i+vec3(1,1,0)),f.x),f.y),mix(mix(nh(i+vec3(0,0,1)),nh(i+vec3(1,0,1)),f.x),mix(nh(i+vec3(0,1,1)),nh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{vec3 c=diffuseColor.rgb;float l=dot(c,vec3(.3,.59,.11)),a=nn(vNat*uNat),b=nn(vNat*uNat*4.3);c=mix(vec3(l)*vec3(1.08,1.,.92),c,c.b>c.r?.44:.60);c*=.66+.30*a+.22*b;diffuseColor.rgb=c;}')};m.customProgramCacheKey=()=>'nat';if('clearcoat' in m){m.clearcoat=Math.min(m.clearcoat,.35);m.clearcoatRoughness=Math.max(m.clearcoatRoughness||0,.42)}m.needsUpdate=true});
 /* ---- Тұрақтылық (тақтада қатып қалмауы үшін) ----
    POOL: рендерер бір рет жасалып, қайта қолданылады – бет ауысқанда шейдерлер қайта құрастырылмайды.
    pin(): дайын шейдер бағдарламалары сақталады (күй ауысқанда 0,5–1,5 с кідіріс болмайды).
@@ -288,7 +293,7 @@ function freeTree(root,keepMat){const mats=new Set(),tex=new Set();root.traverse
  if(keepMat)return mats;mats.forEach(m=>m.dispose())}
 function pin(r){const P=r.info.programs;if(P)for(let i=0;i<P.length&&i<48;i++)if(!P[i]._pin){P[i]._pin=1;P[i].usedTimes++}}
 /* Әлсіз құрылғы: сфера/түтік/цилиндр тор көзін азайту (пішін сол күйі, үшбұрыш 2–3 есе аз) */
-{const q=(n,d,min)=>Math.max(min,Math.round((n||d)*.6));const wrap=(k,f)=>{const O=T[k];if(!O)return;const N=function(...a){return new O(...(window.__LITE?f(a):a))};N.prototype=O.prototype;try{T[k]=N}catch(e){}};
+{const q=(n,d,min)=>Math.max(min,Math.round((n||d)*.6));const wrap=(k,f)=>{const O=T[k];if(!O)return;const N=function(...a){return new O(...(window.__LITE?f(a):a))};N.prototype=O.prototype;N.raw=O;/* raw – торы өзгермейтін нұсқа: төбелерін индекспен өзгертетін код соны алсын */try{T[k]=N}catch(e){}};
  wrap('SphereGeometry',a=>{const b=a.slice();if((a[1]||8)>14)b[1]=q(a[1],8,12);if((a[2]||6)>10)b[2]=q(a[2],6,9);return b});
  wrap('TubeGeometry',a=>{const b=a.slice();if((a[1]||64)>24)b[1]=q(a[1],64,20);if((a[3]||8)>8)b[3]=q(a[3],8,7);return b})}
 /* Телефон, планшет: жад аз, браузер көп жад алған бетті жауып тастайды (әсіресе iPhone).
@@ -348,7 +353,7 @@ window.Viewer=function(host,lang){
   S.sc.add(g);S.up=res.update;{const k=res.lit?(LITE?Math.min(1,res.lit*1.3):res.lit):1;LT.forEach(([l,i])=>l.intensity=i*k)}
   const isR=window.R3D==='real';S.r.toneMapping=isR?T.ACESFilmicToneMapping:T.NoToneMapping;
   if(isR){try{HR.apply(g)}catch(e){console.warn(e)}}
-  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
+  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(key))NAT(g);if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
   const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()).length();
   g.position.sub(c);g.traverse(o=>{if(o.material&&o.material.clippingPlanes&&o.userData.clipX!=null)o.material.clippingPlanes[0].constant=o.userData.clipX+g.position.x});
   const bx=bb.getSize(new T.Vector3());const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();S.moved=false;S.fw=res.fw;S.fwi=0;
