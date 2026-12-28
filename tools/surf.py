@@ -27,12 +27,13 @@ def frame(C, up, down, tm=None):
     if (ref > 0) != bool(up): y = -y; c = -c
     A = np.array([r[2:] for l in C.values() for r in l]); P = A - np.outer(A @ y, y); m = P.mean(0); _, _, W = np.linalg.svd(P - m, full_matrices=False); x = W[0] - (W[0] @ y) * y; x /= np.linalg.norm(x); R = np.array([x, y, np.cross(x, y)])
     return R, R @ (m + y * c), len(mids)
-def surf(C, chs, R, o, tris, sig=3.6, vox=2.2, lev=.42):
+def surf(C, chs, R, o, tris, sig=3.6, vox=2.2, lev=.42, cut=None):  # cut – осы z-тен алдыңғы бөлігі кесіледі
     P = []; I = []
     for k, ch in enumerate(chs):
         for r in C[ch]: P.append(R @ np.array(r[2:]) - o); I.append(k)
     P = np.array(P); I = np.array(I); lo = P.min(0) - 14; n = np.ceil((P.max(0) + 14 - lo) / vox).astype(int); G = np.zeros(n)
     np.add.at(G, tuple(((P - lo) / vox).round().astype(int).T), 1); G = gaussian_filter(G, sig / vox); G /= np.percentile(G[tuple(((P - lo) / vox).round().astype(int).T)], 50)
+    if cut is not None: G[:, :, int((cut - lo[2]) / vox):] = 0
     v, f, _, _ = marching_cubes(G, lev); v = v * vox + lo
     import scipy.sparse.csgraph as cg, scipy.sparse as sp
     e = np.vstack([f[:, :2], f[:, 1:]]); _, lb = cg.connected_components(sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(v), len(v)))); cnt = np.bincount(lb); f = f[cnt[lb[f[:, 0]]] > 150]
@@ -41,6 +42,7 @@ def surf(C, chs, R, o, tris, sig=3.6, vox=2.2, lev=.42):
     for k in range(3): np.add.at(N, f[:, k], fn)
     N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
     if ((v - v.mean(0)) * N).sum() < 0: N = -N; f = f[:, ::-1]
+    if cut is not None: k = v[:, 2] > v[:, 2].max() - 1.2; N[k] = (0, 0, 1)
     _, j = cKDTree(P).query(v); g = (np.array([(k * 0.618) % 1 for k in range(len(chs))])[I[j]] * 75 + 180).astype(np.uint8)
     dens = G[tuple(np.clip(((v + N * 7 - lo) / vox).round().astype(int), 0, np.array(G.shape) - 1).T)]; g = (g * np.clip(1.05 - .9 * dens, .55, 1)).astype(np.uint8)  # ойықтарда көлеңке
     print('  ', len(chs), 'chains', len(v), len(f), v.min(0).round(), v.max(0).round()); return v, N, g, f

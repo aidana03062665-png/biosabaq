@@ -4,7 +4,7 @@
 const {T,V,C,PM,add,sph,tube,cyl,sm,rnd,seed,anchor}=NH;const {fl,cloud,ball,rbcGeo}=PATH;
 const L=(kz,ru,p,h,info,side,o)=>Object.assign({t:[kz,ru],p,h:h?[].concat(h):[],info:info||null,side},o||{});const I=(a,b)=>[a,b];
 /* белгілер w тобының координатасында беріледі */
-const out=(o,w)=>{if(w)o.labels.forEach(l=>{if(!l.p.isObject3D)l.p=anchor(w,l.p)});return Object.assign({lead:1,noViv:1,still:1,lit:.62,view:[0,.08,1]},o)};
+const out=(o,w)=>{if(w)o.labels.forEach(l=>{if(!l.p.isObject3D){l.p=anchor(w,l.p);l.p.userData.auto=1}});return Object.assign({lead:1,noViv:1,still:1,lit:.62,view:[0,.08,1]},o)};
 const RC=new T.Raycaster();const at=(w,x,y,dz)=>{w.updateMatrixWorld(true);RC.set(w.localToWorld(V(x,y,9)),V(0,0,-1));const h=RC.intersectObject(w,true)[0];const p=h?w.worldToLocal(h.point.clone()):V(x,y,0);p.z+=dz==null?.004:dz;return p};
 const meshes=o=>{const r=[];o.traverse(m=>{if(m.isMesh)r.push(m)});return r};
 const ghost=(ms,k)=>ms.forEach(m=>{const M=m.material;M.transparent=true;M.opacity=k;M.depthWrite=false;M.side=T.FrontSide;M.needsUpdate=true;m.renderOrder=20});
