@@ -48,7 +48,7 @@ async function hsick(g,st){seed(4);const {w,gl,ms,X}=await load(g,'g/h_heart.glb
   D("Холестерин түймедағы","Холестериновая бляшка",V(.65,-.06,.12),[c.plq],1.3,null,1)].concat(mi?[D("Тромб","Тромб",V(.68,.06,.14),[c.clot],2.1,null,1),D("Оттегісіз аймақ","Зона без кислорода",anchor(w,P('IZ',0)),[],3,null,-1),D("Некроз (өлген бұлшықет)","Некроз (погибшая мышца)",anchor(w,P('IZ',2)),[],4.1,null,-1)]:[])})}
 
 /* ================= ӨКПЕ ================= */
-async function lung(g,st){seed(6);const {w,gl,ms,X}=await load(g,'g/lungs.glb',{size:1});if(!gl)return out({labels:[]});
+async function lung(g,st){seed(6);const {w,gl,ms,X}=await load(g,'g/lungs.glb',{size:1});if(!gl)return out({labels:[]});X.forEach(x=>x.tone(.55));
  const lu=ms.slice().sort((a,b)=>wid(b)-wid(a))[0],tr=ms.find(m=>m!==lu)||lu,XL=X[ms.indexOf(lu)];lu.material.color.setRGB(.95,.72,.7);
  const fade=k=>{const m=lu.material;const q=k<.99;if(m.transparent!==q){m.transparent=q;m.needsUpdate=true}m.opacity=k;m.depthWrite=!q;BT.visible=q;m.side=T.FrontSide};
  /* бронх ағашы */
