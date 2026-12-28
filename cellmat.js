@@ -20,12 +20,14 @@ const cell=(m,o)=>{o=o||{};const mt=m.material,av=(mt.color.r+mt.color.g+mt.colo
  return base(m,{uCr:{value:1/(o.r||rad(m))},uCc:{value:o.cut==null?.42:o.cut},uCi:{value:ci}},'cmCell',
  'vec3 cp=vCm*uCr;float fc=dot(normalize(vViewPosition),normalize(vNormal));float ce=uCc+.05*(cmN(cp*7.)-.5);if(gl_FrontFacing&&fc>ce)discard;float ff=cmF(cp);float gn=mix(.5,cmN(cp*30.),ff),gm=cmN(cp*9.);'+
  'if(gl_FrontFacing){float s=smoothstep(ce-.13,ce-.10,fc),s2=smoothstep(ce-.07,ce-.05,fc)*(1.-smoothstep(ce-.05,ce-.02,fc));diffuseColor.rgb*=.80+.34*cmN(cp*22.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.90,.80,.66),s*.75);diffuseColor.rgb*=1.-.42*s2;}'+
- 'else{diffuseColor.rgb=uCi*(.68+.36*gm+.18*gn);diffuseColor.rgb*=mix(.55,1.05,smoothstep(0.,.75,-fc));diffuseColor.rgb=mix(diffuseColor.rgb,uCi*.45,.55*ff*smoothstep(.74,.80,cmN(cp*24.+7.)));}',
+ 'else{diffuseColor.rgb=uCi*(.68+.36*gm+.18*gn);totalEmissiveRadiance+=uCi*(.18+.16*gm);diffuseColor.rgb*=mix(.55,1.05,smoothstep(0.,.75,-fc));diffuseColor.rgb=mix(diffuseColor.rgb,uCi*.45,.55*ff*smoothstep(.74,.80,cmN(cp*24.+7.)));}',
  '{vec3 q=vCm*uCr;normal=cmB(normal,-vViewPosition,(cmD(q*22.).yzw*13.2*cmF(q)+cmD(q*9.).yzw*6.3)*.040);}')};
 const nuc=(m,o)=>{o=o||{};const mt=m.material,c=mt.color,gy=(c.r+c.g+c.b)/3;if(!mt.userData.cm){mt.userData.cm=1;c.lerp(new T.Color(gy,gy,gy),.38)}mt.roughness=.6;if(mt.clearcoat!=null)mt.clearcoat=.2;
  const ci=o.ci!=null?new T.Color(o.ci):c.clone().multiplyScalar(.46);
  return base(m,{uCr:{value:1/rad(m)},uCc:{value:o.f||1},uCi:{value:ci}},'cmNuc',
  'vec3 cp=vCm*uCr*uCc;float hc=smoothstep(.44,.62,.62*cmN(cp*3.4+3.)+.38*cmN(cp*9.));diffuseColor.rgb=mix(diffuseColor.rgb*(.92+.25*cmN(cp*26.)),uCi,hc*.85);diffuseColor.rgb*=1.-.35*smoothstep(.78,.84,cmN(cp*20.+11.));',
  '{vec3 q=vCm*uCr*uCc;normal=cmB(normal,-vViewPosition,(cmD(q*9.).yzw*7.2+cmD(q*24.).yzw*8.4)*uCc*.050);}')};
-window.CELLMAT={cell,nuc};
+/* Мембрана белгісі: нүкте көрермен қай жақтан қараса да жасушаның шетінде тұрады (a – бағыты, радиан). m – сол жасушаның торы */
+const rim=(m,par,r,a)=>{const o=new T.Object3D(),c=new T.Vector3(),x=new T.Vector3(),y=new T.Vector3();par.add(o);o.position.set(r*Math.cos(a),r*Math.sin(a),0);m.onBeforeRender=(rn,sc,cam)=>{par.getWorldPosition(c);x.setFromMatrixColumn(cam.matrixWorld,0).multiplyScalar(r*Math.cos(a));y.setFromMatrixColumn(cam.matrixWorld,1).multiplyScalar(r*Math.sin(a));o.position.copy(par.worldToLocal(c.add(x).add(y)))};return o};
+window.CELLMAT={cell,nuc,rim};
 })();
