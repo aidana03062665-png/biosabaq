@@ -356,13 +356,13 @@ window.Viewer=function(host,lang){
   lay.innerHTML='';info.hidden=true;cap._k='';S.sel=null;S.L=null;S.up=null;S.anim=null;S.steps=null;S.key=key;S.st=st||'';seed=7;const g=new T.Group();S.g=g;let res=null;const ak=ALT[key+'|'+(st||'')],bk=ak&&MODELS[ak]?ak:key;
   if(bk===key&&window.REAL&&REAL.has(key)){ld.hidden=false;try{res=await REAL.build(key,st,g)}catch(e){res=null;while(g.children.length)g.remove(g.children[0])}if(tok===S.tok)ld.hidden=true}
   if(tok!==S.tok){freeTree(g);return}
-  if(!res){const md=MODELS[bk]||MODELS.cell_animal;res=md.build(g,st);if(res&&res.then){ld.hidden=false;try{res=await res}catch(e){console.warn(e);res={labels:[]}}if(tok!==S.tok){freeTree(g);return}ld.hidden=true}res.name=res.name||md.n;res.view=res.view||md.view}
+  if(!res){const md=MODELS[bk]||MODELS.cell_animal;res=md.build(g,st,!S.tour);if(res&&res.then){ld.hidden=false;try{res=await res}catch(e){console.warn(e);res={labels:[]}}if(tok!==S.tok){freeTree(g);return}ld.hidden=true}res.name=res.name||md.n;res.view=res.view||md.view}
   if(!res.lit&&window.R3D!=='real')res.lit=.66;if(res.lead==null&&LEADK.has(key))res.lead=1;
   S.anim=res.anim||null;S.steps=res.steps||null;S.prog=0;S.play=!!S.anim;
   S.sc.add(g);S.up=res.update;{const k=res.lit?(LITE?Math.min(1,res.lit*1.3):res.lit):1;LT.forEach(([l,i])=>l.intensity=i*k)}
   const isR=window.R3D==='real';S.r.toneMapping=isR?T.ACESFilmicToneMapping:T.NoToneMapping;
   if(isR){try{HR.apply(g)}catch(e){console.warn(e)}}
-  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(bk))NAT(g,NATM.has(bk),NATS.has(bk));if(LITE)liteMat(g);g.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}});
+  if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(bk))NAT(g,NATM.has(bk),NATS.has(bk));const dress=q=>{if(LITE)liteMat(q);q.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}})};dress(g);
   const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()).length();
   g.position.sub(c);g.traverse(o=>{if(o.material&&o.material.clippingPlanes&&o.userData.clipX!=null)o.material.clippingPlanes[0].constant=o.userData.clipX+g.position.x});
   const bx=bb.getSize(new T.Vector3());const tg=res.focus?res.focus.p.clone().add(g.position):new T.Vector3();S.moved=false;S.fw=res.fw;S.fwi=0;
@@ -373,10 +373,12 @@ window.Viewer=function(host,lang){
     const fill=res.fill||(S.cam.aspect<1?.92:.8);const d=Math.max(hh/Math.tan(vf),hw/Math.tan(hf)*(S.cam.aspect>1.2?1.12:1))/fill+dp;
     S.cam.position.copy(dir.multiplyScalar(Math.max(d,1.5)*(tall?1.1:1))).add(tg)}S.cam.lookAt(tg);if(S.ctl){S.ctl.target.copy(tg);S.ctl.update()}};
   S.fit();S.dirty=12;if(S.ctl){S.ctl.autoRotate=S.rot!==false&&!res.still&&!LITE;S.ctl.autoRotateSpeed=S.anim?.5:1.2;S.ctl.update()}
-  S.L=res.labels.map((lb,i)=>{const b=document.createElement('button');b.className='lbl'+(lb.dis?' dis':'');b.type='button';b.innerHTML='<i data-n="'+(i+1)+'"></i><span></span>';b.querySelector('span').textContent=lb.t[S.lang];b.setAttribute('aria-label',lb.t[S.lang]);
+  const mkL=(lb,i)=>{const b=document.createElement('button');b.className='lbl'+(lb.dis?' dis':'');b.type='button';b.innerHTML='<i data-n="'+(i+1)+'"></i><span></span>';b.querySelector('span').textContent=lb.t[S.lang];b.setAttribute('aria-label',lb.t[S.lang]);
    b.onclick=()=>{if(S.quiz){S.quiz(i,lb);return}if(S.sel)hl(S.sel,false);if(S.sel===lb){S.sel=null;info.hidden=true;b.classList.remove('on');return}lay.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));S.sel=lb;hl(lb,true);b.classList.add('on');info.hidden=false;info.innerHTML='<b></b><p></p>';info.querySelector('b').textContent=lb.t[S.lang];info.querySelector('p').textContent=lb.info?lb.info[S.lang]:(S.lang?'Найдите эту часть на модели и назовите её функцию.':'Осы бөлікті модельден тауып, қызметін атаңыз.');if(window.SPEAK){const sb=document.createElement('button');sb.className='spk';sb.type='button';sb.setAttribute('aria-label','listen');sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';sb.onclick=e=>{e.stopPropagation();window.SPEAK(info.querySelector('b').textContent+'. '+info.querySelector('p').textContent)};info.appendChild(sb);if(window.VOICE){const vb=VOICE.button(info.querySelector('b').textContent+'. '+info.querySelector('p').textContent);vb.classList.add('in3d');info.appendChild(vb)}}};
-   lay.appendChild(b);lb.el=b;return lb});
-  S.lead=!!res.lead;S.flat=!!res.flat;lay.classList.toggle('lead',S.lead);S.name=res.name;S.real=!!res.real;size();if(window.V3D.fail){const f=document.createElement('button');f.type='button';f.className='s-fail btn s';f.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6';f.textContent=S.lang?'Модель не загрузилась. Повторить':'Модель жүктелмеді. Қайталау';f.onclick=()=>set(key,st);host.appendChild(f)}}
+   lay.appendChild(b);lb.el=b;return lb};S.L=res.labels.map(mkL);
+  S.lead=!!res.lead;S.flat=!!res.flat;lay.classList.toggle('lead',S.lead);S.name=res.name;S.real=!!res.real;size();if(window.V3D.fail){const f=document.createElement('button');f.type='button';f.className='s-fail btn s';f.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6';f.textContent=S.lang?'Модель не загрузилась. Повторить':'Модель жүктелмеді. Қайталау';f.onclick=()=>set(key,st);host.appendChild(f)}
+   /* res.more – қалған қадамдарын модель экранға шыққан соң салады: бірінші көрініс күттірмейді */
+   S.more=res.more?res.more({live:()=>tok===S.tok,wait:b=>{if(tok===S.tok)ld.hidden=!b},add(q,labs){if(isR)try{HR.apply(q)}catch(e){}dress(q);labs.forEach(lb=>S.L.push(mkL(lb,S.L.length)));if(S.quiz)quiz(S.quiz);S.legL=null;S.dirty=12;size()}}).catch(e=>console.warn(e)).then(()=>{if(tok===S.tok){S.more=null;ld.hidden=true}}):null}
  const v=new T.Vector3();let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(host);
 
  {const rc=new T.Raycaster(),pv=new T.Vector2();let dn=null;S.pdn=e=>{dn=[e.clientX,e.clientY]};
@@ -447,7 +449,7 @@ window.Viewer=function(host,lang){
  function fly(p,dist,ms){const t0=performance.now(),a0=S.ctl.target.clone(),c0=S.cam.position.clone(),dir=c0.clone().sub(a0).normalize(),d0=c0.distanceTo(a0),a1=p.clone(),c1=a1.clone().add(dir.multiplyScalar(dist||d0));
   return new Promise(r=>{function st(){const k=Math.min(1,(performance.now()-t0)/ms),e=k*k*(3-2*k);S.ctl.target.lerpVectors(a0,a1,e);S.cam.position.lerpVectors(c0,c1,e);S.dirty=3;if(k<1&&!(S.tour&&S.tour.stop))requestAnimationFrame(st);else r()}st()})}
  function wpos(lb){const v=new T.Vector3();if(lb.p.isObject3D)lb.p.getWorldPosition(v);else{v.copy(lb.p);S.g.localToWorld(v)}return v}
- async function tour(onEnd){if(S.tour)return;const T0={stop:false,a:S.ctl.target.clone(),c:S.cam.position.clone(),rot:S.ctl.autoRotate};S.tour=T0;S.ctl.autoRotate=false;S.play=false;
+ async function tour(onEnd){if(S.tour)return;const T0={stop:false,a:S.ctl.target.clone(),c:S.cam.position.clone(),rot:S.ctl.autoRotate};S.tour=T0;S.ctl.autoRotate=false;S.play=false;if(S.more)await S.more;
   const d0=S.cam.position.distanceTo(S.ctl.target);const segs=tourTexts(),K0=S.key+'|'+S.st;
   try{for(const sg of segs){if(T0.stop)break;
    if(sg.lb){const lb=sg.lb;if(lb.on||lb.sh){S.prog=(lb.sh?(lb.sh.length>1?lb.sh[1]:lb.sh[0]):lb.on[0])+.55;S.play=false;if(S.anim)try{S.anim(S.prog,0)}catch(e){}}if(S.sel!==lb&&lb.el)lb.el.click();await fly(wpos(lb),d0*.62,1100)}
@@ -458,7 +460,7 @@ window.Viewer=function(host,lang){
 
  /* Толық сабақ түсіндірмесі (3–5 мин): сегменттер [f,kz,ru]; f: '' жалпы көрініс, '@key|state' модель ауыстыру, '#n' анимация қадамы, 'Белгі' – сол бөлікке камера, '>' арқылы біріктіруге болады */
  function findLb(q){if(!S.L||!q)return null;const s=q.toLowerCase();return S.L.find(lb=>lb.t[0].toLowerCase()===s)||S.L.find(lb=>lb.t[0].toLowerCase().includes(s))||S.L.find(lb=>lb.t[1].toLowerCase().includes(s))||null}
- async function lecture(segs,opt,onEnd){if(S.tour)return;opt=opt||{};const T0={stop:false,lect:1,rot:S.ctl.autoRotate};S.tour=T0;S.ctl.autoRotate=false;S.play=false;
+ async function lecture(segs,opt,onEnd){if(S.tour)return;opt=opt||{};const T0={stop:false,lect:1,rot:S.ctl.autoRotate};S.tour=T0;S.ctl.autoRotate=false;S.play=false;if(S.more)await S.more;
   let home={a:S.ctl.target.clone(),c:S.cam.position.clone()},d0=S.cam.position.distanceTo(S.ctl.target);
   const sub=document.createElement('div');sub.className='lsub';sub.innerHTML='<div class="lsub-b"><b></b><button type="button" class="lsk" aria-label="next">⏭</button></div><p></p><i><u></u></i>';host.appendChild(sub);
   sub.querySelector('.lsk').onclick=e=>{e.stopPropagation();if(T0.skip)T0.skip()};
