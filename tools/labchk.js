@@ -1,0 +1,23 @@
+/* Белгі нүктелері модельдің үстінде тұр ма – соны тексереді (бос жерге тиген белгіні табады).
+   http.server 8765 қосулы тұрсын: for n in 0 1 2; do node tools/labchk.js $n 3 60 [кілттер үтірмен] & done; wait
+   Нәтиже: /tmp/lab<n>.jsonl – {k,s,step,kz,p,r,q,o}: r – ең жақын бетке дейінгі қашықтық, q – ұсынылған нүкте. Қайта қосса, тоқтаған жерінен жалғасады */
+const {chromium}=require('playwright'),fs=require('fs');const [n,N,sec]=process.argv.slice(2,5).map(Number),only=(process.argv[5]||'').split(',').filter(Boolean);(async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1000,height:620},serviceWorkers:'block'});
+await p.addInitScript(()=>localStorage.setItem('bs_lite','1'));await p.goto('http://localhost:8765/index.html#lab');await p.waitForTimeout(2500);
+const L=await p.evaluate(o=>{const r=[];for(const k in MODELS){if(o.length&&o.indexOf(k)<0)continue;r.push([k,'']);(MODELS[k].states||[]).forEach(s=>r.push([k,s.id]))}return r},only);
+const F='/tmp/lab'+n+'.pos',O='/tmp/lab'+n+'.jsonl';let i=fs.existsSync(F)?+fs.readFileSync(F):n;const T0=Date.now();
+for(;i<L.length&&Date.now()-T0<(sec||60)*1e3;i+=N){const r=await p.evaluate(async([k,s])=>{try{const T=THREE,g=new T.Group(),R=await Promise.race([MODELS[k].build(g,s),new Promise(q=>setTimeout(()=>q(null),25000))]);if(!R||!R.labels)return[];
+ const f=R.focus||{},fp=f.p||new T.Vector3(),v=new T.Vector3(...(R.view||MODELS[k].view||[0,.1,1])).normalize(),cam=fp.clone().addScaledVector(v,f.d||7.5),rt=new T.Vector3(0,1,0).cross(v).normalize(),up=v.clone().cross(rt),rc=new T.Raycaster(),out=[];
+ const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+ for(const l of R.labels){const st=l.sh?l.sh[0]:l.on?l.on[0]:l.from?Math.ceil(l.from):0,pr=l.on||l.sh?st+.6:l.from?Math.min(l.from+.4,l.to||9):l.to?Math.min(.3,l.to):.55;if(R.anim){R.anim(pr,1);R.anim(pr,1.6)}g.updateMatrixWorld(true);
+  const ms=[];g.traverse(o=>{if(!o.isMesh||!vis(o)||!o.geometry||!o.geometry.attributes.position)return;const m=[].concat(o.material)[0];if(!m||m.isShaderMaterial||m.opacity<.06)return;if(o.frustumCulled===false&&!o.isInstancedMesh)o.geometry.computeBoundingSphere();ms.push(o)});
+  const P=l.p&&l.p.isObject3D?l.p.getWorldPosition(new T.Vector3()):l.p&&l.p.clone&&l.p.clone();if(!P)continue;const hit=(a,r)=>{const q=P.clone().addScaledVector(rt,r*Math.cos(a)).addScaledVector(up,r*Math.sin(a));rc.set(cam,q.clone().sub(cam).normalize());const h=rc.intersectObjects(ms,false)[0];return h?{q,h}:null};
+  let HMh;const gnd=o=>{const m=[].concat(o.material)[0];return m.customProgramCacheKey&&/grit/.test(String(m.customProgramCacheKey))};const h0=hit(0,0),clr=o=>{const m=[].concat(o.material)[0];return m.transparent&&m.opacity<.45},hi=ms.filter(m=>!clr(m));let gl=0;if(h0){if(!clr(h0.h.object))continue;/* мөлдір дененің ішінде мүшеге дәл тимесе */const a=ms.slice();ms.length=0;ms.push(...hi);let k=hit(0,0);for(let j=0;j<16&&!k;j++)k=hit(j/16*6.2832,.06);let near=0;if(!k)for(const r of [.12,.2,.3,.4])for(let j=0;j<12&&!near;j++)near=hit(j/12*6.2832,r)?1:0;if(k||!near||(HMh=[].concat(l.h||[])).some(o=>o&&clr(o))){ms.length=0;ms.push(...a);continue}gl=1}
+  /* жақын бетті табу: алдымен белгінің өз мүшесі (h), сосын жерден басқа заттар, соңында бәрі; нүкте заттың шетіне емес, ішіне түседі */
+  const HM=[].concat(l.h||[]).filter(o=>o&&o.isObject3D),own=ms.filter(m=>HM.some(o=>{for(let q=m;q;q=q.parent)if(q===o)return true;return false}));let best=null;for(const set of [own,ms.filter(m=>!gnd(m)),ms]){if(!set.length||best)continue;const all=ms.slice();ms.length=0;ms.push(...set);
+   for(const r of [.04,.08,.13,.19,.26,.35,.46,.6,.8,1.05,1.4]){for(let j=0;j<16&&!best;j++){const h=hit(j/16*6.2832,r);if(h)best={r,h}}if(best)break}
+   if(best){const o=best.h.h.object,id=best.h.h.instanceId,c=best.h.q.clone(),P0=P.clone();let s=new T.Vector3(),n=0;P.copy(c);for(const r of [.06,.12,.18])for(let j=0;j<12;j++){const h=hit(j/12*6.2832,r);if(h&&h.h.object===o&&h.h.instanceId===id){s.add(h.q);n++}}if(n){P.copy(s.multiplyScalar(1/n));const h=hit(0,0);if(h&&h.h.object===o)best.h=h}P.copy(P0)}
+   ms.length=0;ms.push(...all)}
+  if(gl){ms.length=0}  if(best&&best.r<.08)continue;out.push({k,s,step:st,kz:l.t[0],gl,obj:!!(l.p&&l.p.isObject3D),p:P.toArray().map(x=>+x.toFixed(2)),r:best?best.r:9,q:best?best.h.h.point.toArray().map(x=>+x.toFixed(2)):null})}
+ return out}catch(e){return[{k,s,err:String(e).slice(0,120)}]}},L[i]);r.forEach(x=>fs.appendFileSync(O,JSON.stringify(x)+'\n'));fs.writeFileSync(F,String(i+N))}
+console.log(n,i>=L.length?'done':'pos '+i+'/'+L.length);await b.close()})();
