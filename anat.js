@@ -178,22 +178,23 @@ async function veg(g){const r=await anat(g,'nerv'),a=r.anim,{P,og}=a,h=og.heart;
 /* Ми бөлімдері және олардың қызметі: әр қадамда бір бөлім жанады, одан қызметтеріне сигнал ағады */
 const FN={hemi:[I('Ойлау, сөйлеу','Мышление, речь'),I('Есте сақтау','Память'),I('Ерікті қозғалыс','Произвольные движения'),I('Сезімдерді талдау','Анализ ощущений')],
  dien:[I('Таламус: сезім сүзгісі','Таламус: фильтр ощущений'),I('Дене температурасы','Температура тела'),I('Аштық, шөлдеу','Голод, жажда'),I('Гипофиз: гормондар','Гипофиз: гормоны')],
- mid:[I('Көру рефлекстері (қарашық)','Зрительные рефлексы (зрачок)'),I('Есту бағдар рефлексі','Слуховой ориентировочный рефлекс'),I('Бұлшықет тонусы','Тонус мышц')],
+ mid:[['Көру рефлекстері (қарашық)','Зрительные рефлексы (зрачок)','Көру рефлекстері','Зрительные рефлексы'],['Есту бағдар рефлексі','Слуховой ориентировочный рефлекс','Дыбысқа бұрылу','Поворот на звук'],I('Бұлшықет тонусы','Тонус мышц')],
  pons:[I('Шайнау, мимика','Жевание, мимика'),I('Ми бөлімдерін байланыстырады','Связь отделов мозга')],
  med:[I('Тыныс алу орталығы','Центр дыхания'),I('Жүрек соғуы, қан қысымы','Сердцебиение, давление'),I('Жұту, сілекей бөлу','Глотание, слюноотделение'),I('Жөтелу, түшкіру','Кашель, чихание')],
  cb:[I('Қозғалыс үйлесімділігі','Координация движений'),I('Тепе-теңдік','Равновесие'),I('Дене қалпы','Поза тела')],
  cord:[I('Рефлекторлық қызмет','Рефлекторная функция'),I('Өткізгіштік қызмет','Проводниковая функция')]};
-const LOBE={front:[0xf08a8a,I('Маңдай бөлігі','Лобная доля'),[I('Ойлау, жоспарлау','Мышление, планирование'),I('Ерікті қозғалыс (қимыл аймағы)','Произвольные движения (моторная зона)'),I('Сөйлеу (Брока орталығы)','Речь (центр Брока)')]],
+const LOBE={front:[0xf08a8a,I('Маңдай бөлігі','Лобная доля'),[['Ойлау, жоспарлау','Мышление, планирование','Ойлау, жоспарлау','Мышление'],['Ерікті қозғалыс (қимыл аймағы)','Произвольные движения (моторная зона)','Ерікті қозғалыс','Сознательные движения'],I('Сөйлеу (Брока орталығы)','Речь (центр Брока)')]],
  par:[0x8ec5f0,I('Төбе бөлігі','Теменная доля'),[I('Сипап сезу, ауырсыну','Осязание, боль'),I('Температура сезімі','Чувство температуры'),I('Дене мүшелерінің қалпы','Положение частей тела')]],
  temp:[0x8ee0a8,I('Самай бөлігі','Височная доля'),[I('Есту','Слух'),I('Иіс сезу','Обоняние'),I('Сөзді түсіну','Понимание речи')]],
  occ:[0xf0d070,I('Шүйде бөлігі','Затылочная доля'),[I('Көру','Зрение'),I('Көрген бейнені тану','Узнавание образов')]],
  cb:[0xe86f6f,I('Мишық','Мозжечок'),[I('Қозғалыс үйлесімділігі','Координация движений'),I('Тепе-теңдік','Равновесие')]],
  bs:[0xf0a040,I('Ми бағаны','Ствол мозга'),[I('Тыныс алу, жүрек соғуы','Дыхание, сердцебиение'),I('Қорғаныш рефлекстері','Защитные рефлексы')]]};
-function tour(g,parts,ids,ctr,R0,view){const X=NH2,badges=[],flows=[];const vd=V(view[0],0,view[2]).normalize(),hz=V(0,1,0).cross(vd).normalize();
+/* тар экранда жазулар бір бағанда, компьютерде екі бағанда; [2],[3] – қысқа жазуы */
+function tour(g,parts,ids,ctr,R0,view,top){const nar=innerWidth<700,X=NH2,badges=[],flows=[];const vd=V(view[0],0,view[2]).normalize(),hz=V(0,1,0).cross(vd).normalize();
  ids.forEach((id,k)=>{const m=parts[id];if(!m)return;const a=anchor(m,0,0);
-  (id in FN?FN[id]:LOBE[id][2]).forEach((f,j,arr)=>{const col=j%2,row=Math.floor(j/2),nc=Math.min(2,arr.length);
-   const bp=ctr.clone().add(hz.clone().multiplyScalar(nc>1?(col?.9:-.9)*R0:0)).add(V(0,R0*(1.12+row*.36),0)).add(vd.clone().multiplyScalar(R0*.3));
-   const sp=X.txt(g,f,bp,R0*.19,{bg:'#26382fee',bc:'#'+new T.Color(m.material.color).getHexString(),c:'#fff',ro:20});sp.visible=false;badges.push([k,sp,sp.scale.clone()]);
+  (id in FN?FN[id]:LOBE[id][2]).forEach((f,j,arr)=>{const n=arr.length,col=nar?0:j%2,row=nar?n-1-j:Math.floor((n-1)/2)-Math.floor(j/2),nc=nar||(j===n-1&&n%2)?1:2;
+   const bp=ctr.clone().add(hz.clone().multiplyScalar(nc>1?(col?.98:-.98)*R0:0)).add(V(0,R0*(top+row*(nar?.225:.31)),0)).add(vd.clone().multiplyScalar(R0*.3));
+   const sp=X.txt(g,f[2]?[f[2],f[3]]:f,bp,R0*(nar?.205:.225),{bg:'#26382fee',bc:'#'+new T.Color(m.material.color).getHexString(),c:'#fff',ro:20});sp.visible=false;badges.push([k,sp,sp.scale.clone()]);
    const fl=X.flow(g,[a,a.clone().lerp(bp,.5).add(vd.clone().multiplyScalar(R0*.2)),bp],8,m.material.color.getHex(),R0*.02);flows.push([k,fl])})});
  return p=>{const k=Math.min(ids.length-1,Math.floor(p)),f=p-Math.floor(p),t=performance.now()/1000;
   ids.forEach((id,i)=>{const m=parts[id];if(!m)return;const on=i===k;m.material.emissive=m.material.color.clone();m.material.emissiveIntensity=on?.25+.2*Math.sin(t*5):0;fade(m,on?1:.28)});
@@ -211,16 +212,16 @@ async function brainparts(g,st){st=st||'';
  if(st==='lobes'){const r=await ld(g,'brain',{col:Object.fromEntries(Object.entries(LOBE).map(([k,v])=>[k,v[0]])),only:Object.keys(LOBE)});look(r,{roughness:.55,clearcoat:.35});
   const G=r.G,ids=Object.keys(LOBE).filter(k=>G[k]);const bb=new T.Box3().setFromObject(r.group),ctr=bb.getCenter(V()),R0=bb.getSize(V()).length()/2;
   const labs=ids.map((id,i)=>L(LOBE[id][1][0],LOBE[id][1][1],anchor(G[id],0,0),[G[id]],null,i%2?1:-1));
-  const steps=ids.map(id=>I(LOBE[id][1][0]+': '+LOBE[id][2].map(x=>x[0].toLowerCase()).join(', '),LOBE[id][1][1]+': '+LOBE[id][2].map(x=>x[1].toLowerCase()).join(', ')));
-  return {lead:1,noViv:1,still:1,view:[.9,.25,.6],focus:{p:ctr.clone().add(V(0,R0*.35,0)),d:R0*5.2},steps,anim:tour(g,G,ids,ctr,R0,[.9,.25,.6]),labels:labs}}
+  const steps=ids.map(id=>I(LOBE[id][1][0]+': '+LOBE[id][2].map(x=>x[0][0].toLowerCase()+x[0].slice(1)).join(', '),LOBE[id][1][1]+': '+LOBE[id][2].map(x=>x[1][0].toLowerCase()+x[1].slice(1)).join(', ')));
+  return {lead:1,noViv:1,still:1,view:[.9,.25,.6],focus:{p:ctr.clone().add(V(0,R0*(innerWidth<700?.56:.35),0)),d:R0*4.4},fw:Array(6).fill(.8),steps,anim:tour(g,G,ids,ctr,R0,[.9,.25,.6],.95),labels:labs}}
  const r=await ld(g,'at_nerv',{col:Object.fromEntries(Object.entries(NERV).map(([k,v])=>[k,v[0]]))});look(r,{roughness:.55,clearcoat:.35});
  const G=r.G,labs=[];const cut=st==='cut'||st==='';
  if(cut&&G.hemi)leftOnly(G.hemi.geometry)
  const order=['hemi','dien','mid','pons','med','cb','cord'].filter(id=>G[id]);
  order.forEach((id,i)=>{const p=anchor(G[id],cut&&id==='hemi'?1:0,id==='cb'||id==='cord'?-1:1);labs.push(L(NERV[id][1][0],NERV[id][1][1],p,[G[id]],NERV[id][2],i%2?1:-1))});
  if(st==='cut'||st==='out')return {lead:1,noViv:1,still:0,view:[st==='cut'?1:.35,.1,st==='cut'?0:1],focus:{p:V(0,1.56,0),d:.55},labels:labs};
- const ctr=V(0,1.53,0),R0=.11;const steps=order.map(id=>I(NERV[id][1][0]+': '+NERV[id][2][0],NERV[id][1][1]+': '+NERV[id][2][1]));
- return {lead:1,noViv:1,still:1,view:[1,.12,.08],focus:{p:V(0,1.57,0),d:.7},steps,anim:tour(g,G,order,ctr,R0,[1,.12,.08]),labels:labs}}
+ const ctr=V(0,1.53,.06),R0=.11;const steps=order.map(id=>I(NERV[id][1][0]+': '+NERV[id][2][0],NERV[id][1][1]+': '+NERV[id][2][1]));
+ return {lead:1,noViv:1,still:1,view:[1,.12,.08],focus:{p:V(0,innerWidth<700?1.61:1.57,.06),d:.62},fw:Array(7).fill(.74),steps,anim:tour(g,G,order,ctr,R0,[1,.12,.08],1.12),labels:labs}}
 
 /* Бұлшықет ұлпасының түрлері (микроскоп астында) */
 function stripes(c1,c2,n){const cv=document.createElement('canvas');cv.width=32;cv.height=512;const x=cv.getContext('2d');x.fillStyle=c1;x.fillRect(0,0,32,512);x.fillStyle=c2;for(let i=0;i<n;i++)x.fillRect(0,i*512/n,32,512/n*.38);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
