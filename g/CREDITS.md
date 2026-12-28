@@ -109,3 +109,4 @@
 - `p_dig.glb`: ас қорыту ферменттері, инсулин рецепторы, GLUT4 – Protein Data Bank (CC0): 1SMD, 1PSN, 1TRN, 1LPB, 6SOF, 1IRK, 7WSM; беті `tools/surf2.py` арқылы есептелген
 - `p_vir.glb`: АПФ2 рецепторы, ДНҚ-лигаза I, EcoRI рестриктазасы, коронавирустың РНҚ-полимеразасы – Protein Data Bank (CC0): 6M17, 1X9N, 1ERI, 6YYT; беті `tools/surf4.py`
 - `p_cas.glb`: Cas9 нәруызы бағыттаушы РНҚ-мен (PDB 5F9R), `tools/surf5.py`.
+- `p_horm.glb`: эстроген рецепторы (PDB 1HCQ, 1ERE), фенилаланингидроксилаза (PDB 2PAH), CC0, `tools/surf6.py`.
