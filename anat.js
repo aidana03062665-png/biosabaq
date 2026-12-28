@@ -193,12 +193,20 @@ function tour(g,parts,ids,ctr,R0,view){const X=NH2,badges=[],flows=[];const vd=V
  ids.forEach((id,k)=>{const m=parts[id];if(!m)return;const a=anchor(m,0,0);
   (id in FN?FN[id]:LOBE[id][2]).forEach((f,j,arr)=>{const col=j%2,row=Math.floor(j/2),nc=Math.min(2,arr.length);
    const bp=ctr.clone().add(hz.clone().multiplyScalar(nc>1?(col?.9:-.9)*R0:0)).add(V(0,R0*(1.12+row*.36),0)).add(vd.clone().multiplyScalar(R0*.3));
-   const sp=X.txt(g,f,bp,R0*.19,{bg:'#0b2a3aee',bc:'#'+new T.Color(m.material.color).getHexString(),c:'#fff',ro:20});sp.visible=false;badges.push([k,sp,sp.scale.clone()]);
+   const sp=X.txt(g,f,bp,R0*.19,{bg:'#26382fee',bc:'#'+new T.Color(m.material.color).getHexString(),c:'#fff',ro:20});sp.visible=false;badges.push([k,sp,sp.scale.clone()]);
    const fl=X.flow(g,[a,a.clone().lerp(bp,.5).add(vd.clone().multiplyScalar(R0*.2)),bp],8,m.material.color.getHex(),R0*.02);flows.push([k,fl])})});
  return p=>{const k=Math.min(ids.length-1,Math.floor(p)),f=p-Math.floor(p),t=performance.now()/1000;
   ids.forEach((id,i)=>{const m=parts[id];if(!m)return;const on=i===k;m.material.emissive=m.material.color.clone();m.material.emissiveIntensity=on?.25+.2*Math.sin(t*5):0;fade(m,on?1:.28)});
   badges.forEach(([i,sp,sc])=>{sp.visible=i===k;if(i===k){const s=Math.min(1,f*4);sp.scale.set(sc.x*s,sc.y*s,1)}});
   flows.forEach(([i,fl])=>fl.set(t*.5,i===k,1))}}
+/* Бір сыңарын ғана қалдыру: торды байланысқан бөліктерге жіктеп, ортасы x>0 жақтағыларын алып тастайды (қатпарларды қақ жармайды) */
+function leftOnly(ge){const P=ge.attributes.position,I=ge.index.array,key={},id=[],par=[];
+ for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)*2e4)+','+Math.round(P.getY(i)*2e4)+','+Math.round(P.getZ(i)*2e4);if(key[k]===undefined){key[k]=par.length;par.push(par.length)}id[i]=key[k]}
+ const f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};
+ for(let i=0;i<I.length;i+=3){const a=f(id[I[i]]);par[f(id[I[i+1]])]=a;par[f(id[I[i+2]])]=f(a)}
+ const sx={};for(let i=0;i<P.count;i++){const r=f(id[i]);sx[r]=(sx[r]||0)+P.getX(i)}
+ const keep=[];for(let i=0;i<I.length;i+=3)if(sx[f(id[I[i]])]<0)keep.push(I[i],I[i+1],I[i+2]);
+ ge.setIndex(keep)}
 async function brainparts(g,st){st=st||'';
  if(st==='lobes'){const r=await ld(g,'brain',{col:Object.fromEntries(Object.entries(LOBE).map(([k,v])=>[k,v[0]])),only:Object.keys(LOBE)});look(r,{roughness:.55,clearcoat:.35});
   const G=r.G,ids=Object.keys(LOBE).filter(k=>G[k]);const bb=new T.Box3().setFromObject(r.group),ctr=bb.getCenter(V()),R0=bb.getSize(V()).length()/2;
@@ -207,7 +215,7 @@ async function brainparts(g,st){st=st||'';
   return {lead:1,noViv:1,still:1,view:[.9,.25,.6],focus:{p:ctr.clone().add(V(0,R0*.35,0)),d:R0*5.2},steps,anim:tour(g,G,ids,ctr,R0,[.9,.25,.6]),labels:labs}}
  const r=await ld(g,'at_nerv',{col:Object.fromEntries(Object.entries(NERV).map(([k,v])=>[k,v[0]]))});look(r,{roughness:.55,clearcoat:.35});
  const G=r.G,labs=[];const cut=st==='cut'||st==='';
- if(cut&&G.hemi){const pl=new T.Plane(V(-1,0,0),0);G.hemi.material.clippingPlanes=[pl];G.hemi.material.side=T.DoubleSide}
+ if(cut&&G.hemi)leftOnly(G.hemi.geometry)
  const order=['hemi','dien','mid','pons','med','cb','cord'].filter(id=>G[id]);
  order.forEach((id,i)=>{const p=anchor(G[id],cut&&id==='hemi'?1:0,id==='cb'||id==='cord'?-1:1);labs.push(L(NERV[id][1][0],NERV[id][1][1],p,[G[id]],NERV[id][2],i%2?1:-1))});
  if(st==='cut'||st==='out')return {lead:1,noViv:1,still:0,view:[st==='cut'?1:.35,.1,st==='cut'?0:1],focus:{p:V(0,1.56,0),d:.55},labels:labs};

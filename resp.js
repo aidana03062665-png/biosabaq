@@ -139,7 +139,7 @@ ORG[3].b=async function(g){const w=await real(g,'g/locust.glb',2.6,0,0);const tr
  return {l:[[I('Тыныс тесіктері (стигмалар)','Дыхальца (стигмы)'),sp[3].position.clone(),sp],[I('Трахеялар','Трахеи'),V(.3,.16,.1),tr],[I('Құрсақ','Брюшко'),V(.5,-.05,.15),w]],
   a:(t,on,f)=>{const x=on?XR(f):0;if(w)w.userData.fade(1-.7*x);show(all,x);fl.forEach(q=>q.set(t*.35,on&&x>.5,1))}}};
 // 5 балық (сазан/кои) – желбезектер
-ORG[4].b=async function(g){const w=await real(g,'g/koi.glb',2.6,0,0);const arches=[],fil=[];
+ORG[4].b=async function(g){const w=await real(g,'g/z_carp.glb',2.6,0,0);const arches=[],fil=[];
  for(let k=0;k<4;k++){const x=-.5+k*.06;const cu=[];for(let i=0;i<=8;i++){const a=-1.1+i/8*2.2;cu.push(V(x,Math.sin(a)*.28,Math.cos(a)*.14))}arches.push(tube(g,cu,.016,0xb91c1c,{em:0xb91c1c,ei:.3},24));
   for(let i=1;i<8;i++){const p=cu[i];fil.push(cyl(g,p,p.clone().add(V(.1,0,.02)),.011,.004,0xef4444,{em:0xef4444,ei:.3}))}}
  const all=arches.concat(fil);const fl=[gas(g,V(-1.7,0,0),V(-.6,0,.05),6,O2,.04,V(0,.05,0)),gas(g,V(-.4,0,.12),V(-.1,-.3,.6),5,CO2,.035)];
