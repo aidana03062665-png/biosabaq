@@ -6,7 +6,7 @@ const {T,V,C,PM,add,sm,rnd,seed,noise,paint,leafGeo,anchor}=NH;const {fl,cloud,b
 const TAU=6.28318,quiet=m=>{m.userData.noViv=m.userData.noHR=1;return m},G=(p,x,y,z)=>{const q=new T.Group();p.add(q);q.position.set(x||0,y||0,z||0);return q},ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},r2=k=>(rnd()-.5)*2*k,UP=V(0,1,0);
 const at=i=>({on:[i?i+.06:0,i+1]}),stg=(w,n)=>Array.from({length:n},()=>G(w)),show=(S,p)=>{const i=Math.min(S.length-1,Math.floor(p+1e-4));S.forEach((s,j)=>s.visible=j===i);return i};
 /* ---- ортақ бөлшектер ---- */
-const soilC=p=>{const n=noise(p.x*3,p.y*3,p.z*3+1),m=noise(p.x*11,p.y*11,p.z*11+5);const c=C(0x2f2017).lerp(C(0x5a3f2b),.25+.5*sm(0,-2.6,p.y)).multiplyScalar(.75+.5*n);if(m>.6)c.lerp(C(0x8a6b4d),(m-.6)*1.2);return c};
+const soilC=p=>{const n=noise(p.x*3,p.y*3,p.z*3+1);const c=C(0x2f2017).lerp(C(0x5a3f2b),.25+.5*sm(0,-2.6,p.y)).multiplyScalar(.85+.4*n);return c};soilC.soil=1;
 const soil=(par,b,o)=>{o=o||{};const g=G(par);GEO.block(g,b,(x,z)=>(o.y||0)+.12*(noise(x*3,z*3,8)-.4)+.05*noise(x*11,z*11,1),p=>C(0x3a281b).multiplyScalar(.7+.7*noise(p.x*6,p.z*6,3)),{bot:o.bot||-2,nx:80,nz:26,ny:30,sc:soilC});const st=[];for(let i=0;i<(o.st==null?34:o.st);i++)st.push([V(b[0]+.1+rnd()*(b[1]-b[0]-.2),(o.y||0)-.2-rnd()*((o.y||0)-(o.bot||-2)-.35),b[3]),[.03+rnd()*.05,.025+rnd()*.04,.035],[rnd()*3,rnd()*3,0]]);inst(g,lump(new T.SphereGeometry(1,12,9),.3,2),PM(0x8c7b66,{r:.9,cc:0}),st);return g};
 const LC=[0x3d5f31,0x7d9a55,0xb7c591];
 /* жапырақ: a – бағыты (y осінен), up – көтерілуі */
