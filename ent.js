@@ -17,8 +17,8 @@ const ICO={q:'1️⃣',x:'📊',s:'🔗',m:'☑️'},max=z=>z.y==='s'||z.y==='m'
 
 /* ——— Мақсат тестінен сұрақ қоры ——— */
 let PL=null;
-const pool=()=>PL||(PL=TP.map(t=>{const r=[];GR.forEach(g=>{const G=((window.OG||{})[g]||{}).goals||{};Object.keys(G).forEach(c=>{if(t.re.test(c))(G[c].q||[]).forEach((q,i)=>{if(q[2]&&q[2].length===4&&q[3]&&q[3].length===4&&!/3D|модельде|на модели|в модели/i.test(q[0]+q[1]))r.push({g,c,i})})})});return r}));
-const gq=z=>{const q=(((window.OG[z.g]||{}).goals||{})[z.c]||{q:[]}).q[z.i];return q&&{q:[q[0],q[1]],o:[q[2],q[3]]}};
+const pool=()=>PL||(PL=TP.map(t=>{const r=[];GR.forEach(g=>{const G=((window.OG||{})[g]||{}).goals||{};Object.keys(G).forEach(c=>{if(t.re.test(c))(G[c].q||[]).forEach((q,i)=>{if(q[2]&&q[2].length===4&&q[3]&&q[3].length===4&&q[0].length>21&&!/3D|модельде|на модели|в модели/i.test(q[0]+q[1]))r.push({g,c,i})})})});return r}));
+const gq=z=>{const q=(((window.OG[z.g]||{}).goals||{})[z.c]||{q:[]}).q[z.i];return q&&{q:[q[0],q[1]],o:[q[2].map(cap),q[3].map(cap)]}},cap=s=>/^[а-яёәіңғүұқөһ]{2}/.test(s)?s[0].toUpperCase()+s.slice(1):s;
 const get=z=>z.y==='q'?(z.c?gq(z):TP[z.t].q[z.i]):z.y==='x'?TP[z.t].cx[z.n].q[z.i]:z.y==='s'?TP[z.t].ma[z.i]:TP[z.t].mu[z.i];
 const mk=(z,R)=>Object.assign(z,{ord:shuf(z.y==='m'?[0,1,2,3,4,5]:[0,1,2,3],R),a:z.y==='m'?[]:z.y==='s'?[-1,-1]:-1});
 
@@ -104,12 +104,12 @@ function topic(app,id){const k=TP.findIndex(t=>t.id===id),t=TP[k],l=LG();if(!t){
   $('.ol-pic',B).onclick=()=>window.BS.open3d(t.m[0],t.m[1]);$('#eng',B).onclick=()=>{tab='q';topic(app,id);scrollTo(0,0)}}
  else if(tab==='q'){const n=pool()[k].length,S=[['q',TY.q[l],t.q.length],['s',TY.s[l],t.ma.length],['m',TY.m[l],t.mu.length],['x',T('Контекст','Контекст'),5]].concat(n?[['g',T('Сабақ тесттерінен','Из тестов к урокам'),n]]:[]);
   B.innerHTML=`<div class="og-bar en-sb">${S.map(x=>`<button class="chip ${sub===x[0]?'on':''}" data-s="${x[0]}">${x[1]} · ${x[2]}</button>`).join('')}</div>${sub==='g'?`<p class="note">${T('Қордан кездейсоқ 10 сұрақ алынады.','Из базы берутся 10 случайных вопросов.')}</p>`:''}<div id="ent2"></div>`;
-  $$('[data-s]',B).forEach(b=>b.onclick=()=>{sub=b.dataset.s;topic(app,id)});
+  $$('[data-s]',B).forEach(b=>b.onclick=()=>{sub=b.dataset.s;topic(app,id)});mid(B);
   train($('#ent2',B),id+sub,()=>sub==='g'?shuf(pool()[k]).slice(0,10).map(g=>mk({y:'q',t:k,g:g.g,c:g.c,i:g.i})):(sub==='x'?all('x',k):shuf(all(sub,k))).map(z=>mk(z)))}
  else{const by=GR.map(g=>[g,Object.keys(((window.OG[g]||{}).goals)||{}).filter(c=>t.re.test(c))]).filter(x=>x[1].length);
   B.innerHTML=by.map(([g,C])=>`<h2 class="ol-h2">${g} ${T('сынып','класс')}</h2><div class="en-ls">${C.map(c=>`<a href="#og-${c}"><b>${c}</b><span>${esc(window.OG[g].goals[c].t[l])}</span></a>`).join('')}</div>`).join('')}}
 function kind(app,y){if(!TY[y]){location.hash='ent';return}const l=LG();
- app.innerHTML=`<section class="band"><div class="wrap ol en">${back()}<h1 class="ol-h">${ICO[y]} ${TY[y][l]}</h1><p class="note">${RULE[y][l]}</p><div class="og-bar en-sb">${['q','x','s','m'].map(k=>`<a class="chip ${k===y?'on':''}" href="#ent-k-${k}">${TY[k][l]}</a>`).join('')}</div><div id="enb"></div></div></section>`;
+ app.innerHTML=`<section class="band"><div class="wrap ol en">${back()}<h1 class="ol-h">${ICO[y]} ${TY[y][l]}</h1><p class="note">${RULE[y][l]}</p><div class="og-bar en-sb">${['q','x','s','m'].map(k=>`<a class="chip ${k===y?'on':''}" href="#ent-k-${k}">${TY[k][l]}</a>`).join('')}</div><div id="enb"></div></div></section>`;mid(app);
  train($('#enb',app),'k'+y,()=>(y==='x'?shuf(TP.map((_,t)=>t)).slice(0,2).flatMap(t=>all('x',t)):shuf(TP.flatMap((_,t)=>all(y,t))).slice(0,10)).map(z=>mk(z)))}
 
 /* ——— Сынақ ҰБТ ——— */
@@ -129,7 +129,7 @@ function run(app){const L=EX.it,i=EX.cur,z=L[i],left=L.filter(q=>!full(q)).lengt
  app.innerHTML=`<section class="band"><div class="wrap ol en"><div class="ol-top"><b id="olt"></b><span>${vn(EX.v)} · ${T('Жауапсыз','Без ответа')}: ${left}</span><button class="btn s" id="olf">${T('Аяқтау','Завершить')}</button></div>
  <div class="en-dt">${secs.map(([a,b,k])=>`<div class="ol-dots" title="${TY[k][LG()]}">${L.slice(a,b).map((q,j)=>`<button data-j="${a+j}" class="${a+j===i?'on':''} ${full(q)?'dn':''}">${a+j+1}</button>`).join('')}</div>`).join('')}</div>
  <p class="en-ty">${ICO[s[2]]} ${TY[s[2]][LG()]} <small>· ${max(z)} ${T('балл',max(z)>1?'балла':'балл')}</small></p>${z.y==='x'?ctx(z):''}<div class="ol-q big"><p>${i+1}. ${esc(get(z).q[LG()])} ${hint(z)}</p><div id="eno">${body(z,false)}</div></div>
- <div class="og-nav">${i?`<button class="btn o" data-j="${i-1}">← ${T('Алдыңғы','Назад')}</button>`:'<span></span>'}${i<39?`<button class="btn" data-j="${i+1}">${T('Келесі','Далее')} →</button>`:''}</div><div id="olc"></div></div></section>`;
+ <div class="og-nav">${i?`<button class="btn o" data-j="${i-1}">← ${T('Алдыңғы','Назад')}</button>`:'<span></span>'}${i<39?`<button class="btn" data-j="${i+1}">${T('Келесі','Далее')} →</button>`:''}</div><div id="olc"></div></div></section>`;mid(app);
  $$('[data-j]',app).forEach(b=>b.onclick=()=>{EX.cur=+b.dataset.j;save('entx',EX);run(app)});
  $$('#eno [data-k]',app).forEach(b=>b.onclick=()=>{if(set(z,b)){save('entx',EX);run(app)}});
  const end=()=>{finish();exam(app,EX.v);scrollTo(0,0)};
@@ -158,5 +158,7 @@ function sheet(v){const l=LG(),L=build(v),key=z=>{const at=k=>AB[z.ord.indexOf(k
  if(!window.TEACH.print(html,css,T('ҰБТ биология ','ЕНТ биология ')+v)){const s=$('#app .ol-start');if(s&&!$('.ol-np',s)){const n=document.createElement('p');n.className='note ol-np';n.textContent=T('Басып шығару компьютерде жұмыс істейді: BioSabaq сайтын ашыңыз.','Печать работает на компьютере: откройте сайт BioSabaq.');s.append(n)}}}
 
 window.ENTX={build,pts,get,pool,sheet};
+/* Телефонда таңдалған түйме жолақтың ортасында тұрады */
+const mid=app=>$$('.en-sb,.en-dt',app).forEach(w=>{const b=$('.on',w);if(b&&w.scrollWidth>w.clientWidth)w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-w.clientWidth/2+b.offsetWidth/2});
 window.vEnt=function(app,h){let m;if((m=/^ent-t-(\w+)$/.exec(h)))return topic(app,m[1]);if((m=/^ent-k-(\w)$/.exec(h)))return kind(app,m[1]);if((m=/^ent-v-(\d+)$/.exec(h)))return exam(app,+m[1]);hub(app)};
 })();
