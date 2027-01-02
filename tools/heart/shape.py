@@ -64,7 +64,7 @@ def outer(x, y, z):
 def rot(x, y, cx, cy, a): c = math.cos(a); s = math.sin(a); u = x - cx; v = y - cy; return u * c + v * s, -u * s + v * c
 @njit(**J)
 def vent(x, y, z):  # қарыншалар қуысы
-    u, v = rot(x, y, -.43, -.43, .30); rv = ell(u, v, z + .02, .41, .53, .42); u, v = rot(x, y, .415, -.45, -.06); lv = ell(u, v, z + .03, .262, .53, .42); return rv, lv
+    u, v = rot(x, y, -.46, -.43, .30); rv = ell(u, v, z + .02, .435, .54, .43); u, v = rot(x, y, .415, -.45, -.06); lv = ell(u, v, z + .03, .252, .53, .42); return rv, lv
 @njit(**J)
 def atr(x, y, z): return ell(x + .53, y - .46, z + .06, .475, .345, .40), ell(x - .53, y - .47, z + .10, .475, .315, .42)
 @njit(**J)

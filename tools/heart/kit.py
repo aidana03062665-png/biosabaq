@@ -53,3 +53,23 @@ def spline(P, n):
         o.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     return np.array(o)
 def chain(P, n=24): Q = spline(P, n); return np.hstack([Q[:-1], Q[1:]])
+def mk_shade(sdf, col, hgt, iscut):  # әр нүктенің түсі, нормалі, көлеңкесі
+    @njit(parallel=True, fastmath=True)
+    def shade(P, N, part, ALL, k):  # ALL[i] – көлеңке түсіретін бөліктер
+        n = len(P); C = np.zeros((n, 3), np.float32); M = np.zeros((n, 3), np.float32)
+        for i in prange(n):
+            x, y, z = P[i, 0], P[i, 1], P[i, 2]; p = part[i]; e = .003
+            gx = sdf(x + e, y, z, p) - sdf(x - e, y, z, p); gy = sdf(x, y + e, z, p) - sdf(x, y - e, z, p); gz = sdf(x, y, z + e, p) - sdf(x, y, z - e, p); l = math.sqrt(gx * gx + gy * gy + gz * gz) + 1e-9; gx /= l; gy /= l; gz /= l
+            if gx * N[i, 0] + gy * N[i, 1] + gz * N[i, 2] < .2: gx, gy, gz = N[i, 0], N[i, 1], N[i, 2]
+            cut = iscut(x, y, z, gz, p); e = .0018; h = hgt(x, y, z, p, cut); hx = (hgt(x + e, y, z, p, cut) - h) / e; hy = (hgt(x, y + e, z, p, cut) - h) / e; hz = (hgt(x, y, z + e, p, cut) - h) / e; d = hx * gx + hy * gy + hz * gz
+            a = gx - k * (hx - d * gx); b = gy - k * (hy - d * gy); c = gz - k * (hz - d * gz); l = math.sqrt(a * a + b * b + c * c); M[i] = (a / l, b / l, c / l)
+            ao = 0.; w = 1.; s = 0.
+            for q in range(5):
+                r = .012 * 2.1 ** q; m = 9.
+                for t in range(len(ALL)):
+                    if ALL[t] == p or ALL[t] < 2: m = min(m, sdf(x + gx * r, y + gy * r, z + gz * r, ALL[t]))
+                ao += w * max(0., r - m) / r; s += w; w *= .85
+            ao = cl(1 - ao / s * 1.05, 0., 1.); u = col(x, y, z, gx, gy, gz, p, cut); f = .34 + .66 * ao
+            C[i] = (u[0] * (f ** .75), u[1] * f ** 1.25, u[2] * f ** 1.2)
+        return C, M
+    return shade
