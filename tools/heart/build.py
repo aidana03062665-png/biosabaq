@@ -5,9 +5,11 @@ from skimage.measure import marching_cubes
 from scipy import ndimage
 import xatlas, fast_simplification as fs
 from PIL import Image
-from kit import *; from shape import sdf; from paint import shade
+import os, importlib, glob, shutil
+for _c in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '__pycache__')): shutil.rmtree(_c)  # numba кэші ескі пішінді сақтап қалмасын
+from kit import *; MD = os.environ.get('PART', ''); SH = importlib.import_module(MD + 'shape'); PN = importlib.import_module(MD + 'paint'); sdf = SH.sdf; shade = PN.shade
 name, parts, SZ = sys.argv[1], [int(c) for c in sys.argv[2]], int(sys.argv[3]) if len(sys.argv) > 3 else 2048
-BOX = {0: ((-1.22, -1.42, -.98), (1.46, 1.72, .05), .0068, 62000), 1: ((-.85, -.46, -.36), (.80, .14, .03), .0042, 24000), 2: ((-.48, .32, -.74), (.86, 1.80, .58), .0078, 11000), 3: ((-.24, -.06, -.26), (1.46, 1.12, .70), .0078, 10000)}; BOX[4] = BOX[0]
+BOX = {0: ((-1.22, -1.42, -.98), (1.46, 1.72, .05), .0068, 62000), 1: ((-.85, -.46, -.36), (.80, .14, .03), .0042, 24000), 2: ((-.48, .32, -.74), (.86, 1.80, .58), .0078, 11000), 3: ((-.24, -.06, -.26), (1.46, 1.12, .70), .0078, 10000)}; BOX[4] = BOX[0]; BOX = getattr(SH, 'BOX', BOX); DIV = getattr(SH, 'DIV', 1.)
 @njit(parallel=True, fastmath=True)
 def grid(a, n, h, p):
     G = np.empty((n[0], n[1], n[2]), np.float32)
@@ -61,9 +63,11 @@ def view(b, tg, st=None):
     buf += b'\0' * (-len(buf) % 4); w = {'buffer': 0, 'byteOffset': len(buf), 'byteLength': len(b), 'target': tg}
     if st: w['byteStride'] = st
     bv.append(w); buf += b; return len(bv) - 1
-NM = {0: 'body', 4: 'body', 1: 'valve', 2: 'aorta', 3: 'pulm'}
-for p in parts:
-    F = fi[PT == p]; u, inv = np.unique(F, return_inverse=True); x = X[u]; c = (x.max(0) + x.min(0)) / 2; s = float(abs(x - c).max()); k = len(ac); q = np.zeros((len(u), 4), np.int16); q[:, :3] = np.round((x - c) / s * 32767); nn = np.zeros((len(u), 4), np.int8); nn[:, :3] = np.round(g[u] * 127); w = np.round(np.clip(uv[u], 0, 1) * 65535).astype(np.uint16)
+NM = {0: 'body', 4: 'body', 1: 'valve', 2: 'aorta', 3: 'pulm'}; NM = getattr(SH, 'NM', NM); X = X / DIV
+FP = PT.copy()
+if hasattr(PN, 'split'): FP = PN.split(v[f].mean(1), nf / (np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12), PT)  # торды бөліктерге жіктеу
+for p in sorted(set(FP.tolist())):
+    F = fi[FP == p]; u, inv = np.unique(F, return_inverse=True); x = X[u]; c = (x.max(0) + x.min(0)) / 2; s = float(abs(x - c).max()); k = len(ac); q = np.zeros((len(u), 4), np.int16); q[:, :3] = np.round((x - c) / s * 32767); nn = np.zeros((len(u), 4), np.int8); nn[:, :3] = np.round(g[u] * 127); w = np.round(np.clip(uv[u], 0, 1) * 65535).astype(np.uint16)
     ac += [{'bufferView': view(q.tobytes(), 34962, 8), 'componentType': 5122, 'normalized': True, 'count': len(u), 'type': 'VEC3', 'min': (q[:, :3].min(0) / 32767).tolist(), 'max': (q[:, :3].max(0) / 32767).tolist()}, {'bufferView': view(nn.tobytes(), 34962, 4), 'componentType': 5120, 'normalized': True, 'count': len(u), 'type': 'VEC3'}, {'bufferView': view(w.tobytes(), 34962, 4), 'componentType': 5123, 'normalized': True, 'count': len(u), 'type': 'VEC2'}, {'bufferView': view(inv.reshape(-1).astype(np.uint32).tobytes(), 34963), 'componentType': 5125, 'count': int(F.size), 'type': 'SCALAR'}]
     ms.append({'name': NM[p], 'primitives': [{'attributes': {'POSITION': k, 'NORMAL': k + 1, 'TEXCOORD_0': k + 2}, 'indices': k + 3, 'material': 0}]}); nd.append({'name': NM[p], 'mesh': len(ms) - 1, 'translation': c.tolist(), 'scale': [s] * 3})
 buf += b'\0' * (-len(buf) % 4); j = json.dumps({'asset': {'version': '2.0', 'generator': 'BioSabaq tools/heart'}, 'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization'], 'scene': 0, 'scenes': [{'nodes': list(range(len(nd)))}], 'nodes': nd, 'meshes': ms, 'materials': [{'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .6}}], 'accessors': ac, 'bufferViews': bv, 'buffers': [{'byteLength': len(buf)}]}, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)

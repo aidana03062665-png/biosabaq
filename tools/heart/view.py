@@ -1,4 +1,4 @@
-import sys, numpy as np, math; from numba import njit, prange; from kit import *; from shape import sdf; from PIL import Image
+import sys, numpy as np, math; from numba import njit, prange; from kit import *; import os, importlib; sdf = importlib.import_module(os.environ.get('PART', '') + 'shape').sdf; from PIL import Image
 @njit(parallel=True, fastmath=True)
 def render(W, H, cx, cy, s, ry, P):
     im = np.zeros((H, W, 3), np.float32); cr = math.cos(ry); sr = math.sin(ry); dx = -sr; dz = -cr

@@ -55,21 +55,6 @@ def col(x, y, z, nx, ny, nz, p, cut):
     c = mixc((.42, .15, .15), (.58, .30, .27), F); w = fbm(x * 5, y * 5, z * 5, 2); s = 1 - abs(2 * noise(x * 46 + w * 7, y * 9, z * 46 + w * 5) - 1); c = mixc(c, (.76, .50, .45), .35 * s * s); pa = tubes(x, y, z, PAP, .02)
     if pa < .012: k = ss(-.52, -.36, y); c = mixc(c, mixc((.66, .32, .29), (.84, .66, .57), k), .5 + .45 * k); c = mixc(c, (.50, .10, .10), .35 * veins(x, y, z, 9., 6.))
     return mixc(c, (.80, .62, .55), .45 * ss(.0, .10, y))
-@njit(parallel=True, fastmath=True)
-def shade(P, N, part, ALL, k):  # ALL[i] – көлеңке түсіретін бөліктер
-    n = len(P); C = np.zeros((n, 3), np.float32); M = np.zeros((n, 3), np.float32)
-    for i in prange(n):
-        x, y, z = P[i, 0], P[i, 1], P[i, 2]; p = part[i]; e = .003
-        gx = sdf(x + e, y, z, p) - sdf(x - e, y, z, p); gy = sdf(x, y + e, z, p) - sdf(x, y - e, z, p); gz = sdf(x, y, z + e, p) - sdf(x, y, z - e, p); l = math.sqrt(gx * gx + gy * gy + gz * gz) + 1e-9; gx /= l; gy /= l; gz /= l
-        if gx * N[i, 0] + gy * N[i, 1] + gz * N[i, 2] < .2: gx, gy, gz = N[i, 0], N[i, 1], N[i, 2]
-        cut = 1. if p in (0, 4) and z > -.016 and gz > .72 and outer(x, y, z) < .0 else 0.; e = .0018; h = hgt(x, y, z, p, cut); hx = (hgt(x + e, y, z, p, cut) - h) / e; hy = (hgt(x, y + e, z, p, cut) - h) / e; hz = (hgt(x, y, z + e, p, cut) - h) / e; d = hx * gx + hy * gy + hz * gz
-        a = gx - k * (hx - d * gx); b = gy - k * (hy - d * gy); c = gz - k * (hz - d * gz); l = math.sqrt(a * a + b * b + c * c); M[i] = (a / l, b / l, c / l)
-        ao = 0.; w = 1.; s = 0.
-        for q in range(5):
-            r = .012 * 2.1 ** q; m = 9.
-            for t in range(len(ALL)):
-                if ALL[t] == p or ALL[t] < 2: m = min(m, sdf(x + gx * r, y + gy * r, z + gz * r, ALL[t]))
-            ao += w * max(0., r - m) / r; s += w; w *= .85
-        ao = cl(1 - ao / s * 1.05, 0., 1.); u = col(x, y, z, gx, gy, gz, p, cut); f = .34 + .66 * ao
-        C[i] = (u[0] * (f ** .75), u[1] * f ** 1.25, u[2] * f ** 1.2)
-    return C, M
+@njit(**J)
+def iscut(x, y, z, gz, p): return 1. if p in (0, 4) and z > -.016 and gz > .72 and outer(x, y, z) < .0 else 0.
+shade = mk_shade(sdf, col, hgt, iscut)
