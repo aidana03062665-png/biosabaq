@@ -2,7 +2,7 @@
    Беттер: #ent – басты, #ent-t-<id> – тақырып (қысқаша, жаттығу, сабақтар), #ent-k-<q|x|s|m> – тапсырма түрі бойынша жаттығу,
    #ent-v-<1..12> – тұрақты нұсқа (экранда да, қағазда да бірдей), #ent-v-0 – кездейсоқ нұсқа.
    Нұсқа құрылымы ҰТО спецификациясымен бірдей: 25 бір жауапты + 5 контекст + 5 сәйкестендіру + 5 бірнеше жауапты = 40 тапсырма, 50 балл.
-   25 сұрақтың 8-і – ҰБТ банкінен, қалғаны – 7–11 сынып мақсаттарының тестінен (OG). */
+   25 сұрақтың 8-і – ҰБТ банкінен, 17-сі – 7–11 сынып мақсаттарының тестінен (OG) іріктелген, түсіндірмесімен entq.js ішінде. */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const LG=()=>window.BS.lg()?1:0,T=(k,r)=>LG()?r:k,esc=s=>window.BS.esc(s);
@@ -16,18 +16,27 @@ const RULE={q:['4 нұсқадан бір жауап, 1 балл','один от
 const ICO={q:'1️⃣',x:'📊',s:'🔗',m:'☑️'},max=z=>z.y==='s'||z.y==='m'?2:1;
 
 /* ——— Мақсат тестінен сұрақ қоры ——— */
+/* ҰБТ деңгейіне сай емес не тақырыпқа жатпайтын сұрақтар жаттығуға да алынбайды */
+const OUT=/^(7\.1\.7\.9|7\.3\.2\.[34]|8\.1\.5\.4)$/,OUTQ=/3D|модельде|на модели|в модели|для потребителя|фактор риска рака|^В пищеварительную систему|^Какую долю отходов/i;
 let PL=null;
-const pool=()=>PL||(PL=TP.map(t=>{const r=[];GR.forEach(g=>{const G=((window.OG||{})[g]||{}).goals||{};Object.keys(G).forEach(c=>{if(t.re.test(c))(G[c].q||[]).forEach((q,i)=>{if(q[2]&&q[2].length===4&&q[3]&&q[3].length===4&&q[0].length>21&&!/3D|модельде|на модели|в модели/i.test(q[0]+q[1]))r.push({g,c,i})})})});return r}));
-const gq=z=>{const q=(((window.OG[z.g]||{}).goals||{})[z.c]||{q:[]}).q[z.i];return q&&{q:[q[0],q[1]],o:[q[2].map(cap),q[3].map(cap)]}},cap=s=>/^[а-яёәіңғүұқөһ]{2}/.test(s)?s[0].toUpperCase()+s.slice(1):s;
+const pool=()=>PL||(PL=TP.map(t=>{const r=[];GR.forEach(g=>{const G=((window.OG||{})[g]||{}).goals||{};Object.keys(G).forEach(c=>{if(t.re.test(c)&&!OUT.test(c))(G[c].q||[]).forEach((q,i)=>{if(q[2]&&q[2].length===4&&q[3]&&q[3].length===4&&q[0].length>21&&!OUTQ.test(q[1])&&!/модельде/.test(q[0])&&!(t.id==='div'&&/Харди|аллел/.test(q[1])))r.push({g,c,i})})})});return r}));
+/* entq.js жолын мақсат тестінен табу: мақсат коды + орысша сұрақтың басы */
+const find=x=>{const g=+x.c.split('.')[0],G=((window.OG||{})[g]||{}).goals||{},r=[];((G[x.c]||{}).q||[]).forEach((q,i)=>{if(q[1].indexOf(x.h)===0)r.push({g,c:x.c,i})});return r};
+let EQ=null,BQ=null;
+const best=()=>BQ||(BQ=TP.map((t,k)=>{const L=(window.ENTQ[t.id]||[]).map(x=>find(x)[0]).filter(Boolean);return L.length?L:pool()[k]}));
+const exq=()=>{if(!EQ){EQ={};Object.keys(window.ENTQ).forEach(t=>window.ENTQ[t].forEach(x=>{const f=find(x)[0];if(f)EQ[f.c+'_'+f.i]=x.ex}))}return EQ};
+const gq=z=>{const q=(((window.OG[z.g]||{}).goals||{})[z.c]||{q:[]}).q[z.i];return q&&{q:[q[0],q[1]],ex:exq()[z.c+'_'+z.i],o:[q[2].map(cap),q[3].map(cap)]}},cap=s=>/^[а-яёәіңғүұқөһ][а-яёәіңғүұқөһ ]/.test(s)?s[0].toUpperCase()+s.slice(1):s;
 const get=z=>z.y==='q'?(z.c?gq(z):TP[z.t].q[z.i]):z.y==='x'?TP[z.t].cx[z.n].q[z.i]:z.y==='s'?TP[z.t].ma[z.i]:TP[z.t].mu[z.i];
 const mk=(z,R)=>Object.assign(z,{ord:shuf(z.y==='m'?[0,1,2,3,4,5]:[0,1,2,3],R),a:z.y==='m'?[]:z.y==='s'?[-1,-1]:-1});
 
 /* Тұрақты нұсқа: жаңа тапсырмалар 12 нұсқада қайталанбайды */
-function build(v){const n=TP.length,R=v?rng(7001*v):Math.random,P=pool(),out=[],one=(len,per,s)=>Array.from({length:per},(_,j)=>{const i=(v-1)*per+j;return{t:(i+s)%n,i:Math.floor(i/n)%len}});
+function build(v){const n=TP.length,R=v?rng(7001*v):Math.random,P=best(),out=[],one=(len,per,s)=>Array.from({length:per},(_,j)=>{const i=(v-1)*per+j;return{t:(i+s)%n,i:Math.floor(i/n)%len}});
  const pick=(key,per,s,len)=>v?one(len,per,s):shuf(TP.map((_,t)=>t)).slice(0,per).map(t=>({t,i:Math.random()*TP[t][key].length|0}));
  const cnt=TP.map(()=>0),Q=pick('q',8,0,8).map(o=>{cnt[o.t]++;return Object.assign({y:'q'},o)});
  const ex=v?(v-1)%n:Math.random()*n|0;
- TP.forEach((_,t)=>{const need=(t===ex?3:2)-cnt[t],L=v?shuf(P[t],rng(31*t+5)):shuf(P[t]);for(let j=0;j<need&&L.length;j++){const g=L[(v?(v-1)*3+j:j)%L.length];Q.push({y:'q',t,g:g.g,c:g.c,i:g.i})}});
+ /* алдыңғы нұсқалар осы тақырыптан қанша сұрақ алды */
+ const used=t=>{let s=0;for(let w=1;w<v;w++){s+=(w-1)%n===t?3:2;for(let j=0;j<8;j++)if(((w-1)*8+j)%n===t)s--}return s};
+ TP.forEach((_,t)=>{const need=(t===ex?3:2)-cnt[t],L=v?P[t]:shuf(P[t]),s=v?used(t):0;for(let j=0;j<need&&L.length;j++){const g=L[(s+j)%L.length];Q.push({y:'q',t,g:g.g,c:g.c,i:g.i})}});
  shuf(Q,R).forEach(z=>out.push(z));
  const ct=v?(v-1)%n:Math.random()*n|0,nc=0;TP[ct].cx[nc].q.forEach((_,i)=>out.push({y:'x',t:ct,n:nc,i}));
  pick('ma',5,3,5).forEach(o=>out.push(Object.assign({y:'s'},o)));pick('mu',5,8,5).forEach(o=>out.push(Object.assign({y:'m'},o)));
@@ -157,7 +166,7 @@ function sheet(v){const l=LG(),L=build(v),key=z=>{const at=k=>AB[z.ord.indexOf(k
  <div class="k"><h1>${T('Жауаптары (мұғалімге)','Ответы (для учителя)')} · ${vn(v)}</h1><div class="c">${L.map((z,i)=>`<p><b>${i+1}. ${key(z)}</b>${get(z).ex?' – '+esc(get(z).ex[l]):` – ${T('мақсат','цель')} ${z.c}`}</p>`).join('')}</div></div>`;
  if(!window.TEACH.print(html,css,T('ҰБТ биология ','ЕНТ биология ')+v)){const s=$('#app .ol-start');if(s&&!$('.ol-np',s)){const n=document.createElement('p');n.className='note ol-np';n.textContent=T('Басып шығару компьютерде жұмыс істейді: BioSabaq сайтын ашыңыз.','Печать работает на компьютере: откройте сайт BioSabaq.');s.append(n)}}}
 
-window.ENTX={build,pts,get,pool,sheet};
+window.ENTX={build,pts,get,pool,sheet,find};
 /* Телефонда таңдалған түйме жолақтың ортасында тұрады */
 const mid=app=>$$('.en-sb,.en-dt',app).forEach(w=>{const b=$('.on',w);if(b&&w.scrollWidth>w.clientWidth)w.scrollLeft+=b.getBoundingClientRect().left-w.getBoundingClientRect().left-w.clientWidth/2+b.offsetWidth/2});
 window.vEnt=function(app,h){let m;if((m=/^ent-t-(\w+)$/.exec(h)))return topic(app,m[1]);if((m=/^ent-k-(\w)$/.exec(h)))return kind(app,m[1]);if((m=/^ent-v-(\d+)$/.exec(h)))return exam(app,+m[1]);hub(app)};
