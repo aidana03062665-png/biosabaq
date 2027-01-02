@@ -214,7 +214,7 @@ async function gfilter(g,st){const SC=await PATH.sculpt(g,'gf');seed(12);const W
   L("Альбумин (ақуыз)","Альбумин (белок)",V(1.78,.73,.47),[al.im],null,1),L("Алғашқы зәр","Первичная моча",V(-1.95,-1.05,.3),[wa.im,glu.im,ur.im],null,-1,{on:[1.02,9]}),L("Капилляр ішіндегі қан","Кровь в капилляре",V(1.7,1.5,0),[],null,1)];
  if(bad){lb[0].on=[0,2];lb.push(Object.assign({},lb[0],{t:I("Эритроциттер зәрге өтіп жатыр","Эритроциты проходят в мочу"),on:[2.02,9],dis:1}))}if(bad)lb.push(D("Мембранадағы жыртық","Разрыв мембраны",V(.28,.12,.66),hh(['bmT'],[bm]),1,null,1));if(dia)lb.push(D("Артық глюкоза","Избыток глюкозы",V(1.0,-.42,.62),[glu.im],0,null,1));
  // түс кілті
- const key=[[0x8fb8cc,"Су","Вода"],[0x7fae86,"Глюкоза","Глюкоза"],[0xd8bc62,"Мочевина","Мочевина"]];key.forEach(([c,a,b],i)=>{const v=V(1.80,-.70-i*.30,.5),m=sph(g,.075,c,v,null,{em:c,ei:.12});m.visible=false;lb.push(L(a,b,v,[m],null,1,{on:bad||dia?[0,.98]:[1.02,2]}));KB.push(m)});
+ const key=[[0x8fb8cc,"Су","Вода"],[0x7fae86,"Глюкоза","Глюкоза"],[0xd8bc62,"Мочевина","Мочевина"]];key.forEach(([c,a,b],i)=>{const v=V(1.80,-.52-i*.44,.5),m=sph(g,.075,c,v,null,{em:c,ei:.12});m.visible=false;lb.push(L(a,b,v,[m],null,1,{on:bad||dia?[0,.98]:[1.02,2]}));KB.push(m)});
  return {lead:1,noViv:1,still:1,lit:.55,view:[.14,.50,1],focus:{p:V(0,-.05,0),d:6.1},steps,labels:lb,anim(p,t){anim(p,t);const a=bad||dia?p<=.98:p>=1.02&&p<=2;KB.forEach(m=>m.visible=a)}}}
 
 /* ================= 3. bladder – қуық және зәр шығару рефлексі ================= */
