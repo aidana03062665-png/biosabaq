@@ -88,7 +88,21 @@ function home(app,c){const {LG,esc,svg}=c,T=(a,b)=>LG?b:a;clean();
  <section class="hm-sec" style="padding-top:0"><div class="hm-w"><h2>${T('Қалыпты және ауру мүше','Норма и патология')}</h2><div class="scenes">${c.FEAT.map(f=>c.sceneCard(f[0],f[1],f[2][LG],f[3][LG])).join('')}</div></div></section>
  <footer class="hm-f"><div class="hm-w"><div class="hm-n">${[[S.goals,T('оқу мақсаты','целей обучения')],[S.m3,T('3D модель','3D-моделей')],[S.labs,T('виртуалды жұмыс','виртуальных работ')],[S.tb,T('тест сұрағы','тестовых вопросов')]].map(n=>`<span><b>${n[0]}</b> ${n[1]}</span>`).join('')}</div>
   <span>© ${T('Сисекенова Айдана Мырзағалиқызы, биология пәні мұғалімі, №1 Хромтау орта мектебі','Сисекенова Айдана Мырзагалиевна, учитель биологии, СШ №1 г. Хромтау')}</span><span>${T('Тегін, интернетсіз де жұмыс істейді','Бесплатно, работает и без интернета')}. <a href="#install">${T('Орнату','Установить')}</a></span></div></footer></div>`;
- bind(app,c,still)}
+ bind(app,c,still);if(pend){const q=pend;pend='';setTimeout(()=>{const e=$(q,app);if(e)e.click()},0)}}
+/* Бірінші ашылу: қалған файлдар жүктеліп жатқанда басты беттің суреті бірден көрінеді (index.html шақырады).
+   Осы кезде басылған түйме есте сақталып, бәрі дайын болғанда өзі орындалады */
+let pend='';
+function pre(app){let l=0;try{l=localStorage.getItem('bios_lang')==='1'?1:0}catch(e){}
+ const T=(a,b)=>l?b:a,wait=T('Ашылып жатыр…','Открывается…');
+ if((location.hash||'#home')!=='#home'){app.innerHTML=`<p class="hm-wait">${wait}</p>`;return}
+ const w=window.innerWidth;if(w>=1600)root.style.zoom=Math.min(2.4,w/1440);
+ app.innerHTML=`<div class="hm"><section class="hm-hero wl still">${world(l).replace(/<img /g,"<img fetchpriority=high ")}<div class="hm-t"><h1>${T('Бүкіл тірі әлем бір сабақта','Вся живая природа на одном уроке')}</h1>
+  <div class="hm-act"><button class="hm-find" id="hs">${T('Тақырып не мүше іздеу','Найти тему или орган')}</button></div>
+  <div class="gr"><span>${T('Сынып','Класс')}</span>${[5,6,7,8,9,10,11].map(x=>`<button data-lens="${x}" aria-pressed="${x===8}">${x}</button>`).join('')}</div>
+  <div class="quart"><a class="all" href="#goals" data-oq="0">${T('Барлық сабақ','Все уроки')}</a>${['I','II','III','IV'].map((n,i)=>`<a href="#goals" data-oq="${i+1}">${n} ${T('тоқсан','четверть')}</a>`).join('')}</div></div></section></div>`;
+ app.firstChild.onclick=e=>{const b=e.target.closest('button,a');if(!b)return;e.preventDefault();e.stopPropagation();const d=b.dataset;
+  if(d.lens){sel=+d.lens;$$('.gr button',app).forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  pend=b.id?'#'+b.id:d.oq?`.quart [data-oq="${d.oq}"]`:`[data-sk="${d.sk}"][data-ss="${d.ss}"]`;$('.hm-find',app).textContent=wait}}
 function bind(app,c,still){
  const qb=$('.quart',app),hero=$('.hm-hero',app);
  qb.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();c.pick(+a.dataset.og,+a.dataset.oq);location.hash='goals'});
@@ -115,5 +129,5 @@ const mq=matchMedia('(max-width:700px),(max-height:500px) and (max-width:1000px)
 function fab(){const f=document.querySelector('.tfab'),s=document.getElementById('sbtn');if(!f||!s)return;if(mq.matches)s.before(f);else if(f.parentNode!==document.body)document.body.append(f)}
 if(mq.addEventListener)mq.addEventListener('change',fab);else mq.addListener(fab);
 if(document.readyState==='complete')fab();else addEventListener('load',fab);
-window.LOOK={home,page};
+window.LOOK={home,page,pre};
 })();
