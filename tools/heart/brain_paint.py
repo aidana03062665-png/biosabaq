@@ -43,6 +43,16 @@ def hgt(x, y, z, p, c):
     if p in (2, 3): return .0018 * fbm(x * 30, y * 12, z * 30, 2)
     return .0032 * veins(x, y, z, 3.4, 2.) + .0016 * veins(x, y, z, 8., 5.) + .0013 * fbm(x * 26, y * 26, z * 26, 2) + .0005 * noise(x * 120, y * 120, z * 120)
 @njit(**J)
+def stemc(y, z, F, g):  # баған кесіндісі: қара зат, қызыл ядро, көпірдің көлденең және бойлық талшықтары, сопақша ми
+    w = abs(z); q = mixc((.72, .58, .48), (.84, .74, .62), .4 * F + .6 * noise(z * 55, y * 7, 2.)); wb = .012 * (noise(z * 16, y * 16, 3.) - .5)
+    q = mixc(q, (.68, .38, .31), .8 * ss(.032, .020, math.hypot(w - .052, (y + .205) * .9) + wb))
+    bx = .105; by = .062; h = cl(((w - .045) * bx + (y + .268) * by) / (bx * bx + by * by), 0., 1.); d = math.hypot(w - .045 - bx * h, y + .268 - by * h) + wb; q = mixc(q, mixc((.26, .18, .17), (.46, .34, .30), noise(z * 90, y * 90, 1.)), .88 * ss(.022, .010, d))
+    pn = ss(-.31, -.36, y) * ss(-.66, -.60, y)
+    if pn > 0.:
+        k = mixc((.58, .42, .36), (.84, .74, .62), ss(.35, .62, noise(z * 7, y * 62 + 9 * z * z, 4.))); lg = ss(.10, .06, abs(w - .085) + wb * 1.5); a, b = worley(z * 24, y * 15, 2.); k = mixc(k, (.87, .78, .66), lg * ss(.46, .30, a)); q = mixc(q, k, pn)
+    ol = math.hypot((w - .085) / .8, (y + .74) * .6); q = mixc(q, (.56, .40, .34), .75 * ss(.012, .004, abs(ol - .038 - .006 * math.sin(math.atan2(y + .74, w - .085) * 11))) * ss(-.64, -.68, y))
+    return mixc(q, (.56, .36, .30), .55 * ss(.006, .001, w + wb * .3))
+@njit(**J)
 def col(x, y, z, nx, ny, nz, p, c):
     F = fbm(x * 5, y * 5, z * 5, 3); g = noise(x * 90, y * 90, z * 90)
     if p == 4: return mixc((.42, .16, .13), (.55, .29, .23), F)
@@ -66,9 +76,10 @@ def col(x, y, z, nx, ny, nz, p, c):
         if k == 28: return mixc((.58, .33, .26), (.70, .47, .37), F * .6 + .4 * g)
         return wm if k == 29 else mixc((.62, .45, .39), (.74, .58, .49), F * .7 + .3 * g)
     if c:
-        if tri(x, y, z, 6) < 0. and y < -.13: return mixc((.70, .56, .47), (.80, .69, .58), .5 * F + .5 * noise(z * 50, y * 9, 2.))
+        st = ss(-.125, -.215, y + .05 * (F - .5)) * ss(.004, -.010, tri(x, y, z, 6)) if y < -.10 else 0.
+        if st > .995: return stemc(y, z, F, g)
         d, s, dep = rib(x, y, z); q = mixc(gm, wm, ss(.0165, .0215, d + .004 * (F - .5))); q = mixc(q, wm, ss(.0, -.015, capsl(x, y, z))); n = tri(x, y, z, 4); q = mixc(q, mixc((.55, .38, .34), (.66, .49, .42), F * .6 + .4 * g), ss(.006, -.006, n)); pu = abs(z) - .30; u = ell(x - .0, y - .02 + .15 * pu, pu, .3, .135, .060); q = mixc(q, (.58, .40, .35), ss(.008, -.008, u) * ss(-.0, .01, n)) if y < .25 else q
-        q = mixc(q, (.40, .20, .18), .85 * ss(.0045, .0015, s) * ss(.19, .15, dep)); return mixc(q, (.56, .22, .19), .5 * ss(.80, .86, noise(x * 60, y * 60, z * 60)))
+        q = mixc(q, (.40, .20, .18), .85 * ss(.0045, .0015, s) * ss(.19, .15, dep)); q = mixc(q, (.56, .22, .19), .5 * ss(.80, .86, noise(x * 60, y * 60, z * 60))); return mixc(q, stemc(y, z, F, g), st) if st > 0. else q
     k = zone(x, y, z, p)
     if k > 24:
         if k in (25, 29): return mixc(wm, (.56, .22, .19), .35 * veins(x, y, z, 7., 3.))
