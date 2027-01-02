@@ -54,7 +54,7 @@ def col(x, y, z, nx, ny, nz, p, c):
         if kd == 3:
             for kk in range(3): q = mixc(q, mixc((.50, .20, .13), (.66, .30, .20), S), ss(.085, .070, abs(Y - (-1. + 1.05 * kk))) * .95)
         return q
-    N = math.sqrt(((X - NC[n, 0]) / .15) ** 2 + ((Y - NC[n, 1]) / .15) ** 2); q = mixc((.66, .70, .46), (.84, .85, .62), .5 * F + .3 * S + .3 * noise(X * 30, Y * 30, 2.)); o = chl(X, Y, 1., 9.); oi = h3(int(X * 9), int(Y * 9), 3); q = mixc(q, mixc((.62, .36, .22), (.80, .54, .36), S), ss(.34, .28, o) * ss(.02, .04, w) * ss(c_ + .01, c_ - .01, w)); va = mixc((.60, .70, .72), (.76, .83, .82), .6 * F + .4 * S); q = mixc(q, va, ss(c_ + .005, c_ + .04, w)); q = mixc(q, (.88, .89, .70), .8 * ss(.016, .006, abs(w - c_ - .012))); return nuk(q, N, S2)
+    N = math.sqrt(((X - NC[n, 0]) / .15) ** 2 + ((Y - NC[n, 1]) / .15) ** 2); q = mixc((.66, .70, .46), (.84, .85, .62), .5 * F + .3 * S + .3 * noise(X * 30, Y * 30, 2.)); o = chl(X, Y, 1., 9.); oi = h3(int(X * 9), int(Y * 9), 3); q = mixc(q, mixc((.62, .36, .22), (.80, .54, .36), S), ss(.34, .28, o) * ss(.02, .04, w) * ss(c_ + .01, c_ - .01, w)); va = mixc((.40, .62, .70), (.62, .80, .84), .6 * F + .4 * S); q = mixc(q, va, ss(c_ + .005, c_ + .04, w)); q = mixc(q, (.88, .89, .70), .8 * ss(.016, .006, abs(w - c_ - .012))); return nuk(q, N, S2)
 def split(c, n, p):
     o = p.copy()
     for i in np.nonzero((p == 0) | (p == 3))[0]:
