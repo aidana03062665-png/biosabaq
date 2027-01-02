@@ -91,6 +91,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;paddi
 @keyframes bob{50%{transform:translateY(-12px)}}@keyframes sw{50%{transform:translate(-16px,4px)}}@keyframes fl{25%{transform:translate(8px,-9px) rotate(3deg)}50%{transform:translate(-3px,-14px) rotate(-2deg)}75%{transform:translate(-10px,-5px) rotate(2deg)}}@keyframes fw{50%{transform:translateY(4px) rotate(-.6deg)}}
 .m-s .wm{animation:sw 11s ease-in-out infinite}.m-f .wm{animation:fl 9s ease-in-out infinite}.m-w .wm{animation:fw 7s ease-in-out infinite}.m-b .wm{animation:bob 8s ease-in-out infinite}.wi:nth-of-type(3n) .wm{animation-delay:-4s}.wi:nth-of-type(4n) .wm{animation-delay:-2.5s}
 .still .wm,.still .wv,.still .wo,.lite .wm,.lite .wv,.lite .wo{animation-play-state:paused}.lite .wi img{filter:none}
+.hm-wait{padding:30vh 20px;text-align:center;font:600 18px var(--fb);color:var(--mute)}
 .hm-w{max-width:1280px;margin:0 auto}
 .hm-t{position:absolute;left:4.2%;top:6%;width:49%;pointer-events:none}.hm-act>*,.gr>*,.quart>*{pointer-events:auto}
 .hm-t h1{font-size:clamp(30px,4.05vw,60px);line-height:1.06;letter-spacing:-.03em;margin:0 0 .42em;max-width:13.5em}
