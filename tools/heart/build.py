@@ -8,7 +8,7 @@ import xatlas, fast_simplification as fs
 from PIL import Image
 import importlib
 from kit import *; MD = os.environ.get('PART', ''); SH = importlib.import_module(MD + 'shape'); PN = importlib.import_module(MD + 'paint'); sdf = SH.sdf; shade = PN.shade
-name, parts, SZ = sys.argv[1], [int(c) for c in sys.argv[2]], int(sys.argv[3]) if len(sys.argv) > 3 else 2048
+name, parts, SZ = sys.argv[1], [int(c, 36) for c in sys.argv[2]], int(sys.argv[3]) if len(sys.argv) > 3 else 2048
 BOX = {0: ((-1.22, -1.42, -.98), (1.46, 1.72, .05), .0068, 62000), 1: ((-.85, -.46, -.36), (.80, .14, .03), .0042, 24000), 2: ((-.48, .32, -.74), (.86, 1.80, .58), .0078, 11000), 3: ((-.24, -.06, -.26), (1.46, 1.12, .70), .0078, 10000)}; BOX[4] = BOX[0]; BOX = getattr(SH, 'BOX', BOX); DIV = getattr(SH, 'DIV', 1.)
 @njit(parallel=True, fastmath=True)
 def grid(a, n, h, p):
