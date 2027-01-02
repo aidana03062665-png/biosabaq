@@ -178,11 +178,11 @@ body.board .ks-b li{font-size:1.1em}
 .vl-cv{width:100%;display:block;border-radius:14px;touch-action:none;cursor:pointer;background:#fff}
 .vl-ctl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .vl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.vl-lbl{font-weight:800;font-size:14px;color:#a4c1de;margin-right:4px}
+.vl-lbl{font-weight:800;font-size:14px;color:#eaf3fb;margin-right:4px}
 .vl-sim .chip{max-width:100%;white-space:normal;text-align:start}
 .vl-sim .chip{background:#20466c;color:#e3edf7;border-color:#446a91}.vl-sim .chip.on{background:linear-gradient(135deg,#89abcd,#658cb4);color:#fff;border-color:transparent}
 .vl-sim .btn.o{background:#20466c;color:#e3edf7;border-color:#446a91}
-.vl-sl{display:block;font-size:13px;font-weight:700;color:#b3c8de;gap:2px;min-width:150px}.vl-sl.wide{min-width:260px;flex:1}.vl-sl input[type=range]{display:block;width:100%;accent-color:#89abcd}
+.vl-sl{display:block;font-size:13px;font-weight:700;color:#eaf3fb;gap:2px;min-width:150px}.vl-sl.wide{min-width:260px;flex:1}.vl-sl input[type=range]{display:block;width:100%;accent-color:#89abcd}
 .vl-rg{background:#fff;color:#14375c;border:2px solid var(--rc)}.vl-rg i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--rc);margin-right:6px;vertical-align:-1px}
 .vl-cc{border-left:6px solid var(--cc)!important}
 .vl-msg{margin-top:10px;background:#142b43;border:1px solid #446a91;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4;color:#e3edf7;min-height:22px}.vl-msg.pop{animation:vlpop .35s}

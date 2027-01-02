@@ -198,7 +198,7 @@
 | `old1–5.js`, `thumbs/old/` | «Дарын» олимпиадасының аудандық кезеңінің нақты нұсқалары (`window.OLDP`): 8 сынып 2027, 9–11 сынып 2027 және 2026. Беті `#old-<id>` (`oly.js`): таймермен, талдаумен, басып шығару. Жауап реті түпнұсқадағыдай (индекс – 5-элемент), ресми кілт жоқ. Пішімі `old1.js` басында `old4.js`, `old5.js` – облыстық кезең 2024 (80 сұрақ) және 2023 (100 сұрақ), olympiads.bc-pf.org: `key:1` – жауаптар ресми кілт бойынша, `st` – кезең атауы; күмәнді сұрақтар түсіндірмеде айтылған |
 | `ext.css` | Таймер, оқу мақсаттары беттерінің стильдері |
 | `app.js` → `vInstall` | `#install`: Android (APK), iPhone/iPad (Safari → «Басты экранға қосу», сайт керек), Windows (exe), Mac (dmg, `.github/workflows/mac.yml`) |
-| `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` | Орнатылатын қосымша (PWA), интернетсіз жұмыс. Файл өзгерсе: `python3 tools/mksw.py .` (кэш нұсқасы жаңарады) |
+| `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` | Орнатылатын қосымша (PWA), интернетсіз жұмыс. Файл өзгерсе: `python3 tools/mksw.py .` (кэш нұсқасы жаңарады). `sw.js` үлгісі – `tools/sw.tpl.js`: бір кэш `bios2`, кілті `файл?h=хэш`; жаңартуға тек код керек (CORE), суреттер (SOFT) бет ашылған соң жүктеледі. Басты бет ашық болса, жаңа нұсқа өзі ашылады, сабақта – «Жаңарту» түймесі. Safari қозғалтқышында тексеру: `apt-get install webkit2gtk-driver xvfb` |
 | `package.json`, `capacitor.config.json`, `.github/workflows/` | GitHub-та автоматты: сайт (Pages) және Android APK (Capacitor) — «latest» релизінде |
 | `vendor/` | three.js r128 + OrbitControls + RoomEnvironment (интернетсіз жұмыс үшін жергілікті) |
 
