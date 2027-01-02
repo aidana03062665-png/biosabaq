@@ -12,7 +12,7 @@ def iscut(x, y, z, gz, p):  # асқазан: 0 сырты, 1 іші, 2 кесі
 def hgt(x, y, z, p, c):
     if p == 0: return .0012 * fbm(x * 30, y * 30, z * 30, 3) - .0006 * ss(.5, .9, nods(x, y, z, 42.))
     if p == 8: return .0020 * fbm(x * 30, y * 30, z * 30, 3) - .0016 * nods(x, y, z, 40.)
-    if p == 3: return -.0030 * nods(x, y, z, 42.)
+    if p == 3: return -.0018 * nods(x, y, z, 42.)
     if p == 4: return .0014 * fbm(x * 26, y * 26, z * 26, 2) + .0012 * veins(x, y, z, 7., 2.)
     if p == 5: return .0016 * fbm(x * 24, y * 24, z * 24, 2) + .0012 * veins(x, y, z, 5., 3.)
     if p == 1 and c == 1.: return -.0022 * nods(x, y, z, 48.) + .0018 * fbm(x * 30, y * 30, z * 30, 2)
@@ -26,7 +26,7 @@ def col(x, y, z, nx, ny, nz, p, c):
     if p == 8:
         n = nods((x + .3) * 1. - .0, y, z, 7.5); q = mixc((.62, .40, .22), (.48, .25, .15), F); q = mixc(q, (.70, .52, .32), .5 * ss(.55, .8, noise(x * 9, y * 9, z * 9))); q = mixc(q, (.66, .58, .48), .75 * ss(.55, 1., n)); return mixc(q, (.50, .13, .11), .5 * veins(x, y, z, 6., 2.))
     if p == 2: q = mixc((.25, .33, .20), (.40, .46, .26), F); q = mixc(q, (.62, .58, .40), .55 * ss(.16, .26, y)); return mixc(q, (.42, .18, .14), .45 * veins(x, y, z, 7., 2.))
-    if p == 3: n = nods(x, y, z, 15.); q = mixc((.80, .64, .44), (.68, .48, .34), F); q = mixc(q, (.55, .33, .24), .6 * ss(.5, 1., n)); q = mixc(q, (.60, .38, .28), .35 * nods(x, y, z, 42.)); return q
+    if p == 3: n = nods(x, y, z, 15.); q = mixc((.80, .64, .44), (.68, .48, .34), F); q = mixc(q, (.60, .39, .29), .40 * ss(.5, 1., n)); q = mixc(q, (.60, .38, .28), .35 * nods(x, y, z, 42.)); return q
     if p == 4:
         d, s, b, h = near(x, y, z, SI, SA, SL); q = mixc((.74, .50, .43), (.86, .66, .56), F * .7 + .3 * g); q = mixc(q, (.62, .36, .32), .30 * (.5 + .5 * math.cos(s * 105. + 3.1))); q = mixc(q, (.60, .17, .15), .65 * veins(x, y, z, 7., 2.)); return mixc(q, (.42, .24, .34), .35 * veins(x, y, z, 5., 8.))
     if p == 5:
