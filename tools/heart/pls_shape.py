@@ -66,7 +66,7 @@ def ves(x, y, z):  # түтік осіне дейінгі r−R, нөмірі, �
 @njit(**J)
 def thick(y, a, n):  # қалыңдау: сызығына дейінгі қашықтық
     if n == 0: v = (y - .07) / .165; return abs(v - math.floor(v + .5)) * .165
-    if n == 1: v = (y + a * .165 / 6.28318) / .165; return abs(v - math.floor(v + .5)) * .165
+    if n == 1: v = (y + a * .80 / 6.28318) / .20; return abs(v - math.floor(v + .5)) * .19
     v = y / .125; u = a / .52 + .5 * (math.floor(v) % 2); p = abs(v - math.floor(v) - .5) * .125; q = abs(u - math.floor(u) - .5) * .52 * .31; return -.05 * max(0., 1 - math.hypot(p / .040, q / .055))
 # --- флоэма
 PT = np.array([-.78, -.01, .76]); PR = .235; PZ = .60; PLY = np.array([.60, 1.215])
@@ -106,7 +106,7 @@ def sdf(x, y, z, p):
         e, i, j, k, u, v, w = vor(X, Y, Z, .44, .41, .44, .42, 1.); R_ = math.sqrt(u * u + v * v + w * w); q = chlo(X, Y, Z, 9.); ins = ss(.030, .046, e); f = .11 * ss(.245, .285, R_) * ss(.016, .004, e) + .022 * ins + .085 * ss(.070, .18, e) - .028 * ss(.40, .26, q) * ss(.036, .05, e) * ss(.125, .095, e)
         return smax(box, Y - 1.2, .02) / K + f / K
     if p == 3:
-        e, i, j, k, u, v, w = fib2(X + .012 * math.sin(Y * 5 + Z * 3), Z + .010 * math.sin(Y * 4)); top = ftop(i, k) - .10 * ss(.06, .0, e) * .5; d = max(box, Y - top); lum = e - .073 - .005 * math.sin(Y * 11 + i * 3); d = smax(d, lum * .8, .006); return (d + .006 * ss(.010, .002, e)) / K
+        e, i, j, k, u, v, w = fib2(X + .012 * math.sin(Y * 5 + Z * 3), Z + .010 * math.sin(Y * 4)); top = ftop(i, k) - .10 * ss(.06, .0, e) * .5; d = max(box, Y - top); lum = e - .060 - .005 * math.sin(Y * 11 + i * 3); d = smax(d, lum * .8, .006); return (d + .006 * ss(.010, .002, e)) / K
     if p == 4:
         m, n, a = ves(X, Y, Z); d = max(box, Y - 1.25)
         if m > -.02:

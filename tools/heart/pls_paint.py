@@ -46,7 +46,7 @@ def col(x, y, z, nx, ny, nz, p, c):
     if p == 3:
         e, i, j, k, u, v, w = fib2(X + .012 * math.sin(Y * 5 + Z * 3), Z + .010 * math.sin(Y * 4)); r = h3(i, k, 9); L = noise(X * 60, Y * 4, Z * 60); q = mixc((.70, .54, .32), (.92, .80, .56), .35 * L + .25 * S + .3 * r + .2 * F)
         if ny > .5: q = mixc(q, (.62, .46, .26), .45 * (.5 + .5 * math.cos(e / .017 * 6.283)))
-        pt = ss(.016, .010, math.hypot((Y * 9 + 3 * r + i) % 1. - .5, 0.) * .11) * ss(.50, .7, noise(X * 20, Y * 9, Z * 20)); q = mixc(q, (.44, .29, .15), .6 * pt); q = mixc(q, (.44, .28, .14), .85 * ss(.010, .003, e)); return mixc(q, (.36, .23, .13), .75 * ss(.072, .082, e))
+        pt = ss(.016, .010, math.hypot((Y * 9 + 3 * r + i) % 1. - .5, 0.) * .11) * ss(.50, .7, noise(X * 20, Y * 9, Z * 20)); q = mixc(q, (.44, .29, .15), .6 * pt); q = mixc(q, (.44, .28, .14), .85 * ss(.010, .003, e)); return mixc(q, (.20, .11, .07), .92 * ss(.058, .068, e))
     if p == 4:
         m, n, a = ves(X, Y, Z); L = noise(X * 60, Y * 5, Z * 60); t = thick(Y, a, n)
         if m < .012:
