@@ -53,7 +53,7 @@ def spline(P, n):
         o.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     return np.array(o)
 def chain(P, n=24): Q = spline(P, n); return np.hstack([Q[:-1], Q[1:]])
-def mk_shade(sdf, col, hgt, iscut, own=False):  # әр нүктенің түсі, нормалі, көлеңкесі
+def mk_shade(sdf, col, hgt, iscut, own=False, TN=(.75, 1.25, 1.2)):  # әр нүктенің түсі, нормалі, көлеңкесі
     @njit(parallel=True, fastmath=True)
     def shade(P, N, part, ALL, k):  # ALL[i] – көлеңке түсіретін бөліктер
         n = len(P); C = np.zeros((n, 3), np.float32); M = np.zeros((n, 3), np.float32)
@@ -70,6 +70,6 @@ def mk_shade(sdf, col, hgt, iscut, own=False):  # әр нүктенің түсі
                     if ALL[t] == p or (ALL[t] < 2 and not own): m = min(m, sdf(x + gx * r, y + gy * r, z + gz * r, ALL[t]))
                 ao += w * max(0., r - m) / r; s += w; w *= .85
             ao = cl(1 - ao / s * 1.05, 0., 1.); u = col(x, y, z, gx, gy, gz, p, cut); f = .34 + .66 * ao
-            C[i] = (u[0] * (f ** .75), u[1] * f ** 1.25, u[2] * f ** 1.2)
+            C[i] = (u[0] * f ** TN[0], u[1] * f ** TN[1], u[2] * f ** TN[2])
         return C, M
     return shade

@@ -54,7 +54,7 @@ def col(x, y, z, nx, ny, nz, p, c):
         if r > .423 and x < .32 and endn(x, a, r, .41) > 1.05: return mixc((.70, .62, .50), (.88, .82, .70), .6 * noise(x * 20, a * 30, 1.) + .4 * g)
         q = endo(x * .55, a, S, S2, .22) if 0 else mixc((.74, .46, .41), (.90, .67, .59), .5 * F + .5 * g); u, v = worley(x * 2.2 + .3, a * 1.3, 4.); q = mixc(q, (.50, .24, .24), .75 * ss(.05, .01, v - u)); return mixc(q, mixc((.40, .28, .46), (.58, .46, .60), S), ss(1.06, .84, endn(x, a, r, .41)))
     if r < LU[k] + w + .006 or (r < IN[k] + w + .004): return endo(x, a, S, S2, LU[k]) if nx < .7 else mixc((.78, .50, .44), (.92, .70, .62), g)
-    if r < EL[k] + w + .003: u = noise(a * 24, x * 5, 2.); q = mixc((.76, .64, .36), (.93, .85, .60), .5 * u + .5 * g); return mixc(q, (.56, .40, .24), .7 * ss(.14, .07, worley(x * 15, a * 9 * EL[k] * 2, 3.)[0]))
+    if r < EL[k] + w + .003: u = noise(a * 24, x * 5, 2.); q = mixc((.76, .64, .36), (.93, .85, .60), .5 * u + .5 * g) if k == 0 else mixc((.74, .56, .46), (.90, .76, .66), .5 * u + .5 * g); return mixc(q, (.56, .40, .24), .7 * ss(.14, .07, worley(x * 15, a * 9 * EL[k] * 2, 3.)[0]))
     if r < ME[k] + .006 and not (r > ME[k] - .004 and x < XE[k, 0] - .05):
         f = noise(x * 60 + 5 * noise(a * 3, x * 4, r * 20), a * 5, r * 60); q = mixc((.45, .16, .14), (.73, .38, .31), .65 * f + .35 * S2); q = mixc(q, (.90, .78, .52), .7 * ss(.74, .84, noise(a * 9 + x * 3, r * 90, x * 8)) * ss(-.2, .5, abs(nx)))
         u, v = worley(x * 17, a * 3.2 * ME[k] * 2, r * 30); return mixc(q, (.34, .17, .30), .85 * ss(.15, .09, u))
