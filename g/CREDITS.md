@@ -23,7 +23,7 @@
 | n_carrot.glb | carrot | sketchfab.com/xiezhong | CC BY 4.0 |
 | n_wroot.glb | Wheat seedling root system Xray-CT | sketchfab.com/marcusgriffiths | CC BY 4.0 |
 | n_ear.glb | Inner ear | sketchfab.com/science2see | CC BY 4.0 |
-| n_ear3.glb | Human ear with peel 3d | sketchfab.com/peel-3d.com | CC BY 4.0 |
+| n_ear3.glb, er.glb (pinna, reshaped) | Human ear with peel 3d | sketchfab.com/peel-3d.com | CC BY 4.0 |
 | hydra.glb | Hydra vulgaris model (fresh-water polyp) | emm (sketchfab.com/edemaistre) | CC BY 4.0 |
 | locust.glb | Migratory Locust, Locusta migratoria | ffish.asia / floraZia.com | CC BY 4.0 |
 | koi.glb | Koi Fish | SDPM Esare (sketchfab.com/sdpm) | CC BY 4.0 |

@@ -43,7 +43,7 @@ function corti(par){seed(311);const w=G(par),mv=G(w),q=G(w),R={};const Z0=-2.9,Z
 const old=MODELS.ear.build;
 MODELS.ear.build=async(g,st)=>{if(st!=='work'&&st!=='noise')return old(g,st);const A=new T.Group();g.add(A);const R=await old(A,st);const nar=innerWidth<700,W=st==='work',F=R.focus.p,k=R.focus.d/(nar?8.6:7.6),B=G(g);const c=corti(B);B.scale.setScalar(k);B.position.set(F.x,F.y+(W?.10:.06),F.z);B.rotation.set(.30,-.16,0);
  const HL=R.labels.filter(l=>/^Түкті/.test(l.t[0]))[0],HC=HL&&HL.h[0]&&HL.h[0].parent;R.labels=R.labels.filter(l=>l!==HL);const an=R.anim;
- if(W){R.labels.forEach(l=>{l.sh=[0,1,2,4];if(!l.p.isObject3D){const a=new T.Object3D();a.position.copy(l.p);A.children[0].add(a);l.p=a}});R.labels=R.labels.concat(c.L({sh:[3]}));
+ if(W){R.labels.forEach(l=>{l.sh=l.sh||[0,1,2,4];if(!l.p.isObject3D){const a=new T.Object3D();a.position.copy(l.p);A.children[0].add(a);l.p=a}});R.labels=R.labels.concat(c.L({sh:[3]}));
   R.steps[3]=I('Ұлудағы сұйықтық тербеліп, негізгі жарғақ қозғалады. Түкті жасушалардың түкшелері иіліп, жасушалар қозады','Жидкость в улитке колеблется, базилярная мембрана движется. Волоски волосковых клеток сгибаются, и клетки возбуждаются')}
  else{A.visible=false;R.labels=c.L({});}
  R.still=1;R.flat=1;R.anim=(p,t)=>{if(HC)HC.visible=false;const s=W&&p>=2.97&&p<4;const b=!W||s;A.visible=!b;B.visible=b;if(b)c.set(p,t,st);else return an(p,t)};R.anim(0,0);return R};
