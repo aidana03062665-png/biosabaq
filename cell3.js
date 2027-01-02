@@ -53,7 +53,7 @@ const dnaRing=(par,p,r)=>{const a=[];for(let i=0;i<70;i++){const u=i/70*TAU,b=u*
 const lyso=(par,p,r,c)=>{const g=new T.Group();par.add(g);g.position.copy(p);const m=quiet(add(g,new T.SphereGeometry(r,30,22),cell(c||0x9fae58,.6)));m.renderOrder=6;const q=[];for(let i=0;i<16;i++){const v=V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(r*.62*Math.cbrt(rnd()));q.push([v,r*(.1+.1*rnd())])}const i2=inst(g,new T.SphereGeometry(1,10,8),PM(0x6d7a34,{r:.6}),q);return {g,ms:[m,i2]}};
 
 /* ---- мүсінделген жиынтық (tools/heart/cls_*, org_*): K[атауы] – тор; жүктелмесе null ---- */
-async function kit(par,names){SC=null;const h=new T.Group(),a=await Promise.all(names.map(n=>PATH.sculpt(h,n)));if(a.some(e=>!e))return null;const K={};a.forEach(e=>e.children.slice().forEach(m=>{const c=m.material=m.material.clone();c.roughness=1;c.envMapIntensity=.22;if(c.clearcoat!=null)c.clearcoat=0;m.userData.noViv=m.userData.noHR=m.userData.noNat=1;K[m.name]=m}));
+async function kit(par,names,keep){if(!keep)SC=null;const h=new T.Group(),a=await Promise.all(names.map(n=>PATH.sculpt(h,n)));if(a.some(e=>!e))return null;const K={};a.forEach(e=>e.children.slice().forEach(m=>{const c=m.material=m.material.clone();c.roughness=1;c.envMapIntensity=.22;if(c.clearcoat!=null)c.clearcoat=0;m.userData.noViv=m.userData.noHR=m.userData.noNat=1;K[m.name]=m}));
  K.add=(n,q)=>{(q||par).add(K[n]);return K[n]};K.put=(n,q,p,ry,s)=>{const g=new T.Group();(q||par).add(g);if(p)g.position.copy(p);g.rotation.y=ry||0;g.scale.setScalar(s||1);const m=K[n].clone();g.add(m);return {g,m}};return K}
 /* ================= ЖАНУАР ЖАСУШАСЫ ================= */
 async function animalS(g,st){const w=new T.Group(),K=await kit(w,['cl','oz']);if(!K)return animal(g,st);g.add(w);seed(91);const a=n=>K.add(n);
@@ -161,5 +161,6 @@ M('rcell',(g,st)=>st==='plant'?plantS(g):animalS(g,st),VW);MODELS.rcell.states=(
 M('cell_animal',(g,st)=>animalS(g,st),VW);MODELS.cell_animal.states=[WK];M('cell_plant',g=>plantS(g),VW);M('pcell',(g,st)=>st==='chl'?chlS(g,'ph',1):plantS(g),VW);
 M('mito',mitoS,Object.assign({stLabel:I("Митохондрия","Митохондрия"),stNorm:I("Құрылысы","Строение"),states:[S('resp',I("Жасушалық тыныс алу","Клеточное дыхание"),I("C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ"),1)]},VW));
 M('chloroplast',(g,st)=>chlS(g,st),Object.assign({stLabel:I("Хлоропласт","Хлоропласт"),stNorm:I("Құрылысы","Строение"),states:[S('ph',I("Фотосинтез: жарық және қараңғы фаза","Фотосинтез: световая и темновая фазы"),I("6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"),1)]},VW));
-window.CELLKIT={kit,load:async big=>{SC=await kit(new T.Group(),big?['oz','cl','mi']:['oz','cl'])},bowlG,rimG,faceG,ribbon,nucleus,rer,golgi,mitoB,chlB,lyso,dnaRing,tex,quiet};
+/* kit сияқты, бірақ орнатылған органоидтарды (SC) өзгертпейді */const part=names=>kit(new T.Group(),names,1);
+window.CELLKIT={kit,part,load:async big=>{SC=await kit(new T.Group(),big?['oz','cl','mi']:['oz','cl'])},bowlG,rimG,faceG,ribbon,nucleus,rer,golgi,mitoB,chlB,lyso,dnaRing,tex,quiet};
 })();
