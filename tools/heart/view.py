@@ -25,5 +25,5 @@ def render(W, H, cx, cy, s, ry, P):
             C = (.72, .42, .40) if hit in (0, 4) else (.88, .82, .74) if hit == 1 else (.76, .36, .30) if hit == 2 else (.45, .55, .66)
             for k in range(3): im[j, i, k] = C[k] * f
     return im
-a = [float(v) for v in sys.argv[2:6]]; P = np.array([int(c) for c in sys.argv[6]]); S = int(sys.argv[7]) if len(sys.argv) > 7 else 600
+a = [float(v) for v in sys.argv[2:6]]; P = np.array([int(c, 36) for c in sys.argv[6]]); S = int(sys.argv[7]) if len(sys.argv) > 7 else 600
 im = render(int(S * .9), S, a[0], a[1], a[2], a[3], P); Image.fromarray((np.clip(im, 0, 1) ** .8 * 255).astype(np.uint8)).save(sys.argv[1])

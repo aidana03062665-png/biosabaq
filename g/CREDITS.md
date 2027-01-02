@@ -112,4 +112,4 @@
 - `p_horm.glb`: эстроген рецепторы (PDB 1HCQ, 1ERE), фенилаланингидроксилаза (PDB 2PAH), CC0, `tools/surf6.py`.
 
 ## BodyParts3D
-`g/bn`, `bh`, `hd`, `er` (ішінара), `m/*.js`: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Өңделген: торлары өріске айналдырылып, қайта мүсінделген.
+`g/bn`, `bh`, `hd`, `er` (ішінара), `sl`, `nb`, `m/*.js`: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Өңделген: торлары өріске айналдырылып, қайта мүсінделген.
