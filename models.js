@@ -343,7 +343,7 @@ window.Viewer=function(host,lang){
  function hlMeshes(lb){const out=[];(lb.h||[]).forEach(o=>{if(o&&o.traverse)o.traverse(x=>{if(x.isMesh)out.push(x)})});return out}
  let GLOWT=null;function glowTex(){if(GLOWT)return GLOWT;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.95)');g.addColorStop(.42,'rgba(255,255,255,.35)');g.addColorStop(.62,'rgba(255,255,255,0)');g.addColorStop(.78,'rgba(255,255,255,.85)');g.addColorStop(.86,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);GLOWT=new T.CanvasTexture(c);SHARED.add(GLOWT);return GLOWT}
  function hlOff(){if(S.hlm){S.sc.remove(S.hlm.spr);S.hlm.spr.material.dispose();S.hlm=null}if(S.dim){S.dim.forEach(([mt,o])=>{mt.opacity=o.op;mt.transparent=o.tr;mt.depthWrite=o.dw;mt.needsUpdate=true});S.dim=null}}
- function hl(lb,on){S.dirty=6;const col=lb.dis?0xef4444:0x22c55e;const ms=hlMeshes(lb);
+ function hl(lb,on){S.dirty=6;const col=lb.dis?0xef4444:0x3f9be0;const ms=hlMeshes(lb);
   ms.forEach(m=>{[].concat(m.material||[]).forEach(mt=>{if(mt&&mt.emissive){mt.emissive.setHex(on?col:(m.userData.em||0));mt.emissiveIntensity=on?.85:(m.userData.ei||.6)}})});
   hlOff();if(!on)return;
   if(ms.length){const keep=new Set();ms.forEach(m=>[].concat(m.material||[]).forEach(mt=>keep.add(mt)));const dim=[],seen=new Set();
@@ -359,7 +359,7 @@ window.Viewer=function(host,lang){
   if(!res){const md=MODELS[bk]||MODELS.cell_animal;res=md.build(g,st,!S.tour);if(res&&res.then){ld.hidden=false;try{res=await res}catch(e){console.warn(e);res={labels:[]}}if(tok!==S.tok){freeTree(g);return}ld.hidden=true}res.name=res.name||md.n;res.view=res.view||md.view}
   if(!res.lit&&window.R3D!=='real')res.lit=.66;if(res.lead==null&&LEADK.has(key))res.lead=1;
   S.anim=res.anim||null;S.steps=res.steps||null;S.prog=0;S.play=!!S.anim;
-  S.sc.add(g);S.up=res.update;{const k=res.lit?(LITE?Math.min(1,res.lit*1.3):res.lit):1;LT.forEach(([l,i])=>l.intensity=i*k)}
+  S.sc.add(g);S.up=res.update;{const k=res.lit?(LITE?Math.min(1,res.lit*1.3):res.lit):1;LT.forEach(([l,i],j)=>l.intensity=i*k*(res.flat&&(j===2||j===4)?.35:1))}
   const isR=window.R3D==='real';S.r.toneMapping=isR?T.ACESFilmicToneMapping:T.NoToneMapping;
   if(isR){try{HR.apply(g)}catch(e){console.warn(e)}}
   if(!isR&&(!res.noViv||/^(kcut|nephs|nephron)$/.test(key)))VIVID(g);if(!isR&&NATK.has(bk))NAT(g,NATM.has(bk),NATS.has(bk));const dress=q=>{if(LITE)liteMat(q);q.traverse(o=>{if(!isR&&o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=.5*(res.lit||1)}if(o.material&&o.material.emissive){o.userData.em=o.material.emissive.getHex();o.userData.ei=o.material.emissiveIntensity}})};dress(g);

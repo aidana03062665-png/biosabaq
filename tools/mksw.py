@@ -6,6 +6,7 @@ for dp,dn,fn in os.walk(root):
         rel=os.path.relpath(os.path.join(dp,f),root)
         if rel in('sw.js','CLAUDE.md','README.md','.gitignore','package.json','capacitor.config.json','package-lock.json') : continue
         if rel.endswith('.png') and not rel.startswith(('icons/','assets/')): continue  # .gitignore: сайтта жоқ
+        if rel in('look/hero.mp4','look/hero.webp','look/diatom.webp','look/pollen.webp','look/volvox.webp','look/z9.webp','look/z10.webp','look/z11.webp'): continue  # бұрынғы дизайннан қалған, қолданылмайды
         files.append(rel);b=open(os.path.join(dp,f),'rb').read();FH[rel]=hashlib.sha1(b).hexdigest()[:8]
 files.sort();[h.update((f+FH[f]).encode()) for f in files];ver=h.hexdigest()[:10]
 BIG=lambda f:f.startswith(('m/','voice/','g/')) and f!='m/manifest.js'  # thumbs және m/manifest.js бірден сақталады: интернет үзілсе де беттер суретімен ашылсын

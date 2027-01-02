@@ -2,7 +2,7 @@
    SIM.insul (жылу оқшаулау), SIM.air (тыныс алған және шығарған ауа), SIM.diet (тамақ рационы), SIM.prep (уақытша микропрепарат) */
 (function(){
 const V=window.VLAB,A=window.VART,{SIM,cv,loop,narrow,ctl,msg,btn,cl,lerp,mix,R,rr,font,dot,wrap,esc}=V,{graph,panel,txt,gauss,fx,BG,PN,INK,SUB,GR,GD,RD}=V.kit;const tt=a=>V.tt(a);
-const DK='#26332b';
+const DK='#14375c';
 /* бөлме мен үстел */
 function desk(x,X,Y,w,h,ty){let g=x.createLinearGradient(0,Y,0,ty);g.addColorStop(0,'#cbd8d2');g.addColorStop(1,'#aebfb6');x.fillStyle=g;x.fillRect(X,Y,w,ty-Y);x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1.5;for(let i=X+70;i<X+w;i+=86){x.beginPath();x.moveTo(i,Y);x.lineTo(i,ty);x.stroke()}for(let j=Y+60;j<ty-20;j+=70){x.beginPath();x.moveTo(X,j);x.lineTo(X+w,j);x.stroke()}g=x.createLinearGradient(0,ty,0,Y+h);g.addColorStop(0,'#94806a');g.addColorStop(.06,'#7d6a55');g.addColorStop(1,'#5a4b3c');x.fillStyle=g;x.fillRect(X,ty,w,Y+h-ty)}
 const shadow=(x,X,Y,w)=>{x.fillStyle='rgba(30,22,12,.28)';x.beginPath();x.ellipse(X,Y,w,w*.09+3,0,0,7);x.fill()};

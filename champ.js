@@ -85,5 +85,5 @@ function fin(A,S,P){try{localStorage.removeItem(KEY)}catch(e){}
 let resume=false;
 window.CHAMP={card(){const s=saved();return `<div class="ch-card"><i>🏆</i><div><h2>${T('Сынып чемпионаты','Чемпионат класса')}</h2><p>${T('2–6 топ, бүкіл сынып бірден ойнайды. Сұрақтар жоғарыда таңдалған тақырыптан алынады.','2–6 команд, играет сразу весь класс. Вопросы берутся из темы, выбранной выше.')}</p></div><div class="ch-cb"><button class="gm-btn" data-ch="0">▶ ${T('Ойнау','Играть')}</button>${s?`<button class="gm-btn o" data-ch="1">${T('Жалғастыру','Продолжить')} (${s.tm.length} ${T('топ','ком.')}, ${Math.min(s.k+1,s.n)}/${s.n})</button>`:''}</div></div>`},
  bind(app,open){$$('[data-ch]',app).forEach(b=>b.onclick=()=>{resume=b.dataset.ch==='1';open()})}};
-GM.add('champ','🏆',['Сынып чемпионаты','Чемпионат класса'],['',''],'#4c6b58',()=>true,(A,_,P)=>{const s=resume&&saved();resume=false;if(!s){setup(A,P);return}$$('.gm-sub').forEach(e=>e.textContent=s.ttl);ask(A,s,P)});
+GM.add('champ','🏆',['Сынып чемпионаты','Чемпионат класса'],['',''],'#2a66a3',()=>true,(A,_,P)=>{const s=resume&&saved();resume=false;if(!s){setup(A,P);return}$$('.gm-sub').forEach(e=>e.textContent=s.ttl);ask(A,s,P)});
 })();
