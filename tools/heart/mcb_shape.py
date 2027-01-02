@@ -26,7 +26,7 @@ def dna(x, y, z):
 def plas(x, y, z):
     m = 9.
     for i in range(len(PLS)):
-        X = x - PLS[i, 0]; Y = y - PLS[i, 1]; a = math.atan2(Y, X); r = math.hypot(X, Y); b = a * 9; m = min(m, math.hypot(r - PLS[i, 3] - .018 * math.cos(b), z - PLS[i, 2] - .018 * math.sin(b)) - .016)
+        X = x - PLS[i, 0]; Y = y - PLS[i, 1]; a = math.atan2(Y, X); r = math.hypot(X, Y); b = a * 9; m = min(m, math.hypot(r - PLS[i, 3] - .018 * math.cos(b), z - PLS[i, 2] - .018 * math.sin(b)) - .023)
     return m
 @njit(**J)
 def bac(x, y, z):

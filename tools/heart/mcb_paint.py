@@ -19,7 +19,7 @@ def col(x, y, z, nx, ny, nz, p, c):
     if p == 0:
         r = capd(X, Y, Z)
         if min(dna(X, Y, Z), 1.) < .008: return mixc((.46, .36, .54), (.68, .58, .74), .6 * S + .4 * F)
-        if plas(X, Y, Z) < .01: return mixc((.62, .36, .40), (.80, .54, .55), S)
+        if plas(X, Y, Z) < .01: return mixc((.56, .22, .28), (.74, .38, .42), S)
         if r > .852: q = mixc((.62, .64, .54), (.84, .85, .74), .5 * F + .35 * S + .15 * S2); return q
         if r > .772: return mixc((.44, .50, .34), (.64, .69, .48), .5 * F + .3 * S + .2 * noise(r * 160, X * 3, 1.))
         if r > .760 and Z < .06 and X > -1.44: return mixc((.28, .26, .20), (.36, .34, .26), S)
