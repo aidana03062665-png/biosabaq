@@ -232,3 +232,4 @@ body.bigscr .qx-pic,body.board .qx-pic{max-width:420px;max-width:min(720px,40vh)
 @media(max-width:1100px){.ch-tms{grid-template-columns:repeat(var(--h),minmax(0,1fr))}.ch-row>b{flex-basis:150px}}
 /* Виртуалды зертхана жақтауы: қою емес, орташа көк */
 .vl-sim{background:#2c68a4!important}.vl-msg{background:#225589;border-color:#7fabd6}.vl-fs{background:var(--v);border-color:var(--v);color:#fff}
+@media(min-width:1101px) and (max-width:1270px){.hm-t{top:3%}.hm-act>*{min-height:44px;padding:0 16px;font-size:15px}.gr{margin-top:11px}.gr button{width:44px;height:44px;font-size:18px}.quart{margin-top:9px}.quart a,.quart .off{min-height:38px;padding:5px 12px;font-size:14px}}
