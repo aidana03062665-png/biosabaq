@@ -2,7 +2,7 @@
    Тізім – index.html ішіндегі LAZY.set({топ:[файлдар ретімен]}). Беттің қай топтарды қажет ететіні – PG.
    LAZY.of(h) – h беті ашылуға дайын болмаса, керек топтар (app.js → route()), LAZY.need([топ]) – жүктеп береді. */
 window.LAZY=(function(){
-const PG=[[/^og-8/,['notes','lect']],[/^(og-|ksp$|tests$|t-)/,['notes']],[/^lab$/,['lect']],[/^vl(ab$|-)/,['labs']],[/^quiz$/,['quiz']],[/^ol(y$|-|x-|d-)/,['oly']],[/^ent(-|$)/,['ent']],[/^(video$|fv-|about$)/,['film']]];
+const PG=[[/^og-8/,['notes','lect']],[/^(og-|ksp$|kl-|tests$|t-)/,['notes']],[/^lab$/,['lect']],[/^vl(ab$|-)/,['labs']],[/^quiz$/,['quiz']],[/^ol(y$|-|x-|d-)/,['oly']],[/^ent(-|$)/,['ent']],[/^(video$|fv-|about$)/,['film']]];
 let G={};const ok={},on={},wait=ms=>new Promise(r=>setTimeout(r,ms));
 const hint=f=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href=f;document.head.appendChild(l)};
 const one=f=>new Promise((y,n)=>{const s=document.createElement('script');s.src=f;s.async=false;s.onload=y;s.onerror=()=>{s.remove();n(new Error(f))};document.body.appendChild(s)});
