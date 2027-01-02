@@ -206,7 +206,7 @@ async function gfilter(g,st){const SC=await PATH.sculpt(g,'gf');seed(12);const W
   pass(wa,Q.w,t,f,.16);pass(glu,Q.g,t,f,.13);pass(ur,Q.u,t,f,.13);
   if(lk)al.each((i,o)=>{const r=Q.a[i];if(i%2){o.position.set(xw(r[1],t*.12),.68+r[2]*.5,(r[3]-.5)*1.2);return}const G=bad?gaps[i/2%4]:HH[i*5%HH.length],u=(t*.1+r[0])%1;o.position.set(G[0]+(r[3]-.5)*.1,1.1-2.6*u,G[1]+.4*u)});
   else al.each((i,o)=>{const r=Q.a[i];const b=p>=2&&!dia?Math.abs(Math.sin(t*1.5+i))*.22:r[2]*.5;o.position.set(xw(r[1],t*.12),.6+b,(r[3]-.5)*1.2)})};
- const lb=[L("Эритроциттер (өтпейді)","Эритроциты (не проходят)",V(-1.60,1.15,-.42),[rb.im],null,-1),
+ const KB=[],lb=[L("Эритроциттер (өтпейді)","Эритроциты (не проходят)",V(-1.60,1.15,-.42),[rb.im],null,-1),
   L("1. Тесікті эндотелий","1. Эндотелий с порами",V(-1.9,.42,.20),hh(['endo'],[en,EN]),I("Тесіктерінің диаметрі ~70–100 нм: қан жасушаларын ұстайды.","Диаметр пор ~70–100 нм: задерживает клетки крови."),-1),
   L("2. Базальды мембрана","2. Базальная мембрана",V(2.1,.14,.75),hh(['bm','bmT'],[bm]),I("Ақуыз торы – ірі ақуыздарды ұстап қалатын негізгі сүзгі.","Белковая сеть – главный фильтр, задерживает крупные белки."),1),
   L("3. Подоцит аяқшалары","3. Ножки подоцитов",V(-1.64,-.01,.66),hh(['pod2','pod','podE','pod2E'],feet),I("Аяқшалар арасындағы саңылаулар тек ұсақ молекулаларды өткізеді.","Щели между ножками пропускают только мелкие молекулы."),-1),
@@ -214,8 +214,8 @@ async function gfilter(g,st){const SC=await PATH.sculpt(g,'gf');seed(12);const W
   L("Альбумин (ақуыз)","Альбумин (белок)",V(1.78,.73,.47),[al.im],null,1),L("Алғашқы зәр","Первичная моча",V(-1.95,-1.05,.3),[wa.im,glu.im,ur.im],null,-1,{on:[1.02,9]}),L("Капилляр ішіндегі қан","Кровь в капилляре",V(1.7,1.5,0),[],null,1)];
  if(bad){lb[0].on=[0,2];lb.push(Object.assign({},lb[0],{t:I("Эритроциттер зәрге өтіп жатыр","Эритроциты проходят в мочу"),on:[2.02,9],dis:1}))}if(bad)lb.push(D("Мембранадағы жыртық","Разрыв мембраны",V(.28,.12,.66),hh(['bmT'],[bm]),1,null,1));if(dia)lb.push(D("Артық глюкоза","Избыток глюкозы",V(1.0,-.42,.62),[glu.im],0,null,1));
  // түс кілті
- const key=[[0x8fb8cc,["су","вода"]],[0x7fae86,["глюкоза","глюкоза"]],[0xd8bc62,["мочевина","мочевина"]]];if(window.NH2)key.forEach(([c,n],i)=>{sph(g,.045,c,V(1.20,-.82-i*.27,.5),null,{em:c,ei:.15});NH2.txt(g,n,V(1.76,-.82-i*.27,.5),.24,{c:'#fff',bg:'#14304fdd'})});
- return {lead:1,noViv:1,still:1,lit:.55,view:[.14,.50,1],focus:{p:V(0,-.05,0),d:6.1},steps,anim,labels:lb}}
+ const key=[[0x8fb8cc,"Су","Вода"],[0x7fae86,"Глюкоза","Глюкоза"],[0xd8bc62,"Мочевина","Мочевина"]];key.forEach(([c,a,b],i)=>{const v=V(1.80,-.70-i*.30,.5),m=sph(g,.075,c,v,null,{em:c,ei:.12});m.visible=false;lb.push(L(a,b,v,[m],null,1,{on:bad||dia?[0,.98]:[1.02,2]}));KB.push(m)});
+ return {lead:1,noViv:1,still:1,lit:.55,view:[.14,.50,1],focus:{p:V(0,-.05,0),d:6.1},steps,labels:lb,anim(p,t){anim(p,t);const a=bad||dia?p<=.98:p>=1.02&&p<=2;KB.forEach(m=>m.visible=a)}}}
 
 /* ================= 3. bladder – қуық және зәр шығару рефлексі ================= */
 async function bladder(g,st){const SC=await PATH.sculpt(g,'bw');seed(8);const cy=st==='cyst';const B=new T.Group();g.add(B);B.position.x=-.75;
