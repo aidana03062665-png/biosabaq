@@ -43,6 +43,7 @@ v = np.vstack(V); f = np.vstack(Fc); PT = np.array(PT)
 # бағытын тексеру
 t = v[f]; nf = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); area = np.linalg.norm(nf, axis=1); vol = np.einsum('ij,ij->i', t[:, 0], nf).sum(); 
 if vol < 0: f = f[:, ::-1]; nf = -nf
+if hasattr(SH, 'drop'): kp = ~SH.drop(v[f].mean(1), nf / (np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12), PT); f = f[kp]; nf = nf[kp]; PT = PT[kp]  # көрінбейтін арғы беттер атласқа кірмейді
 A = xatlas.Atlas(); A.add_mesh(v, f.astype(np.uint32)); co = xatlas.ChartOptions(); co.max_iterations = 1; co.max_cost = getattr(SH, 'COST', 3.); po = xatlas.PackOptions(); po.resolution = SZ; po.padding = 3; po.bruteForce = False; A.generate(co, po); vm, fi, uv = A[0]; print('атлас', A.chart_count, A.width, A.height, 'толуы', round(float(A.utilization), 2), round(time.time() - T0), flush=True)
 uv = uv.astype(np.float64); S = max(A.width, A.height) / SZ; uv[:, 0] *= A.width / SZ / S; uv[:, 1] *= A.height / SZ / S; I, B = raster(uv, fi.astype(np.int64), SZ); ys, xs = np.nonzero(I >= 0); ti = I[ys, xs]; b = B[ys, xs]; q = v[vm][fi[ti]]; P = q[:, 0] * (1 - b[:, :1] - b[:, 1:]) + q[:, 1] * b[:, :1] + q[:, 2] * b[:, 1:]; N = nf[ti] / (np.linalg.norm(nf[ti], axis=1, keepdims=True) + 1e-12)
 # нүктені нақты бетке түсіру

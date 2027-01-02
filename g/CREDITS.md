@@ -110,3 +110,6 @@
 - `p_vir.glb`: АПФ2 рецепторы, ДНҚ-лигаза I, EcoRI рестриктазасы, коронавирустың РНҚ-полимеразасы – Protein Data Bank (CC0): 6M17, 1X9N, 1ERI, 6YYT; беті `tools/surf4.py`
 - `p_cas.glb`: Cas9 нәруызы бағыттаушы РНҚ-мен (PDB 5F9R), `tools/surf5.py`.
 - `p_horm.glb`: эстроген рецепторы (PDB 1HCQ, 1ERE), фенилаланингидроксилаза (PDB 2PAH), CC0, `tools/surf6.py`.
+
+## BodyParts3D
+`g/bn`, `bh`, `hd`, `er` (ішінара), `m/*.js`: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Өңделген: торлары өріске айналдырылып, қайта мүсінделген.
