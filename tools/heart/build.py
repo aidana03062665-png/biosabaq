@@ -37,7 +37,7 @@ T0 = time.time(); V = []; Fc = []; PT = []; n0 = 0
 for p in parts:
     a, b, h, tris = BOX[p]; n = np.array([int((b[k] - a[k]) / h) + 1 for k in range(3)]); G = grid(np.array(a), n, h, p); v, f, _, _ = marching_cubes(G, 0., spacing=(h,) * 3); v = v + np.array(a); del G
     f = f[:, ::-1]; c = ndimage  # сыртқа қараған бет
-    import scipy.sparse as sp; m = sp.coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2); k, lb = sp.csgraph.connected_components(m, False); cnt = np.bincount(lb); keep = cnt[lb] > max(400, getattr(SH, 'KEEP', {}).get(p, 0) * cnt.max()); f = f[keep[f[:, 0]]]; u, inv = np.unique(f, return_inverse=True); v = v[u]; f = inv.reshape(-1, 3)
+    import scipy.sparse as sp; m = sp.coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2); k, lb = sp.csgraph.connected_components(m, False); cnt = np.bincount(lb); keep = cnt[lb] > max(getattr(SH, 'MINC', 400), getattr(SH, 'KEEP', {}).get(p, 0) * cnt.max()); f = f[keep[f[:, 0]]]; u, inv = np.unique(f, return_inverse=True); v = v[u]; f = inv.reshape(-1, 3)
     full = len(f); v, f = fs.simplify(v.astype(np.float32), f.astype(np.int32), 1 - tris / len(f), agg=4); print(p, n, full, '→', len(f), round(time.time() - T0), flush=True); V.append(v); Fc.append(f + n0); PT += [p] * len(f); n0 += len(v)
 v = np.vstack(V); f = np.vstack(Fc); PT = np.array(PT)
 # бағытын тексеру
