@@ -234,3 +234,10 @@ body.bigscr .qx-pic,body.board .qx-pic{max-width:420px;max-width:min(720px,40vh)
 /* Виртуалды зертхана жақтауы: қою емес, орташа көк */
 .vl-sim{background:#2c68a4!important}.vl-msg{background:#225589;border-color:#7fabd6}.vl-fs{background:var(--v);border-color:var(--v);color:#fff}
 @media(min-width:1101px) and (max-width:1270px){.hm-t{top:3%}.hm-act>*{min-height:44px;padding:0 16px;font-size:15px}.gr{margin-top:11px}.gr button{width:44px;height:44px;font-size:18px}.quart{margin-top:9px}.quart a,.quart .off{min-height:38px;padding:5px 12px;font-size:14px}}
+/* зертхана: негізгі түйме көк жақтауда жоғалмасын */
+.vl-sim .btn:not(.o):not(.vl-rg){background:#eaf3fb;color:#14375c;border-color:#eaf3fb}
+@media(min-width:701px) and (max-width:1100px){.og-hero p{max-width:47%}.og-hero h1{max-width:54%}.og-hero::after{width:50%}}
+/* басты бетте таймер түймесі суретті жаппайды; қосулы тұрса, көрінеді */
+@media(min-width:701px){.athome>.tfab:not(.run){display:none}}
+@media(min-width:821px) and (max-width:1100px){.tfab{bottom:84px}}
+.updb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;border:0;border-radius:999px;background:#14375c;color:#fff;font:700 15px var(--fb),system-ui,sans-serif;padding:13px 22px;box-shadow:0 10px 26px #14375c66;cursor:pointer;white-space:nowrap}
