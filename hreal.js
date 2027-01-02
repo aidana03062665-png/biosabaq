@@ -42,8 +42,8 @@ async function rbody(g,st){
    [I('Ортан жілік','Бедренная кость'),-.1,.7],[I('Асықты жілік','Большеберцовая кость'),.09,.3],[I('Тоқпан жілік','Плечевая кость'),-.2,1.28]],[1,2]),
   [L('Ми','Головной мозг',V(0,1.64,.05),[],null,1,[2,9]),L('Өкпе','Лёгкие',V(-.08,1.3,.05),[],null,-1,[2,9]),L('Жүрек','Сердце',V(.03,1.28,.1),[],null,1,[2,9]),
    L('Бауыр','Печень',V(-.05,1.18,.08),[],null,-1,[2,9]),L('Асқазан','Желудок',V(.075,1.17,.08),[],null,1,[2,9]),L('Ішек','Кишечник',V(0,1.0,.08),[],null,1,[2,9])]);
- const anim=p=>{const a=sm(.6,1.3,p),b=sm(1.6,2.3,p);if(mus){mus.userData.fade(1-.9*a);mus.visible=a<.995}if(sk)sk.userData.fade(1-.78*b);org.forEach(o=>{o.visible=p>.9;o.userData.fade(Math.max(.05,sm(.9,1.6,p)))})};
- anim(0);return {lead:1,lit:.68,noViv:1,still:0,view:[0,.08,1],focus:{p:V(0,.95,0),d:2.5},steps,anim,labels:labs}}
+ const anim=p=>{const a=sm(.6,1.3,p),b=sm(1.97,2.5,p);if(mus){mus.userData.fade(1-.9*a);mus.visible=a<.995}if(sk)sk.userData.fade(1-.78*b);org.forEach(o=>{o.visible=p>1.97;o.userData.fade(Math.max(.05,sm(1.97,2.5,p)))})};
+ anim(0);return {lead:1,lit:.68,noViv:1,still:0,view:[0,.08,1],focus:{p:V(0,.93,0),d:2.85},steps,anim,labels:labs}}
 
 async function rheart(g,st){
  if(st==='in'){const w=await glb(g,'g/h_heart4ch.glb',{size:1,rot:[0,0,Math.PI]});
