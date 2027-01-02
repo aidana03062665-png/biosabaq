@@ -1,9 +1,9 @@
 /* КТЖ бойынша виртуалды зертханалық жұмыстар мен модельдеулер (7, 8, 9 сынып).
    Өріс: id, g (сынып), kind ('lab'|'mod'), no, n [kz,ru], goals [кодтар], aim, eq, steps, safe, q, ans, m/ms (3D модель), sim | sims:[…] (vlab.js SIM түрлері) */
 (function(){
-const V=window.VLAB;const L=[];const A=o=>L.push(o);
+const V=window.VLAB||(window.VLABX={ANIM:{}});/* vlab.js кейінірек жүктеледі (lazy.js), суретті содан алады */const L=[];const A=o=>L.push(o);
 /* қосымша анимация: тұқымы бар ыдыс */
-V.ANIM.jar=(x,s,t)=>{const n=Math.round((s.y||0)*s.k);x.fillStyle='rgba(200,230,201,.35)';x.beginPath();x.roundRect?x.roundRect(110,120,150,230,16):x.rect(110,120,150,230);x.fill();x.strokeStyle='#a5d6a7';x.lineWidth=3;x.stroke();for(let i=0;i<14;i++){x.fillStyle='#d7a86e';x.beginPath();x.ellipse(130+(i%5)*26,330-Math.floor(i/5)*14,10,7,0,0,7);x.fill();x.strokeStyle='#8bc34a';x.lineWidth=2;x.beginPath();x.moveTo(130+(i%5)*26,325-Math.floor(i/5)*14);x.lineTo(132+(i%5)*26,305-Math.floor(i/5)*14);x.stroke()}for(let k=0;k<Math.min(16,n);k++){const f=(t*.35+k/16)%1;x.fillStyle='rgba(120,144,156,.85)';V.font(x,12,800);x.fillText('CO₂',120+(k*23)%120,300-f*170)}V.font(x,16,700);x.fillStyle='#fff';x.textAlign='center';x.fillText(n+' '+(V.T(['бірлік CO₂','ед. CO₂'],+(localStorage.getItem('bios_lang')||0))),185,395)};
+V.ANIM.jar=(x,s,t)=>{const n=Math.round((s.y||0)*s.k);x.fillStyle='rgba(200,230,201,.35)';x.beginPath();x.roundRect?x.roundRect(110,120,150,230,16):x.rect(110,120,150,230);x.fill();x.strokeStyle='#a5d6a7';x.lineWidth=3;x.stroke();for(let i=0;i<14;i++){x.fillStyle='#d7a86e';x.beginPath();x.ellipse(130+(i%5)*26,330-Math.floor(i/5)*14,10,7,0,0,7);x.fill();x.strokeStyle='#8bc34a';x.lineWidth=2;x.beginPath();x.moveTo(130+(i%5)*26,325-Math.floor(i/5)*14);x.lineTo(132+(i%5)*26,305-Math.floor(i/5)*14);x.stroke()}for(let k=0;k<Math.min(16,n);k++){const f=(t*.35+k/16)%1;x.fillStyle='rgba(120,144,156,.85)';VLAB.font(x,12,800);x.fillText('CO₂',120+(k*23)%120,300-f*170)}VLAB.font(x,16,700);x.fillStyle='#fff';x.textAlign='center';x.fillText(n+' '+(VLAB.T(['бірлік CO₂','ед. CO₂'],+(localStorage.getItem('bios_lang')||0))),185,395)};
 const tub=(samples,reagents,rule,o)=>Object.assign({type:'tubes',samples,reagents,rule},o||{});
 const IOD={id:'iod',n:['Йод ерітіндісі','Раствор йода'],c:'#c8901e'};
 const nz=r=>(r()-.5);
