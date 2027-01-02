@@ -59,7 +59,7 @@ def pyrs(x, y):
 @njit(**J)
 def sinus(x, y):  # май толтырған қойнау
     d = 9.
-    d = smin(ellp(x + .02, y - .48, .33, .42), ellp(x + .06, y + .12, .36, .48), .12); d = smin(d, ellp(x - .40, y - .10, .42, .34), .12); return d + .05 * (fbm(x * 6, y * 6, 3., 2) - .5)
+    d = smin(ellp(x + .02, y - .48, .33, .42), ellp(x + .06, y + .12, .36, .48), .12); d = smin(d, ellp(x - .40, y - .10, .42, .34), .12); return d + .26 * (fbm(x * 5, y * 5, 3., 3) - .5)
 @njit(**J)
 def ellp(x, y, a, b): k = math.sqrt((x / a) ** 2 + (y / b) ** 2); return (k - 1) * min(a, b)
 @njit(**J)

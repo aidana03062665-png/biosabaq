@@ -61,7 +61,7 @@ async function rbrain(g){const w=await glb(g,'g/h_brain.glb',{size:1,rot:[0,Math
 
 async function rkidney(g){const sc=await PATH.sculpt(g,'kd'),w=sc||await glb(g,'g/h_kidney.glb',{size:1});
  if(!sc)w.traverse(o=>{if(!o.isMesh)return;const a=/RED/.test(o.name),v=/BLUE/.test(o.name),m=o.material;m.metalness=0;m.roughness=.5;m.color.set(a?0xa81818:v?0x2f4c9c:0xd8d8d8);PATH.les(o,w).tone(a||v?.62:.56)});
- const labs=lab(w,[[I('Қыртыс қабаты','Корковое вещество'),-.34,.3,I('Нефрондардың шумақтары – қан сүзіледі','Клубочки нефронов – фильтрация крови')],[I('Милы қабат (пирамидалар)','Мозговое вещество (пирамиды)'),-.16,.1],
+ const labs=lab(w,[[I('Қыртыс қабаты','Корковое вещество'),sc?-0.36:-.34,sc?0.06:.3,I('Нефрондардың шумақтары – қан сүзіледі','Клубочки нефронов – фильтрация крови')],[I('Милы қабат (пирамидалар)','Мозговое вещество (пирамиды)'),sc?-0.23:-.16,sc?0.08:.1],
   [I('Бүйрек түбегі','Почечная лоханка'),-.04,-.06],[I('Несепағар','Мочеточник'),.14,-.4],[I('Бүйрек артериясы','Почечная артерия'),.38,-.06],[I('Бүйрек венасы','Почечная вена'),.26,-.12]]);
  return {lead:1,lit:.68,noViv:1,still:0,view:[0,.05,1],focus:{p:V(0,0,0),d:2.1},labels:labs}}
 
