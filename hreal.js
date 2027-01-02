@@ -15,7 +15,12 @@ function glb(par,url,o){o=o||{};return new Promise(res=>{GLBLOAD(url).then(gl=>{
  const b=new T.Box3().setFromObject(w),c=b.getCenter(V()),sz=b.getSize(V()),k=(o.size||1)/(o.fit==='h'?sz.y:o.fit==='xy'?Math.max(sz.x,sz.y):Math.max(sz.x,sz.y,sz.z));w.scale.setScalar(k);
  w.position.set(-c.x*k,o.feet?-b.min.y*k:-c.y*k,-c.z*k);if(o.at)w.position.add(o.at);par.add(w);
  w.userData.fade=op=>mats.forEach(M=>{const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.55});w.visibleIf=v=>w.visible=v;res(w)}).catch(()=>res(null))})}
-window.HGLB=glb;
+/* ескі мүше сұралса, мүсінделген жаңасы беріледі (жүрек, ми, бүйрек, ас қорыту, өкпе); жүктелмесе – ескісі */
+const NEWG={'g/h_heart.glb':['hw'],'g/h_brain.glb':['bn'],'g/h_kidney.glb':['kd'],'g/h_digest.glb':['dg'],'g/lungs.glb':['lg','lf']},PRO={};
+async function proto(url){const c=PRO[url];if(c&&performance.now()-c.t<9000)return c.p;const p=(async()=>{const g=new T.Group(),r=await Promise.all(NEWG[url].map(n=>PATH.sculpt(g,n,1)));if(!r.every(Boolean))return null;const cut=[];g.traverse(m=>{if(m.name==='cord'||m.name==='Cord'||m.name==='pus')cut.push(m)});cut.forEach(m=>m.parent.remove(m));return g})();PRO[url]={t:performance.now(),p};const g=await p;PRO[url].t=performance.now();return g}
+async function glbN(par,url,o){if(!NEWG[url]||!window.PATH||!PATH.sculpt)return glb(par,url,o);o=o||{};const g=await proto(url);if(!g)return glb(par,url,o);const s=g.clone();s.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.userData.noNat=m.userData.noViv=m.userData.noHR=1}});if(o.rot){s.rotation.order='YXZ';s.rotation.set(...o.rot)}
+ const w=new T.Group();w.add(s);w.updateMatrixWorld(true);const b=new T.Box3().setFromObject(w),z=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=(o.size||1)/(o.fit==='h'?z.y:Math.max(z.x,z.y,z.z));s.scale.multiplyScalar(k);s.position.set(-c.x*k,(o.feet?-b.min.y:-c.y)*k,-c.z*k);if(o.at)w.position.set(...(o.at.isVector3?o.at.toArray():o.at));par.add(w);const mats=[];s.traverse(m=>{if(m.isMesh)mats.push(m.material)});w.userData.fade=op=>mats.forEach(M=>{const tr=op<.99;if(M.transparent!==tr){M.transparent=tr;M.needsUpdate=true}M.opacity=op;M.depthWrite=op>.55});w.visibleIf=v=>w.visible=v;return w}
+window.HGLB=glbN;
 /* белгі: (x,y) нүктесінен модель бетіне сәуле түсіріп, беттегі нүктені табу */
 const RC=new T.Raycaster();
 function surf(objs,x,y,z0,dir){objs=[].concat(objs).filter(Boolean);objs.forEach(o=>o.updateMatrixWorld(true));RC.set(V(x,y,z0==null?50:z0),V(0,0,dir||-1));const h=RC.intersectObjects(objs,true);return h.length?h[0].point.clone():V(x,y,0)}
@@ -24,8 +29,8 @@ const CR=I('Модель: ','Модель: ');
 
 async function rbody(g,st){
  const mus=await glb(g,'g/h_ecorche.glb',{size:1.75,fit:'h',feet:1}),sk=await glb(g,'g/h_skeleton.glb',{size:1.75,fit:'h',feet:1});
- const lu=await glb(g,'g/lungs.glb',{size:.31,fit:'h',at:V(0,1.33,.0)}),he=await glb(g,'g/h_heart.glb',{size:.13,fit:'h',at:V(.015,1.29,.05)}),
-  di=await glb(g,'g/h_digest.glb',{size:.6,fit:'h',at:V(0,1.17,.02)}),br=await glb(g,'g/h_brain.glb',{size:.125,rot:[0,Math.PI,0],at:V(0,1.635,-.005)});
+ const lu=await glbN(g,'g/lungs.glb',{size:.335,fit:'h',at:V(0,1.355,-.005)}),he=await glbN(g,'g/h_heart.glb',{size:.14,fit:'h',at:V(.012,1.285,.035)}),
+  di=await glbN(g,'g/h_digest.glb',{size:.455,fit:'h',at:V(0,1.075,.015)}),br=await glbN(g,'g/h_brain.glb',{size:.145,rot:[0,window.PATH&&PATH.sculpt?Math.PI/2:Math.PI,0],at:V(0,1.655,-.012)});
  const org=[lu,he,di,br].filter(Boolean);
  const steps=[I('Бұлшықет жүйесі: адамда 600-ден астам қаңқа бұлшықеті бар – дене салмағының ~40%','Мышечная система: у человека более 600 скелетных мышц – около 40% массы тела'),
   I('Бұлшықеттердің астында – қаңқа: 206 сүйек. Тірек, қорғаныш, қозғалыс','Под мышцами – скелет: 206 костей. Опора, защита, движение'),
@@ -36,7 +41,7 @@ async function rbody(g,st){
   lab(sk,[[I('Бас сүйек','Череп'),.05,1.66],[I('Кеуде қуысы: қабырғалар, төс','Грудная клетка: рёбра, грудина'),-.12,1.3],[I('Омыртқа жотасы','Позвоночник'),0,1.02,null,-1,-50,1],[I('Жамбас','Таз'),.12,.95],
    [I('Ортан жілік','Бедренная кость'),-.1,.7],[I('Асықты жілік','Большеберцовая кость'),.09,.3],[I('Тоқпан жілік','Плечевая кость'),-.2,1.28]],[1,2]),
   [L('Ми','Головной мозг',V(0,1.64,.05),[],null,1,[2,9]),L('Өкпе','Лёгкие',V(-.08,1.3,.05),[],null,-1,[2,9]),L('Жүрек','Сердце',V(.03,1.28,.1),[],null,1,[2,9]),
-   L('Бауыр','Печень',V(-.05,1.18,.08),[],null,-1,[2,9]),L('Асқазан','Желудок',V(.05,1.15,.08),[],null,1,[2,9]),L('Ішек','Кишечник',V(0,1.0,.08),[],null,1,[2,9])]);
+   L('Бауыр','Печень',V(-.05,1.18,.08),[],null,-1,[2,9]),L('Асқазан','Желудок',V(.075,1.17,.08),[],null,1,[2,9]),L('Ішек','Кишечник',V(0,1.0,.08),[],null,1,[2,9])]);
  const anim=p=>{const a=sm(.6,1.3,p),b=sm(1.6,2.3,p);if(mus){mus.userData.fade(1-.9*a);mus.visible=a<.995}if(sk)sk.userData.fade(1-.78*b);org.forEach(o=>{o.visible=p>.9;o.userData.fade(Math.max(.05,sm(.9,1.6,p)))})};
  anim(0);return {lead:1,lit:.68,noViv:1,still:0,view:[0,.08,1],focus:{p:V(0,.95,0),d:2.5},steps,anim,labels:labs}}
 
